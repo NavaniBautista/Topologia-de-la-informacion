@@ -1,0 +1,22 @@
+{
+  "name": "topologia-de-la-informacion",
+  "description": "Curso visual de cohomología de la información",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.15.0"},
+  "scripts": {
+    "build": "node editar.mjs && node publicar.mjs",
+    "test": "node pruebas/lamina.mjs && node pruebas/galeria.mjs && node pruebas/matematicas.mjs && node pruebas/contraste.mjs",
+    "test:html": "node pruebas/integridad.cjs && node pruebas/interaccion.cjs && node pruebas/interaccion.cjs .vistas/entrega/Curso-Bestandji.html",
+    "book": "python3 pruebas/imprimir.py",
+    "release": "node editar.mjs && node publicar.mjs && python3 pruebas/entregar.py"
+  },
+  "devDependencies": {
+    "css-select": "4.3.0",
+    "domhandler": "4.3.1",
+    "domutils": "2.8.0",
+    "htmlparser2": "6.1.0",
+    "postcss": "8.5.6"
+  }
+}

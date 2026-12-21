@@ -1,0 +1,340 @@
+# topos | 1 | Topos de Grothendieck y su cohomología | Topos
+~ Para reconstruir una función a partir de fragmentos necesitamos dos cosas. Hay que saber restringir cada fragmento y decidir si las restricciones coinciden. Una gavilla codifica ambas operaciones. Para medir defectos de compatibilidad hacen falta, además, núcleos y cocientes.
+
+## abelianas | De un mapa lineal a una categoría abeliana
+Empieza con $f(x,y)=(x+y,0)$. Dos vectores tienen la misma imagen si su diferencia pertenece a la recta $y=-x$. Si identificas los puntos de cada recta paralela a ella, obtienes una copia del eje horizontal. Es el contenido geométrico del primer teorema de isomorfía.
+% kernel | Núcleo, cociente e imagen | En $f_t(x,y)=(x+y,ty)$, observa qué direcciones sobreviven cuando $t$ llega a 0. Los puntos con la misma suma colapsan sobre el mismo punto del eje.
+: Composición | Si $f:A\to B$ y $g:B\to C$, escribiremos $gf$ para $g\circ f$. En una categoría, cada objeto tiene identidad y la composición es asociativa.
+Un núcleo universaliza las flechas que se anulan al componer con $f$. El conúcleo hace lo mismo por el otro extremo. Esta formulación sigue funcionando aunque ya no podamos hablar de vectores.
+@+ 1.1 | Categorías aditivas y abelianas
+En una categoría enriquecida en una categoría monoidal $\mathcal K$, los objetos de morfismos pertenecen a $\mathcal K$. La composición y las unidades son morfismos de $\mathcal K$ compatibles con la asociatividad y la unidad. La composición se escribe
+= \Hom(X,Y)\otimes\Hom(W,X)\longrightarrow\Hom(W,Y).
+Una categoría **aditiva** está enriquecida en grupos abelianos y admite coproductos finitos. La composición es bilineal y los coproductos finitos son biproductos. Un funtor aditivo preserva las sumas de flechas.
+Es **abeliana** si todo $f$ admite núcleo y conúcleo y la flecha canónica siguiente es un isomorfismo.
+= \underbrace{\coker(\ker f)}_{\operatorname{Coim} f}\ \xrightarrow{\ \sim\ }\ \underbrace{\ker(\coker f)}_{\operatorname{Im} f}
+@/
+@ 1.2 | Grupos, módulos, opuestas y funtores
+Son abelianas $\Ab$, los módulos izquierdos sobre un anillo $R$, la opuesta de una categoría abeliana y la categoría de funtores $\operatorname{Fun}(\cC,\cD)$ para $\cC$ pequeña y $\cD$ abeliana.
+> Por qué funciona para funtores
++ Construir el núcleo objeto a objeto
+Para $\eta:F\Rightarrow G$, toma $k_X:K(X)\to F(X)$ igual al núcleo de $\eta_X$. Si $u:X\to Y$, la naturalidad da
+= \eta_YF(u)k_X=G(u)\eta_Xk_X=0.
+Existe una única flecha $K(u):K(X)\to K(Y)$ con $k_YK(u)=F(u)k_X$.
++ Comprobar las leyes y la universalidad
+Tanto $K(vu)$ como $K(v)K(u)$ se vuelven $F(vu)k_X$ al componer con $k_Z$. Coinciden por unicidad. El mismo argumento trata las identidades y muestra que las factorizaciones objeto a objeto de cualquier transformación anulada por $\eta$ forman una transformación natural.
++ Comparar coimagen e imagen
+El argumento dual construye los conúcleos. Los biproductos y las sumas de transformaciones se calculan también objeto a objeto. Cada componente de la comparación canónica es un isomorfismo porque la categoría de llegada es abeliana. Las inversas se ensamblan por naturalidad.
+>/
+@/
+En el capítulo 3 una observación se convertirá en un objeto y una pérdida de resolución en una flecha. Necesitaremos sumar funciones de información y después tomar cocientes entre ellas.
+? ¿Cuánto vale la dimensión de la coimagen de $f_0$? | $0$ | $1$ | $2$ | 1 | El núcleo es la recta generada por $(1,-1)$. Por tanto $\dim(\mathbb R^2/\ker f_0)=2-1=1$. La imagen es también una recta.
+
+## gavillas | Restringir, comparar y pegar
+Una estación registra la temperatura en un intervalo $U$ y otra en $V$. En el solapamiento hay dos registros. Si coinciden en **cada punto** de $U\cap V$, podemos definir una única función en $U\cup V$. Para funciones continuas, la continuidad se verifica localmente.
+% glue | Dos registros locales | Al introducir una diferencia en el solapamiento deja de existir una función que prolongue ambos registros. Restablece la diferencia a 0 para recuperar el pegado.
+@ 1.3 | Pregavilla
+Una pregavilla de valores en $\cD$ sobre $\cC$ es un funtor $F:\cC^{\op}\to\cD$. Sus morfismos son transformaciones naturales. Para $V\subseteq U$, la flecha $F(U)\to F(V)$ es la restricción. Las identidades y las composiciones se conservan con la dirección invertida.
+@/
+@+ 1.4 | Condición de gavilla
+Sea $F$ una pregavilla en el orden de abiertos de $X$ con valores en una categoría completa. Para cada cubierta $U=\bigcup_i U_i$, el primer morfismo del diagrama debe ser el igualador de los otros dos.
+= F(U)\longrightarrow\prod_i F(U_i)\rightrightarrows\prod_{i,j}F(U_i\cap U_j)
+Las flechas paralelas restringen desde $U_i$ y desde $U_j$. En conjuntos, toda familia compatible admite un único pegado. La subcategoría plena de tales funtores se denota $\Sh(X,\cD)$.
+@/
+@ 1.5 | Gavillas abelianas
+Para coeficientes abelianos que admiten la gavillificación exacta usual, $\Sh(X,\cD)$ es abeliana. En particular lo son las gavillas de grupos abelianos y las de módulos sobre una gavilla de anillos $\cO_X$. Los núcleos se calculan en abiertos y el conúcleo se obtiene gavillificando el conúcleo de pregavillas.
+! Alcance | La tesis formula el resultado para $\cD$ abeliana. Para cambiar de categoría de coeficientes conviene comprobar la existencia de las construcciones anteriores.
+@/
+Hay otra forma de describir el dato local. Dos funciones representan el mismo **germen** en $x$ si coinciden en alguna vecindad de $x$, aunque difieran en el resto de su dominio. Todos los gérmenes de un mismo punto forman una fibra.
+@ 1.6 | Espacio sobre una base y espacio étalé
+Un objeto de $\mathbf{Top}/X$ es un mapa continuo $p:Y\to X$. Una flecha $f:Y\to Y'$ satisface $p'f=p$. La fibra encima de $x$ es $p^{-1}(x)$. El espacio es étalé si $p$ es un homeomorfismo local. Un objeto grupo abeliano sobre $X$ tiene suma, inversa y cero continuos sobre la base.
+@/
+@ 1.7 | Secciones y gérmenes
+$\Gamma Y(U)$ consta de las funciones continuas $s:U\to Y$ con $ps$ igual a la inclusión. Las flechas sobre $X$ actúan por poscomposición. En sentido inverso, para una pregavilla $P$ de conjuntos ponemos
+= P_x=\varinjlim_{U\ni x}P(U),\qquad \Lambda P=\coprod_{x\in X}P_x.
+Los conjuntos $\{[s]_x:x\in U\}$ forman una base para la topología de $\Lambda P$. Las transformaciones naturales actúan en cada germen.
+@/
+@ 1.8 | Adjunción y equivalencia étalé
+Existe una biyección natural
+= \Hom_{\mathbf{Top}/X}(\Lambda P,Y)\cong\Hom_{\mathrm{PSh}(X)}(P,\Gamma Y).
+El adjunto derecho $\Gamma$ preserva límites. La unidad es invertible para gavillas y la counidad para espacios étalé. Así las gavillas de conjuntos equivalen a los espacios étalé sobre $X$.
+> Construcción de la biyección
++ De un mapa sobre la base a una familia de secciones
+Dada $u:\Lambda P\to Y$ sobre $X$, asigna a $s\in P(U)$ la sección $x\mapsto u([s]_x)$. El mapa $x\mapsto[s]_x$ es continuo por la topología de los gérmenes. Pasar a un abierto menor conserva el germen en cada punto restante, así que esta asignación es natural.
++ De las secciones al espacio de gérmenes
+Para $\alpha:P\to\Gamma Y$ define $u_\alpha([s]_x)=\alpha_U(s)(x)$. Si $s$ y $t$ tienen el mismo germen, sus restricciones coinciden en una vecindad común. La naturalidad de $\alpha$ iguala sus valores en $x$. En cada abierto básico de $\Lambda P$, el mapa construido se identifica con una sección continua.
++ Verificar las dos composiciones
+Partiendo de $u$ se recupera su valor en cada germen. Partiendo de $\alpha$ se recupera el valor de cada $\alpha_U(s)$ en cada punto de $U$. Las operaciones son inversas y conmutan con los morfismos en ambas variables.
++ Restringir la adjunción
+Para una gavilla, las secciones del espacio de gérmenes se representan localmente y se pegan de modo único. Así la unidad es invertible. Si $Y$ es étalé, una carta local del mapa a $X$ da en cada punto la única sección inversa en gérmenes. La evaluación de gérmenes es entonces un homeomorfismo sobre $X$.
+>/
+@/
+@ 1.9 | Gavillificación
+El funtor $a=\Gamma\Lambda$ es adjunto izquierdo de la inclusión $i:\Sh(X)\hookrightarrow\mathrm{PSh}(X)$. Toda transformación $P\to iF$ hacia una gavilla factoriza de modo único por la **unidad** $P\to iaP$. Se conservan los tallos $P_x$.
+@/
+@ 1.10 | Imagen inversa e imagen directa
+Para $f:X\to Y$ continua, $(f_*F)(V)=F(f^{-1}V)$. La imagen inversa $f^*G$ se obtiene gavillificando $U\mapsto\varinjlim_{V\supseteq f(U)}G(V)$. Se tiene $f^*\dashv f_*$ y $f^*$ preserva límites finitos. Para grupos abelianos es exacto.
+@/
+@ 1.11 | Secciones globales
+Para una gavilla de conjuntos, $\Gamma_X(F)=F(X)\cong\Hom_{\Sh(X)}(1,F)$, donde $1$ es la gavilla terminal. Para grupos abelianos la evaluación sigue siendo $F(X)$, representada por $\underline{\mathbb Z}$. Para $\cO_X$-módulos la representa $\cO_X$.
+! Precisión | El objeto terminal de una categoría abeliana es cero. Usarlo literalmente como representante daría el grupo cero para toda gavilla. Hay que tomar el objeto libre sobre el terminal de conjuntos.
+@/
+? ¿Qué impone la cubierta vacía del abierto vacío para una gavilla de conjuntos? | $F(\varnothing)=\varnothing$ | Cualquier conjunto sirve | $F(\varnothing)$ tiene un único elemento | 2 | La familia vacía es compatible. Su pegado existe y es único. En grupos abelianos el objeto correspondiente es el grupo trivial.
+
+## resoluciones | La cohomología de una gavilla
+Sea $0\to A\to B\to C\to0$ una sucesión exacta de gavillas abelianas. Una sección de $C$ puede levantarse localmente a $B$ sin admitir un levantamiento global. En las intersecciones, dos levantamientos difieren por una sección de $A$. ¿Cuándo podemos ajustar todos esos errores a la vez?
+% cycle | El defecto de un ciclo | Tres diferencias orientadas proceden de potenciales en los vértices exactamente cuando su suma alrededor del triángulo vale 0. El triángulo representa un ciclo sin cara rellena.
+: Signos | Orientamos las aristas de $i$ a $j$ y tomamos $g_{ij}=u_j-u_i$. Recorrer la arista al revés cambia el signo.
+Para un complejo $C^\bullet$, $d^{i+1}d^i=0$ asegura que todo coborde es un cociclo. Al dividir, dos soluciones que difieren por un ajuste del grado anterior representan la misma clase.
+= H^i(C^\bullet)=\frac{\ker(d^i:C^i\to C^{i+1})}{\operatorname{im}(d^{i-1}:C^{i-1}\to C^i)}.
+@ 1.12 | Funtor cohomológico
+Una familia de funtores aditivos $T^i$ entre categorías abelianas, con morfismos de conexión $\partial:T^i(C)\to T^{i+1}(A)$ naturales en cada sucesión exacta corta, es cohomológica si la sucesión larga es exacta.
+= \cdots\to T^i(A)\to T^i(B)\to T^i(C)\xrightarrow{\partial}T^{i+1}(A)\to\cdots
+@/
+@ 1.13 | Cohomología, Ext y Tor
+La cohomología de complejos y los funtores $\Ext^i(A,-)$ y $\Ext^i(-,B)$ son ejemplos. El último se lee en la categoría opuesta. La homología y los $\operatorname{Tor}_i$ de módulos son los análogos homológicos, con la conexión en grado inferior.
+@/
+@ 1.14 | Suficientes inyectivos
+Cada objeto de $\Ab$, $R\text{-}\mathbf{Mod}$, $\Sh(X,\Ab)$ o $\cO_X\text{-}\mathbf{Mod}$ admite un monomorfismo en un objeto inyectivo $I$. La inyectividad significa que una flecha hacia $I$ definida en un subobjeto se extiende al objeto completo.
+@/
+@+ 1.15 | Derivar las secciones globales
+Escoge una resolución inyectiva $0\to F\to I^0\to I^1\to\cdots$. Con coeficientes abelianos, para $i\geq 0$,
+= H^i(X,F)=R^i\Gamma_X(F)=H^i(\Gamma_X I^\bullet)\cong\Ext^i(\underline{\Z},F).
+Se pone $H^i=0$ para $i<0$. Las comparaciones entre resoluciones inducen isomorfismos canónicos en cohomología.
+@/
+@ 1.16 | Propiedad universal
+La familia $H^\bullet(X,-)$ es cohomológica, $H^0(X,F)=\Gamma_X(F)$ y $H^i(X,I)=0$ para $i>0$ si $I$ es inyectivo. Así los grados positivos son borrables por una inclusión en un inyectivo.
+@/
+@ 1.17 | Transporte por una aplicación continua
+Si $f:X\to Y$ es continua, la transformación de grado cero $\Gamma_Y(F)\to\Gamma_X(f^*F)$ se prolonga de modo único a un morfismo de funtores cohomológicos $H^i(Y,F)\to H^i(X,f^*F)$. La unicidad usa la universalidad del funtor derivado.
+@/
+> Un cálculo completo en el círculo
++ Exactitud en las gavillas
+En $S^1$, escribe $\cC_A$ para la gavilla de funciones continuas con valores en $A$. Para $A=S^1$ usamos la multiplicación compleja. Hay una sucesión exacta
+= 0\longrightarrow\underline{\Z}\longrightarrow\cC_{\R}\xrightarrow{\,u\mapsto e^{2\pi i u}\,}\cC_{S^1}\longrightarrow 0.
+El núcleo consiste en funciones enteras localmente constantes. Toda función circular admite argumentos en vecindades pequeñas, de modo que la última flecha no trivial es epimorfa en gavillas.
++ Poner a prueba la sección identidad
+Si $z\mapsto z$ tuviera un argumento continuo global $u$, entonces $v(t)=u(e^{2\pi it})-t$ sería continua con valores enteros en $[0,1]$. Por conexión, sería constante. Sin embargo, $v(1)=v(0)-1$ porque los dos extremos representan el mismo punto del círculo.
++ Localizar la obstrucción
+En la sucesión exacta larga, el núcleo de la conexión $\Gamma(\cC_{S^1})\to H^1(S^1,\underline{\Z})$ es exactamente la imagen de las funciones reales globales. La identidad queda fuera de esa imagen. Su clase de conexión es, por tanto, distinta de cero. Esto basta para mostrar que tomar secciones globales no siempre preserva epimorfismos.
+>/
+? Si $g_{12}=2$ y $g_{23}=-1$, ¿qué valor de $g_{31}$ permite un potencial global? | $-1$ | $1$ | $3$ | 0 | La suma telescópica exige $2-1+g_{31}=0$. Basta elegir $u_1=0$, $u_2=2$ y $u_3=1$. Todo otro potencial difiere por una constante.
+
+## sitios | Cribas y topologías de Grothendieck
+En un espacio topológico cada abierto de una cubierta arrastra a todos sus subabiertos. Conserva esa propiedad y sustituye las inclusiones por flechas. Obtendrás una forma de hablar de localidad incluso si los objetos no tienen puntos.
+% sieve | Qué flechas entran en la criba | En el orden de subconjuntos de un conjunto de 3 elementos, las flechas son inclusiones. La criba generada por dos subconjuntos contiene todas las flechas que pasan por alguno de ellos.
+@ 1.18 | Criba sobre un objeto
+Una criba $S$ sobre $C$ es una familia de flechas con destino $C$ cerrada por precomposición. Si $f\in S$ y $fg$ tiene sentido, entonces $fg\in S$. Equivale a una subcategoría plena de $\cC/C$ estable hacia abajo, o a un subfuntor $S\subseteq yC=\Hom_{\cC}(-,C)$.
+@/
+@+ 1.19 | Topología de Grothendieck
+Una topología elige para cada $C$ las cribas cubrientes $J(C)$. La criba maximal cubre. Si $S$ cubre $C$ y $f:D\to C$, cubre $D$ la criba
+= f^*S=\{g:E\to D\mid fg\in S\}.
+Finalmente, si $S$ cubre $C$ y $f^*R$ cubre para toda $f\in S$, entonces $R$ cubre $C$. Son los axiomas de maximalidad, estabilidad por cambio de base y transitividad. Una topología más fina tiene más cribas cubrientes.
+@/
+@ 1.20 | Topología generada por familias
+Supongamos que hay productos fibrados. Basta especificar familias que contengan las cubiertas por un isomorfismo, sean estables por cambio de base y sean cerradas bajo refinamiento por composición. Una criba cubre si contiene la criba generada por una de esas familias.
+> Comprobación de la transitividad
++ Criba máxima y cambio de base
+La identidad genera la criba máxima. Si $S$ contiene una familia cubriente $(f_i:U_i\to U)_i$, al cambiar la base por $h:V\to U$ las proyecciones $V\times_U U_i\to V$ pertenecen a $h^*S$. Por hipótesis forman una familia cubriente.
++ Transitividad
+Supón que $S$ cubre y que $f^*R$ cubre para cada $f\in S$. Elige una familia cubriente $(f_i)_i$ en $S$ y otra $(g_{ij})_j$ en cada $f_i^*R$. Por definición del cambio de base, $f_i g_{ij}\in R$. Los compuestos cubren por el axioma de refinamiento y $R$ contiene toda la criba que generan.
+>/
+@/
+@ 1.21 | Pretopología
+Una elección $K$ de familias que satisface las tres condiciones de 1.20 se llama pretopología. Distintas pretopologías pueden generar la misma topología.
+@/
+@ 1.22 | Cinco elecciones de cubiertas
+En la topología trivial solo cubre la criba maximal. En la discreta cubren todas, incluida la vacía. La canónica es la más fina que hace gavillas a los representables. En la atómica cubren las no vacías, cuando dos flechas al mismo objeto admiten un refinamiento común. En la densa de un orden, toda $f$ al objeto debe admitir alguna $g$ con $fg\in S$.
+@/
+@ 1.23 | Sitio
+Un sitio es un par $(\cC,J)$ formado por una categoría y una topología de Grothendieck. Se dice pequeño si su categoría es pequeña, es decir, si objetos y flechas forman conjuntos.
+@/
+El lema de Yoneda transforma una sección $s\in F(C)$ en la familia de todas sus restricciones $F(f)s$. Para invertir esa transformación basta evaluar en $\id_C$. Por eso la condición de pegado admite una formulación sin puntos.
+@+ 1.24 | Gavilla de conjuntos en un sitio
+Para toda criba cubriente $S\hookrightarrow yC$ exigimos que restringir sea una biyección
+= F(C)\cong\operatorname{Nat}(yC,F)\longrightarrow\operatorname{Nat}(S,F).
+El miembro derecho parametriza familias compatibles. La sobreyectividad expresa existencia del pegado y la inyectividad expresa unicidad.
+@/
+@ 1.25 | Coeficientes y sitio anillado
+Una pregavilla $F:\cC^{\op}\to\cD$ es gavilla si $C\mapsto\Hom_{\cD}(Y,F(C))$ lo es para todo $Y$ de $\cD$. Un sitio anillado $(\cC,J,\cO)$ lleva una gavilla de anillos, llamada gavilla de estructura.
+@/
+@ 1.26 | Categoría abeliana de gavillas
+Para un sitio pequeño, las gavillas abelianas y las gavillas de $\cO$-módulos forman categorías abelianas. La extensión a otros coeficientes abelianos requiere las hipótesis de existencia y exactitud de la gavillificación correspondientes.
+@/
+@ 1.27 | El adjunto izquierdo de la inclusión
+En conjuntos, grupos abelianos y módulos sobre un sitio pequeño, la inclusión $i$ de gavillas en pregavillas tiene un adjunto izquierdo $a$. Preserva límites finitos y colímites, y en los casos abelianos es exacto. Un colímite de gavillas se calcula aplicando $a$ al colímite de las pregavillas subyacentes.
+@/
+? En la topología trivial, ¿qué pregavillas de conjuntos son gavillas? | Solo las constantes | Todas | Solo las representables | 1 | La única criba cubriente es $yC$. La restricción en 1.24 es la identidad. Esta es la elección decisiva para el topos de información.
+
+## comparacion | Cambiar de sitio sin perder las secciones
+Una función continua en la recta está determinada por sus restricciones a intervalos con extremos racionales. Esa base es pequeña y contiene suficientes abiertos para reconstruir la función. Veamos qué propiedad sustituye al hecho de ser una base.
+% basis | Del abierto a una base | El intervalo $(0,4)$ se cubre con abiertos menores. Las coincidencias sobre intersecciones permiten reconstruir una única sección global de la gavilla.
+@ 1.28 | Continuidad y cocontinuidad
+Dado $u:\cC\to\cD$ entre sitios, $u^*F=F\circ u^{\op}$ denota la precomposición. El funtor es continuo si $u^*$ lleva gavillas a gavillas. Es cocontinuo si para cada criba cubriente $S$ de $uC$ cubre $C$ la criba $\{f\mid u(f)\in S\}$. Con las condiciones de pequeñez usuales, esto equivale a que el adjunto derecho de $u^*$ preserve gavillas. Si $u\dashv v$, la continuidad de $u$ equivale a la cocontinuidad de $v$.
+@/
+@ 1.29 | La imagen inversa de abiertos
+Para $f:X\to Y$ continua, $u=f^{-1}:\mathcal O(Y)\to\mathcal O(X)$ conserva intersecciones finitas y cubiertas. Precomponer da la imagen directa de gavillas.
+! Precisión | La cocontinuidad que también menciona el ejemplo requiere hipótesis. Para el mapa de un conjunto discreto de dos puntos al punto, la cubierta por los dos abiertos unitarios genera una criba que no contiene el espacio entero. Su preimagen por $u$ solo contiene el vacío y no cubre el punto.
+@/
+@ 1.30 | Las tres operaciones sobre pregavillas
+En el marco pequeño, las extensiones de Kan izquierda y derecha proporcionan $u_!\dashv u^*\dashv u_*$. Si $u$ es cocontinuo, $a_{\cC}u^*i_{\cD}$ preserva límites finitos y colímites, conmuta con la gavillificación en el sentido de la fórmula y tiene por adjunto derecho la restricción de $u_*$.
+= (a_{\cC}u^*i_{\cD})a_{\cD}\cong a_{\cC}u^*
+Si $u$ es continuo y preserva los límites finitos existentes en una fuente finitamente completa, la restricción $u_s$ admite el adjunto izquierdo exacto a izquierda $u^s=a_{\cD}u_!i_{\cC}$.
+@/
+@ 1.31 | Topología inducida
+$J_u$ es la topología más fina sobre la fuente para la cual todas las gavillas de la meta se restringen a gavillas. Para una base plena densa, una familia cubre cuando su imagen genera una criba cubriente en el sitio grande.
+@/
+@+ 1.32 | Lema de comparación
+Sea $u:\cC\hookrightarrow\cD$ plenamente fiel y denso, en el sentido de que cada objeto de $\cD$ admite una cubierta por objetos de la imagen. Con la topología inducida en la subcategoría pequeña, restringir da una equivalencia
+= \Sh(\cD,J)\ \xrightarrow{\ \sim\ }\ \Sh(\cC,J_u).
+En el caso subcanónico, la equivalencia por restricción también fuerza la densidad. Para reconstruir una sección se toman sus datos en la base y se pegan. La dirección del funtor de restricción va del sitio grande a la base.
+@/
+@ 1.33 | Secciones globales sin objeto terminal en el sitio
+En la categoría de gavillas de conjuntos se define $\Gamma(F)=\Hom(1,F)$. Una sección global es una familia $s_C\in F(C)$ compatible con todas las flechas. Si el sitio tiene objeto terminal $e$, tal familia queda determinada por $s_e$. Para coeficientes abelianos se usa la misma descripción de familias con suma componente a componente.
+@/
+? ¿Por qué no basta una familia de intervalos que omite un punto $x$? | Porque ningún intervalo es abierto | Porque la restricción deja de ser un funtor | Porque no hay cubierta de un entorno de $x$ por esos intervalos | 2 | La criba de flechas procedentes de la familia no cubre el entorno. Por ejemplo, una gavilla concentrada en $x$ puede volverse trivial al restringirla a esa familia.
+
+## morfismos | Un mismo topos, distintos sitios
+El conjunto $\{a,b\}$ con abiertos $\varnothing,\{a\},\{a,b\}$ parece casi demasiado pequeño. Sin embargo, una gavilla en él ya contiene una función entre dos conjuntos arbitrarios. Una gráfica dirigida surge de una variación mínima de esa idea. En vez de una restricción, tomamos dos.
+% graph | Origen y destino de una flecha | Cada una de las 4 flechas tiene un único origen y un único destino. Selecciona una para ver a qué vértice la manda cada función.
+Los dos mapas $s,t:E\to V$ son las dos restricciones de una pregavilla sobre la categoría con dos objetos y dos flechas paralelas de $V$ a $E$. Una transformación natural es justamente un par de funciones que respeta los extremos de cada flecha.
+@+ 1.34 | Topos de Grothendieck
+Una categoría $\cE$ es un topos de Grothendieck si admite una equivalencia $\cE\simeq\Sh(\cC,J)$ para un sitio pequeño, con una elección de universo fija. La presentación por un sitio puede cambiar sin cambiar la categoría, salvo equivalencia.
+@/
+@ 1.35 | Topos de espacios, de acciones y de pregavillas
+El topos pequeño de $X$ se construye con sus abiertos. El grande se presenta con espacios sobre $X$ y cubiertas locales del dominio, fijando tamaños. Una categoría pequeña $\cC$ determina el topos de pregavillas $\widehat{\cC}=\Set^{\cC^{\op}}$.
+El topos inicial es la categoría degenerada $\Sh(\varnothing)\simeq\mathbf 1$ y el terminal es $\Sh(*)\simeq\Set$. La categoría de objetos **sobre** $X$ en $\cE$ forma el topos rebanada $\cE/X$. Un grupo $G$, visto como categoría con un objeto, da el topos clasificante $BG$ de conjuntos con acción derecha de $G$. También existen acciones de un grupo interno en un topos.
+! Precisión | La categoría puntual con topología trivial da conjuntos. Para obtener la categoría degenerada hay que imponer también la cubierta vacía.
+@/
+@ 1.36 | El espacio de Sierpiński
+Para los tres abiertos indicados, $F(\varnothing)$ es unitario. El resto del dato es una aplicación $F(\{a,b\})\to F(\{a\})$. Las transformaciones naturales son cuadrados conmutativos. Así se obtiene también el topos de pregavillas sobre la categoría de una sola flecha no identidad.
+@/
+@ 1.37 | Anillo y módulos internos
+Un topos anillado $(\cE,A)$ contiene un objeto anillo $A$. Los módulos izquierdos internos son objetos abelianos $M$ con una acción $A\times M\to M$ que satisface los diagramas de unidad, asociatividad y distributividad. Los morfismos conmutan con la acción. Para módulos derechos se invierte el lado de la acción.
+@/
+@ 1.38 | Módulo libre sobre un objeto
+Si $U$ olvida la estructura de módulo, $A[X]$ representa la elección de imágenes de los generadores. Naturalmente en $X$ y $M$,
+= \Hom_A(A[X],M)\cong\Hom_{\cE}(X,UM). :: 24
+@/
+@ 1.39 | Límites de gavillas
+La inclusión de gavillas en pregavillas preserva los límites pequeños. Es el adjunto derecho de la gavillificación. Concretamente, las condiciones de pegado son límites y los límites conmutan entre sí.
+@/
+@ 1.40 | Criterio de adjunción
+Para un funtor $F$ con fuente un topos de Grothendieck y destino localmente pequeño, preservar todos los colímites pequeños equivale a admitir adjunto derecho. El sentido difícil usa el teorema especial del funtor adjunto, pues la fuente es cocompleta, posee un conjunto de clases de cocientes por objeto y tiene un conjunto de generadores.
+! Terminología | La continuidad del inciso (iii) se interpreta con las topologías canónicas en el marco de topos. En este contexto, precomponer cada representable del destino da una gavilla para la topología canónica de la fuente, representada por el adjunto derecho. Preservar límites por sí solo sería otra condición.
+@/
+@+ 1.41 | Morfismo geométrico
+Una flecha geométrica $f:\cE\to\cE'$ consta de una adjunción
+= f^*:\cE'\rightleftarrows\cE:f_*,\qquad f^*\dashv f_*,
+en la que la imagen inversa $f^*$ preserva límites finitos. Además preserva colímites por ser adjunto izquierdo. La tesis toma como transformaciones geométricas las transformaciones naturales entre imágenes directas.
+@/
+@ 1.42 | Morfismo de topos anillados
+Un morfismo $(\cE,A)\to(\cE',A')$ consiste en $f$ geométrico y un morfismo de anillos $f^*A'\to A$. Por adjunción puede expresarse como $A'\to f_*A$.
+@/
+@ 1.43 | Morfismo esencial
+Es esencial si existe un tercer funtor $f_!$ con $f_!\dashv f^*\dashv f_*$. Entonces $f^*$ también preserva límites pequeños. La invertibilidad de la unidad de $f^*\dashv f_*$ equivale a la de la counidad de $f_!\dashv f^*$. Asimismo, $f_!$ es plenamente fiel si y solo si $f_*$ lo es.
+@/
+@ 1.44 | Ejemplos geométricos
+Una aplicación continua induce morfismos de topos de espacios por imagen inversa y directa, y en el sitio grande por cambio de base. Cada funtor de categorías pequeñas da un morfismo esencial entre topos de pregavillas por las dos extensiones de Kan. Para pasar a gavillas hay que comprobar que los adjuntos correspondientes descienden.
+Hay un único morfismo, salvo isomorfismo, del topos inicial a $\cE$ y de $\cE$ a $\Set$. En este último las operaciones son objeto constante y secciones globales. La proyección $j_X:\cE/X\to\cE$ es esencial, con $j_X^*(Y)=(X\times Y\to X)$ y $j_{X!}$ el olvido al dominio. Un homomorfismo $G\to H$ induce $BG\to BH$ mediante inducción, restricción y coinducción de acciones.
+@/
+? ¿Qué condición adicional necesita una adjunción $L\dashv R$ para que $L$ sea la imagen inversa de un morfismo geométrico? | $L$ preserva límites finitos | $R$ es una equivalencia | $L$ es plenamente fiel | 0 | La adjunción ya garantiza que $L$ preserva colímites. Para la exactitud a izquierda basta que preserve el terminal y los productos fibrados.
+
+## puntos | Puntos, fibras y lógica interna
+Un punto ordinario permite evaluar una función. Un punto de un topos permite extraer un conjunto de cada objeto de manera compatible con los límites finitos y los colímites. Los abiertos, por su parte, tienen sentido incluso si no hay puntos.
+@ 1.45 | Punto de un topos
+Un punto es un morfismo geométrico $p:\Set\to\cE$. Su funtor fibra $p^*$ da $F_p=p^*F$. Una vecindad es un par $(X,s)$ con $s\in p^*X$ y las flechas respetan los elementos elegidos. Los abiertos son los subobjetos del terminal. Con las transformaciones entre imágenes directas, la categoría de puntos es opuesta a la de funtores fibra.
+@/
+@ 1.46 | La fibra como colímite
+Con las flechas de restricción hacia vecindades más finas, la fórmula de los gérmenes es
+= F_p\cong\varinjlim_{(X,s)\in\mathrm{Vois}(p)^{\op}}\Hom_{\cE}(X,F).
+El mapa envía $u:X\to F$ a $p^*u(s)$. Un elemento $a\in F_p$ está representado por la identidad de $(F,a)$. Cada otro representante se identifica con ella por la flecha $u$. Puede trabajarse en una familia pequeña cofinal de vecindades.
+! Dirección de la construcción | La fórmula impresa usa un límite. La identificación de representantes de un germen se hace mediante el colímite de las restricciones a vecindades más finas.
+@/
+@ 1.47 | El caso de un espacio
+La inclusión $x:*\to X$ da un punto con fibra $F_x$ igual al tallo de la gavilla. Los abiertos que contienen a $x$ bastan para calcularlo. Una subgavilla del terminal equivale a un abierto, la unión de los abiertos donde tiene sección.
+@/
+@ 1.48 | Los dos puntos de Sierpiński
+La sobrificación de un espacio identifica puntos con cerrados irreducibles no vacíos, sin cambiar su topos de gavillas. En Sierpiński esos cerrados son $\{b\}$ y $\{a,b\}$, cerraduras de $b$ y $a$. Si la gavilla se presenta por $B\to A$, sus fibras en $b$ y $a$ son $B$ y $A$. Hay una relación de especialización entre los dos puntos.
+@/
+@ 1.49 | Un topos no degenerado sin puntos
+Considera los medibles de $[0,1]$ módulo conjuntos nulos, con cubiertas por uniones numerables módulo nulos. Es un caso sin átomos del ejemplo de la tesis. El topos no es degenerado porque el vacío y el total son distintos, pero no admite puntos.
+> Argumento mediante intervalos diádicos
++ Lo que impondría un punto
+La imagen inversa de un punto llevaría cada subobjeto del terminal a uno de los dos subobjetos del conjunto de un elemento. Esta valoración preservaría los encuentros finitos y las uniones de los recubrimientos. Llamemos verdadero al valor máximo.
++ Elegir intervalos cada vez más pequeños
+En cada partición diádica debe ser verdadero algún intervalo porque la unión es el total. Dos intervalos distintos del mismo nivel tienen intersección nula, así que se elige exactamente uno. Los elegidos $I_n$ son anidados y su medida es $2^{-n}$.
++ Usar una cubierta numerable
+La intersección de todos los $I_n$ es nula. Los complementos cubren el total módulo nulos. Ninguno puede ser verdadero, pues su intersección con el correspondiente $I_n$ es vacía. Esto contradice la propiedad de cubierta. El argumento solo usa preservación de encuentros finitos.
+>/
+@/
+% heyting | Lógica de tres abiertos | En Sierpiński, los abiertos forman la cadena $0<a<1$. Prueba a negar el abierto intermedio dos veces y compara el resultado con el punto de partida.
+@+ 1.50 | Álgebra de Heyting
+Una retícula acotada es un álgebra de Heyting si, para cada $x$, el operador $z\mapsto z\wedge x$ tiene adjunto derecho $y\mapsto (x\Rightarrow y)$. En otras palabras,
+= z\leq(x\Rightarrow y)\quad\Longleftrightarrow\quad z\wedge x\leq y.
+Se define $\neg x=(x\Rightarrow 0)$. En abiertos de un espacio, $U\Rightarrow V=\operatorname{int}((X\setminus U)\cup V)$.
+@/
+@ 1.51 | Lógica de los subobjetos
+Para todo objeto $A$ de un topos, $\operatorname{Sub}(A)$ es un álgebra de Heyting. El encuentro es el producto fibrado de subobjetos y la unión es la imagen del coproducto. La implicación es el mayor subobjeto cuya intersección con el antecedente está contenida en el consecuente.
+> Verificación en un topos de Grothendieck
++ Proponer un candidato
+Fijados $U,V\subseteq A$, reúne todos los subobjetos $W$ que satisfacen $U\wedge W\leq V$. Llama $D$ a su unión. Cada candidato está contenido en $D$, de modo que solo falta probar que $D$ también es admisible.
++ Comprobar la propiedad universal
+El cambio de base preserva las uniones de subobjetos en un topos de Grothendieck. Aplicado a la inclusión de $U$, da
+= U\wedge D=\bigvee_{W:\,U\wedge W\le V}(U\wedge W)\le V.
+Así $Z\le D$ equivale a $U\wedge Z\le V$. Esta es precisamente la adjunción que define $D=U\Rightarrow V$.
+>/
+@/
+? En $0<a<1$, ¿cuánto vale $a\vee\neg a$? | $1$ | $0$ | $a$ | 2 | Solo $0$ tiene encuentro nulo con $a$. Por tanto $\neg a=0$ y $a\vee\neg a=a$. La ley del tercero excluido puede fallar.
+
+## nervio | Calcular cohomología con cadenas de flechas
+En un topos de pregavillas podemos calcular el funtor derivado con un complejo explícito. La idea es registrar valores en objetos, luego en flechas y después en composiciones. El signo alternante hace que cada término aparezca dos veces con signos opuestos al aplicar dos diferenciales.
+% nerve | Las caras de una cadena | Una cadena de 2 flechas tiene tres caras. Eliminar el vértice intermedio compone las dos flechas. Los extremos conservan solo una.
+@ 1.52 | Inyectivos en el topos
+Para un topos de Grothendieck $\cE$, tanto $\Ab(\cE)$ como los $A$-módulos internos, si hay un anillo $A$, son categorías abelianas con suficientes inyectivos. Esto permite derivar $\Hom_A(M,-)$.
+@/
+@ 1.53 | Equilibrio del bifuntor Hom
+Si $P_\bullet\to M$ es una resolución proyectiva y $N\to I^\bullet$ una inyectiva, los dos cálculos de $\Ext^i_A(M,N)$ se comparan mediante el complejo total de $\Hom_A(P_\bullet,I^\bullet)$.
+= \Hom_A(M,I^\bullet)\simeq_{\rm qis}\Hom_A(P_\bullet,N).
+! Orden de los argumentos | Se resuelve proyectivamente el primer argumento e inyectivamente el segundo. Este orden corrige el intercambio de $M$ y $N$ en la frase impresa. La comparación pasa por dos cuasi-isomorfismos.
+@/
+@ 1.54 | Sucesiones exactas largas
+Los funtores $\Ext^i_A(M,N)$ son cohomológicos en $N$ y contravariantes en $M$, con $\Ext^0_A=\Hom_A$. Derivar en $N$ permite borrar los grados positivos por su inclusión en un inyectivo. Para $X\in\cE$ se obtiene
+= H^i_{\cE}(X,N)=\Ext^i_A(A[X],N),\qquad H^i_{\cE}(N)=H^i_{\cE}(1,N).
+En grado cero recuperamos $\Hom_{\cE}(X,UN)$ y $\Gamma(UN)$. Para objetos abelianos se toma el anillo de enteros interno.
+@/
+@ 1.55 | Invariancia bajo equivalencia
+Si $T:\cE\to\cE'$ es una equivalencia, transporta el anillo y los módulos, y da isomorfismos naturales
+= \Ext^i_A(M,N)\cong\Ext^i_{TA}(TM,TN),\qquad H^i_{\cE}(X,N)\cong H^i_{\cE'}(TX,TN).
+La razón es que la equivalencia respeta Hom, exactitud e inyectivos. Podemos transportar una resolución completa.
+@/
+@ 1.56 | Localización sobre un objeto
+Para la proyección $j_X:\cE/X\to\cE$ y su adjunto izquierdo exacto en módulos,
+= \Ext^i_{j_X^* A}(M,j_X^*N)\cong\Ext^i_A(j_{X!}M,N).
+Como $j_X^*$ es el adjunto derecho de un funtor exacto, preserva inyectivos. Para $M=j_X^*A$ se obtiene $H^i_{\cE/X}(j_X^*N)\cong H^i_{\cE}(X,N)$.
+! Precisión | La dependencia de $X$ importa. En conjuntos, si $X$ tiene dos elementos y $N=\Z$, las secciones en la rebanada forman $\Z^2$, mientras que las globales sobre el terminal forman $\Z$.
+@/
+@ 1.57 | Nervio y cocadenas con coeficientes
+Un $n$-símplice del nervio es una cadena $C_0\xrightarrow{f_1}\cdots\xrightarrow{f_n}C_n$. Una cara suprime un objeto y compone cuando es interior. Una degeneración inserta una identidad. Para $M:\cC^{\op}\to\Ab$, con las flechas escritas en este orden,
+= C^n(\cC,M)=\prod_{C_0\to\cdots\to C_n}M(C_0).
+Si $\sigma$ es una cadena de longitud $n+1$, se define
+= (dc)(\sigma)=M(f_1)c(d_0\sigma)+\sum_{i=1}^{n+1}(-1)^i c(d_i\sigma).
+El transporte por $M(f_1)$ permite sumar todos los términos en la misma fibra.
+@/
+@+ 1.58 | Del topos al complejo concreto
+Para una categoría pequeña $\cC$ y una pregavilla abeliana $M$, la cohomología del topos de pregavillas es la del complejo del nervio con estos coeficientes.
+= H^i_{\widehat{\cC}}(M)\cong H^i(C^\bullet(\cC,M)).
+> Demostración por representables libres
++ Resolver la pregavilla constante
+Toma $P_n=\bigoplus_{C_0\to\cdots\to C_n}\Z[yC_0]$ con el borde alternado. En la primera cara se aplica el mapa de representables inducido por $f_1$. En las demás se conserva el primer objeto. El aumento $P_0\to\underline{\Z}$ envía cada generador a $1$.
++ Verificar la proyectividad
+La adjunción del grupo abeliano libre y el lema de Yoneda dan
+= \Hom(\Z[yC_0],M)\cong M(C_0).
+Evaluar en un objeto es exacto en pregavillas. Por tanto cada sumando es proyectivo y también lo es su suma directa.
++ Probar la exactitud
+Al evaluar en $D$ quedan cadenas $D\to C_0\to\cdots\to C_n$. Forman el nervio de $D/\cC$, categoría con objeto inicial $\id_D$. Anteponer la identidad define una contracción del complejo aumentado. La primera cara devuelve la cadena original y las otras se cancelan con las de la cadena más corta. La exactitud se comprueba en cada $D$.
++ Aplicar el funtor de morfismos
+Al aplicar $\Hom(-,M)$, cada suma directa se transforma en el producto de las evaluaciones $M(C_0)$. La primera cara se convierte en $M(f_1)$. Recuperamos el complejo de [1.57](#r1.57), que calcula los derivados de $\Hom(\underline{\Z},-)$ y, por ello, la cohomología de secciones globales.
+>/
+@/
+Vamos a conservar el método de resolución y cambiar los coeficientes. Antes necesitamos saber con precisión qué magnitudes de información intentamos recuperar.
+? Si $\cC$ tiene terminal $e$, ¿cuánto vale $H^1_{\widehat{\cC}}(M)$? | $M(e)$ | $0$ | El producto de todos los $M(C)$ | 1 | Las secciones globales se calculan evaluando en $e$. La evaluación es exacta en pregavillas, por lo que sus derivados positivos se anulan. En el capítulo 3 derivaremos Hom en módulos sobre otro anillo.

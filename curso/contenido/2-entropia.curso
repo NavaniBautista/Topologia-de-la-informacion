@@ -1,0 +1,299 @@
+# entropia | 2 | Teoría de Shannon y de von Neumann | Entropía
+~ Una probabilidad se multiplica al encadenar sucesos condicionales. Su logaritmo convierte el producto en suma. Al promediar esa suma aparece la identidad que, en el siguiente capítulo, reconoceremos como una ecuación de cociclo.
+
+## shannon | La incertidumbre de una moneda
+Una moneda cae en cara con probabilidad $p$. Si $p=1$, ver cara era seguro y ganamos cero bits. Si $p=1/8$, observar cara aporta tres bits de sorpresa. Pero ese resultado solo ocurre una vez de cada ocho en promedio. Para comparar monedas necesitamos la media de las sorpresas.
+= h_2(p)=-p\log_2 p-(1-p)\log_2(1-p).
+% binary | Entropía de Bernoulli | Los dos sumandos alcanzan sus máximos en puntos distintos. La suma alcanza 1 bit exactamente en $p=1/2$. Los extremos son leyes de Dirac.
+: Unidades | Con logaritmos naturales obtenemos nats. Para pasar de nats a bits se divide entre $\ln 2$. El signo de una desigualdad no cambia.
+@+ 2.1 | Entropía de Shannon
+Para una variable discreta $X$ de ley $p_X$, el contenido de información del resultado $x$ en su soporte es $-\log_2p_X(x)$. La entropía es su esperanza.
+= H(X)=-\sum_{x\in\supp p_X}p_X(x)\log_2p_X(x) :: 46
+En un alfabeto numerable puede valer $+\infty$. Solo importa la ley. Renombrar los resultados de modo inyectivo no cambia la suma.
+@/
+@ 2.2 | Continuidad, concavidad y extremos
+En un alfabeto finito, $H$ es continua y cóncava. Para pesos $w_i\geq0$ que suman uno y leyes $P_i$,
+= H\left(\sum_iw_iP_i\right)\ge\sum_i w_i H(P_i). :: 47
+La uniforme en $n$ puntos tiene entropía $\log_2 n$, creciente en $n$. Se tiene $0\le H(P)\le\log_2|\supp P|$. La igualdad inferior caracteriza las masas de Dirac y la superior la uniforme sobre el soporte.
+> Demostración en un alfabeto finito
++ Estudiar la contribución de un solo resultado
+Pon $g(t)=-t\log_2 t$ para $t>0$ y $g(0)=0$. El límite en cero coincide con esa elección. En el interior,
+= g''(t)=-\frac{1}{t\ln 2}<0.
+La función es estrictamente cóncava en $[0,1]$. La continuidad y la concavidad de $H$ se obtienen sumando las contribuciones en el alfabeto finito.
++ Encontrar el mínimo
+Cada $g(p_i)$ es no negativo y solo se anula en 0 y 1. Para que la suma sea cero, todos los pesos deben estar en esos extremos. Como suman uno, exactamente un resultado tiene probabilidad uno.
++ Encontrar el máximo sobre el soporte
+Sea $m$ el número de masas positivas. Aplica Jensen con pesos iguales a esas $m$ masas,
+= \frac{1}{m}\sum_{p_i>0}g(p_i)\le g\left(\frac{1}{m}\sum_{p_i>0}p_i\right)=g(1/m).
+Al multiplicar por $m$ queda $\log_2 m$. Por concavidad estricta hay igualdad exactamente para la uniforme en el soporte. La función $\log_2 m$ es creciente.
+>/
+! Alcance | En un alfabeto infinito la continuidad general falla. La ley con masa $1-1/n$ en cero y el resto uniforme en $2^n$ puntos nuevos converge en variación total a una masa de Dirac. Su entropía es $h_2(1/n)+1$, que tiende a un bit.
+@/
+@ 2.3 | Entropía conjunta y subaditividad
+Para variables finitas, $H(X,Y)=H(Y,X)$ y
+= H(X)\le H(X,Y)\le H(X)+H(Y).
+La igualdad a la derecha equivale a independencia. La subaditividad fuerte afirma
+= H(X,Y,Z)+H(Y)\le H(X,Y)+H(Y,Z).
+Hay igualdad si y solo si $X$ y $Z$ son condicionalmente independientes dado $Y$. La diferencia entre la derecha y la izquierda es un promedio de informaciones mutuas de las leyes condicionadas por $Y=y$.
+@/
+@ 2.4 | Entropía condicional
+Para cada $y$ de masa positiva, escribimos $p(x\mid y)=p(x,y)/p_Y(y)$. La incertidumbre media que subsiste al conocer $Y$ es
+= H(X\mid Y)=-\sum_{p(x,y)>0}p(x,y)\log_2\frac{p(x,y)}{p_Y(y)}. :: 49
+Equivale a $\sum_y p_Y(y)H(X\mid Y=y)$, omitiendo ramas de peso nulo.
+@/
+@+ 2.5 | Regla de la cadena
+= H(X\mid Y)=H(X,Y)-H(Y). :: 50
+> Demostración término a término
++ Fijar el soporte de la suma
+Escribe $p_{xy}=P(X=x,Y=y)$ y $q_y=P(Y=y)$. Si $p_{xy}>0$, entonces $q_y>0$. En la definición de entropía condicional podemos sustituir la ley de cada fibra por $p_{xy}/q_y$.
+= H(X\mid Y)=-\sum_{p_{xy}>0}p_{xy}\log_2\frac{p_{xy}}{q_y}.
++ Desarrollar el logaritmo
+Usa $\log(a/b)=\log a-\log b$. El signo exterior invierte el signo del segundo término,
+= H(X\mid Y)=-\sum_{p_{xy}>0}p_{xy}\log_2 p_{xy}+\sum_{p_{xy}>0}p_{xy}\log_2 q_y.
++ Reconocer las dos entropías
+La primera suma, con su signo, es $H(X,Y)$. En la segunda, $\log_2 q_y$ es constante al variar $x$. Sumar los pesos de la fibra da
+= \sum_{q_y>0}\left(\sum_x p_{xy}\right)\log_2 q_y=\sum_{q_y>0}q_y\log_2 q_y=-H(Y).
+Por tanto $H(X,Y)=H(Y)+H(X\mid Y)$. En ningún paso se ha condicionado sobre una fibra de masa cero.
+>/
+@/
+@ 2.6 | Condicionar y encadenar
+Se cumple $0\le H(X\mid Y)\le H(X)$. La igualdad superior equivale a independencia, en particular si $Y$ es constante. La inferior equivale a que $X$ sea función de $Y$ casi seguramente. Iterar la regla da
+= H(X_1,\ldots,X_n\mid Y)=\sum_{i=1}^n H(X_i\mid Y,X_1,\ldots,X_{i-1}).
+! Corrección de los incisos 2.6(ii) y 2.9(ii) | La dirección de la función importa. Si $X$ es una moneda justa y $Y$ una constante, $Y$ es función de $X$, pero $H(X\mid Y)=1$. Para que valga cero, cada ley condicional de $X$ debe concentrarse en un solo punto.
+@/
+? Una urna tiene cuatro resultados con probabilidades $(1/2,1/4,1/8,1/8)$. ¿Cuál es su entropía? | $2$ bits | $1{,}75$ bits | $1{,}5$ bits | 1 | Las sorpresas son $1,2,3,3$. Su media ponderada es $1/2+2/4+3/8+3/8=7/4$ bits, menor que los dos bits de la uniforme.
+
+## dependencia | Información compartida y divergencia
+Imagina que transmites un bit justo por un canal que lo invierte con probabilidad $\varepsilon$. Si siempre lo invierte, basta cambiar el nombre de las salidas para reconstruir el mensaje. Si lo invierte una vez de cada dos al azar, la salida deja de decirnos algo sobre la entrada.
+% channel | Canal binario simétrico | Cada celda contiene una probabilidad conjunta. La información mutua vale $1-h_2(\varepsilon)$ bits. En $\varepsilon=1/2$ todas las celdas pesan $1/4$.
+@ 2.7 | Divergencia de Kullback y Leibler
+Para leyes $p,q$ sobre el mismo alfabeto,
+= D_{\rm KL}(p\Vert q)=\sum_{p(x)>0}p(x)\log_2\frac{p(x)}{q(x)}. :: 51
+Vale $+\infty$ si alguna masa positiva de $p$ recibe masa cero en $q$. Siempre es no negativa, se anula exactamente si $p=q$ y en general cambia al cambiar el orden de los argumentos.
+> Desigualdad de Gibbs
++ Separar el caso infinito
+Si $q(x)=0$ en algún punto del soporte de $p$, la divergencia es infinita por convenio. En el resto de la prueba, $t_x=q(x)/p(x)$ es positivo para cada $x$ con $p(x)>0$.
++ Aplicar la desigualdad de la tangente
+La convexidad estricta de $-\ln t$ da $-\ln t\ge1-t$ con igualdad solo en $t=1$. Multiplica por $p(x)$ y suma,
+= (\ln 2)D_{\rm KL}(p\Vert q)\ge\sum_{p(x)>0}(p(x)-q(x))=1-\sum_{p(x)>0}q(x)\ge0.
++ Caracterizar la igualdad
+Si la divergencia es cero, la primera desigualdad debe ser igualdad en cada punto de peso positivo. Allí $q(x)=p(x)$. La normalización no deja masa de $q$ fuera del soporte. Recíprocamente, al tomar $q=p$ todos los logaritmos se anulan.
+>/
+@/
+@+ 2.8 | Información mutua
+La información mutua es la divergencia entre la ley conjunta y el modelo independiente de las mismas marginales. Esta divergencia en general carece de simetría como función de dos leyes arbitrarias.
+= I(X;Y)=D_{\rm KL}(p_{XY}\Vert p_X\otimes p_Y)=\sum_{p(x,y)>0}p(x,y)\log_2\frac{p(x,y)}{p_X(x)p_Y(y)}. :: 52
+Usamos $I(X;Y)$ para la cantidad que la tesis denota $H(X:Y)$.
+@/
+@ 2.9 | Simetría y casos de igualdad
+$I(X;Y)=I(Y;X)$ y $0\le I(X;Y)\le \min\{H(X),H(Y)\}$. El cero equivale a independencia. Se alcanza $H(X)$ precisamente cuando $X$ queda determinada por $Y$ casi seguramente, por la corrección explicada en 2.6.
+@/
+@ 2.10 | Dos formas de medir la reducción de incertidumbre
+= I(X;Y)=H(X)-H(X\mid Y)=H(Y)-H(Y\mid X).
+Al desarrollar los tres logaritmos de 2.8 obtenemos $H(X)+H(Y)-H(X,Y)$. La regla de la cadena da las dos expresiones. La cota inferior y su caso de igualdad se deducen de 2.7.
+@/
+@ 2.11 | Información de interacción
+Para una familia $X_1,\ldots,X_n$ y $X_I=(X_i)_{i\in I}$ se define la suma alternada
+= I_n=\sum_{\varnothing\ne I\subseteq\{1,\ldots,n\}}(-1)^{|I|-1}H(X_I). :: 55
+En grado dos se recupera $I(X;Y)$. Con tres variables el resultado puede ser negativo.
+> Tres bits con dependencia invisible por pares
++ Construir la ley conjunta
+Toma dos bits justos independientes $X,Y$ y define $Z=X\oplus Y$ por suma módulo dos. Las ternas posibles son $000,011,101,110$, cada una con probabilidad $1/4$.
++ Comparar las proyecciones
+Cada coordenada es una moneda justa. Cada par recorre las cuatro combinaciones una sola vez. Así, $H(X)=H(Y)=H(Z)=1$ y las tres entropías de pares valen 2. Como la tercera coordenada se determina a partir de las otras dos, $H(X,Y,Z)=2$.
++ Alternar los signos
+Sustituye las tres contribuciones individuales, las tres de pares y la conjunta en (55),
+= I_3=3\cdot 1-3\cdot 2+2=-1.
+Cada par es independiente. La dependencia aparece al considerar el conjunto de los tres bits. El signo depende de la convención elegida en la tesis.
+>/
+@/
+? ¿Qué información queda si el canal siempre invierte la entrada justa? | Ninguna | Medio bit | Un bit | 2 | Con $\varepsilon=1$ la transformación es una biyección. Se cumple $H(X\mid Y)=0$ y por tanto $I(X;Y)=1$.
+
+## procesos | Tasas de entropía y densidades
+La entropía de un bloque puede crecer indefinidamente aunque el alfabeto sea finito. Para medir la novedad por símbolo se divide la entropía del bloque entre su longitud. El resultado distingue una secuencia de monedas independientes de otra que repite el primer lanzamiento.
+@ 2.12 | Tasa de entropía de un proceso
+Para un proceso discreto, cuando existe el límite,
+= h(X)=\lim_{n\to\infty}\frac{H(X_0,\ldots,X_n)}{n+1}. :: 57
+Si los símbolos son independientes con ley común $p$, la regla de la cadena da $(n+1)H(p)$ en el numerador. Si todos repiten $X_0$, el numerador es constante y la tasa es cero para $H(X_0)$ finita.
+@/
+% markov | Una cadena de dos estados | El parámetro $a$ controla el salto de 0 a 1. Fijamos el regreso en $b=0{,}25$. El gráfico compara el peso del estado 1 en cada instante con el límite estacionario.
+En «Sin salto», $a=0$ y el estado inicial 0 es absorbente. La trayectoria es constante y la tasa vale cero por cálculo directo. En este extremo ninguna potencia de $P$ tiene todas sus entradas positivas. Para $0<a<1$ basta la primera potencia y para $a=1$ basta la segunda.
+@+ 2.13 | Tasa de una cadena de Markov
+Sea $P=(p_{ij})$ una matriz estocástica finita cuyas potencias son estrictamente positivas desde cierto índice. Hay una única ley estacionaria $m=mP$. Para toda ley inicial $\mu$, $\mu P^n\to m$ y
+= h(X)=-\sum_{i,j}m_i p_{ij}\log_2p_{ij}. :: 58
+> Demostración por contracción y promedio
++ Extraer una masa común
+Elige $k$ con $P^k$ positiva. Sea $b_j=\min_i(P^k)_{ij}$ y $\epsilon=\sum_j b_j>0$. Cada fila de $P^k$ contiene la misma subprobabilidad $b$. Si $\epsilon=1$, todas las filas son idénticas. En otro caso, $R_{ij}=((P^k)_{ij}-b_j)/(1-\epsilon)$ es una matriz estocástica.
++ Contraer la distancia entre dos leyes
+Para $\mu,\nu$ la masa común se cancela en la resta. Como multiplicar por $R$ no aumenta la norma $\ell^1$, resulta
+= \|\mu P^k-\nu P^k\|_1\le(1-\epsilon)\|\mu-\nu\|_1.
+Si $\epsilon=1$ el lado izquierdo es cero y la misma cota se cumple.
++ Recuperar el límite para todos los tiempos
+El simplex es completo. La contracción tiene un único punto fijo $m$. Como $(mP)P^k=(mP^k)P=mP$, la unicidad da $mP=m$. Para $0\le r<k$, aplica la contracción a la ley inicial $\mu P^r$. Cada subsucesión $\mu P^{nk+r}$ converge al mismo $m$.
++ Promediar las entropías de transición
+La regla de la cadena y la propiedad de Markov reducen la información de la trayectoria a
+= H(X_0,\ldots,X_n)=H(\mu)+\sum_{t=0}^{n-1}\sum_i(\mu P^t)_i H(P_{i\cdot}).
+Divide entre $n+1$. El término inicial desaparece y el promedio de Cesàro de los demás converge a $\sum_i m_i H(P_{i\cdot})$. Expandir cada entropía de fila da (58).
+>/
+@/
+@ 2.14 | Variables con densidad
+Sean $f_X,f_Y$ densidades y $f_{XY}$ una densidad conjunta respecto de la medida producto. Cuando las integrales estén definidas,
+= \begin{aligned}h(X)&=-\int f_X\log_2 f_X\,d\mu_X,\\ h(X\mid Y)&=-\int f_{XY}\log_2(f_{XY}/f_Y)\,d\mu_{XY},\\ D(f\Vert g)&=\int f\log_2(f/g)\,d\mu,\\ I(X;Y)&=D(f_{XY}\Vert f_X f_Y).\end{aligned}
+Como en el caso discreto, la divergencia es infinita si falla la continuidad absoluta. La entropía diferencial puede ser negativa. Por ejemplo, la uniforme en $[0,L]$ vale $\log_2 L$ y cambia al reescalar el eje.
+! Corrección de (60) | El denominador para $X$ dado $Y$ es $f_Y(y)$. Dividir por $f_X(x)$ intercambia el papel de las variables.
+@/
+? Si las dos filas de $P$ son $(3/4,1/4)$, ¿cuál es la tasa? | $h_2(1/4)$ | $1$ | $0$ | 0 | La ley siguiente es la misma cualquiera que sea el estado actual. Las dos entropías de fila coinciden y los pesos estacionarios suman uno.
+
+## axiomas | ¿Por qué aparece el logaritmo?
+Supón que el primer resultado, de masa $p_i$, esconde dos posibilidades. Al separarlas añadimos la incertidumbre de una moneda de parámetro $\lambda$, pero solo en la fracción $p_i$ de los ensayos. La regla de agrupamiento aplicada a una cantidad desconocida $F$ exige
+= \begin{aligned}F(\ldots,\lambda p_i,(1-\lambda)p_i,\ldots)&=F(\ldots,p_i,\ldots)\\ &\quad+p_i F(\lambda,1-\lambda).\end{aligned} :: 64
+% grouping | Dos formas de agrupar tres sucesos | Las masas $1/2,1/3,1/6$ son las mismas en ambos árboles. Compara la contribución de la primera pregunta y la de la segunda, ponderada por la probabilidad de llegar a ella.
+@ 2.15 | Axiomas de Shannon
+Para una función real sobre leyes finitas, continuidad en cada simplex, crecimiento no decreciente sobre las uniformes y aditividad fuerte por escisión binaria caracterizan $F=cH$ con $c\ge0$. Si se exige crecimiento estricto, $c>0$.
+@/
+@ 2.16 | Axiomas de Khinchin
+Continuidad, simetría, invariancia al añadir ceros, maximalidad en la uniforme de cada tamaño y la identidad de refinamiento
+= F((p_iq_{ij})_{i,j})=F((p_i)_i)+\sum_i p_i F((q_{ij})_j) :: 66
+caracterizan $F=cH$ con $c\ge0$. Cada fila $q_{i\cdot}$ es una ley. Si se lee el inciso (v) impreso con $H$ en vez de $F$, el inciso no restringe el signo de $c$.
+@/
+@ 2.17 | Faddeev y Tverberg
+Supón simetría y escisión binaria. Para Faddeev se pide que $u(t)=F(t,1-t)$ sea continua y no idénticamente nula. Resulta $F=cH$ con $c\ne0$. Para Tverberg basta la integrabilidad de Lebesgue de $u$ y se admite $c\in\R$. Los múltiplos indicados satisfacen los axiomas respectivos.
+@/
+@+ 2.18 | Ecuación fundamental de la información
+Sean $x,y\ge0$, $x+y\le1$ y $x,y<1$. Una función $u:[0,1]\to\R$ medible o acotada que satisface para todos esos pares
+= \begin{aligned}u(1-x)+(1-x)u\left(\frac{y}{1-x}\right)\\ =u(y)+(1-y)u\left(\frac{1-x-y}{1-y}\right)\end{aligned} :: 70
+es de la forma $u=c h_2$. Recíprocamente, cualquier múltiplo de la entropía binaria es solución.
+! Corrección de (70) | El último argumento corresponde a la masa condicional de la rama central. La fracción impresa $x/(1-x-y)$ puede incluso salir de $[0,1]$. La versión aquí usada concuerda con (154).
+> De tres masas a la caracterización en cualquier tamaño
++ Recorrer dos árboles para tres masas
+Usa los pesos $(y,1-x-y,x)$. En el primer árbol agrupa los dos primeros con peso total $1-x$. Dentro de ese grupo la primera masa ocupa la fracción $y/(1-x)$. En el segundo separa $y$ primero y mide la masa central dentro del grupo de peso $1-y$.
++ Reconocer el alcance de la ecuación
+Para $u=h_2$ la [regla de la cadena](#r2.5) calcula la misma entropía en los dos árboles. Por linealidad lo mismo vale para $c h_2$. Para la implicación inversa se usa el teorema de regularidad citado por la tesis. El argumento de agrupamiento por sí solo no demuestra esa caracterización.
++ Pasar de la función binaria a una ley finita
+Supón ahora que $F$ satisface la regla de escisión, que $F(1)=0$ y que su función binaria es $c h_2$. Fusiona dos masas contiguas $a,b$ y llama $r=a+b$. Recuperar la ley original añade $c r h_2(a/r)$ si $r>0$ y cero si $r=0$. Por inducción en el tamaño del alfabeto se obtiene $F=cH$.
+>/
+@/
+@ 2.19 | Pérdida de información de Baez, Fritz y Leinster
+Un morfismo $f:(X,p)\to(Y,q)$ de $\mathbf{FinProb}$ es una función con $q=f_*p$. Una pérdida $L(f)\ge0$ continua, aditiva en la composición y lineal para sumas disjuntas ponderadas de morfismos arbitrarios es, y solo puede ser,
+= L(f)=c\big(H(p)-H(q)\big),\qquad c\ge0. :: 72
+Para la continuidad se fijan los conjuntos finitos, los mapas se estabilizan y ambas leyes convergen punto a punto. La linealidad para una mezcla disjunta de morfismos pide
+= L(\lambda f\oplus(1-\lambda)g)=\lambda L(f)+(1-\lambda)L(g).
+> Reducción al agrupamiento y contraejemplo al inciso impreso
++ Reducir un morfismo a dos leyes
+Escribe $!_p:(X,p)\to *$ para la flecha a un único punto y pon $G(p)=L(!_p)$. La aditividad fuerza $L(\id)=0$ y, como las pérdidas son no negativas, anula los isomorfismos. De $!_p=!_q\circ f$ se deduce
+= L(f)=G(p)-G(q).
+Por tanto $G$ es simétrica, continua y se anula en la ley de un solo punto.
++ Recuperar el agrupamiento
+Aplica la linealidad a $!_p$ y $!_q$. La suma disjunta tiene por ley de llegada $(\lambda,1-\lambda)$ y obtenemos
+= G(\lambda p\oplus(1-\lambda)q)=G(\lambda,1-\lambda)+\lambda G(p)+(1-\lambda)G(q).
+Repitiendo la descomposición por grupos se obtiene la escisión de una masa. Por [2.17](#r2.17), si la función binaria es no nula se tiene $G=cH$. Si es idénticamente nula, la escisión da $G=0$ por inducción. La no negatividad implica $c\ge0$.
++ Verificar la recíproca
+Para $G=cH$, la diferencia es $cH(X\mid f(X))$, no negativa. Las diferencias se suman al componer. Al mezclar dos morfismos disjuntos, la entropía binaria de la etiqueta aparece en ambos extremos y se cancela. Queda la linealidad ponderada. La continuidad sigue de [2.2](#r2.2).
++ Comprobar por qué hacen falta leyes distintas
+Si en (iii) solo se admiten las mismas leyes de partida y llegada, la pérdida basada en $R(p)=-\log_2\sum_i p_i^2$ también sirve. En ambas leyes duplicadas aparece el mismo sumando $-\log_2(\lambda^2+(1-\lambda)^2)$ y se cancela. Agrupar masas aumenta la suma de cuadrados y da pérdida no negativa. La moneda justa fuerza $c=1$, pero $(1/2,1/4,1/4)$ tiene $R=\log_2(8/3)$ y $H=3/2$.
+>/
+@/
+? Al dividir una rama de probabilidad $1/4$ en dos subramas iguales, ¿cuánto aumenta la entropía? | $1$ bit | $1/4$ de bit | $1/2$ bit | 1 | El aporte adicional es $p_i h_2(1/2)=1/4$. La pregunta solo se formula cuando se alcanza esa rama.
+
+## densidad | Del vector de estado a la matriz densidad
+La observación de un sistema cuántico exige distinguir el estado de la ley de resultados de una medición. El vector $|+\rangle=(|0\rangle+|1\rangle)/\sqrt2$ describe un estado puro. Al medirlo en la base $|0\rangle,|1\rangle$ obtenemos una moneda justa.
+% qubit | Medir un cúbit en otra base | En la esfera de Bloch, la longitud del vector fija los dos valores propios del estado. El ángulo con el eje de medición modifica las probabilidades observadas. Para un vector de longitud 1, la entropía del estado es cero.
+: Cómo leer la esfera | Para una dirección unitaria $n$, la probabilidad de obtener el resultado positivo es $(1+r\cdot n)/2$. El color en la esfera representa esa probabilidad. El centro corresponde a la mezcla máxima.
+@ 2.20 | Cuatro postulados de la mecánica cuántica
+**Estado y mezcla.** En un espacio de Hilbert complejo separable $\cH$, un estado se representa por un operador densidad $\rho=\rho^\dagger\ge0$ de traza uno. Mezclar $\rho_i$ con probabilidades $p_i$ produce $\sum_i p_i\rho_i$.
+**Evolución.** Un sistema cerrado evoluciona mediante $\rho\mapsto U\rho U^\dagger$ con $U$ unitario.
+**Medición.** En dimensión finita el observable autoadjunto $P=\sum_m m P_m$ tiene proyectores ortogonales que suman la identidad. Las probabilidades y los estados, con y sin retener el resultado, son
+= p_m=\Tr(P_m\rho),\quad \rho_m=\frac{P_m\rho P_m}{p_m}\ (p_m>0),\quad \rho'=\sum_mP_m\rho P_m.
+**Composición.** El espacio conjunto es $\cH_A\otimes\cH_B$. La densidad reducida $\rho_A=\Tr_B(\rho_{AB})$ se obtiene por la aplicación lineal caracterizada por $\Tr_B(M\otimes N)=M\Tr N$.
+! Vocabulario | La tesis usa «separable» para un estado producto $\rho_A\otimes\rho_B$. En la terminología cuántica usual también se llaman separables las mezclas convexas de productos. Aquí diremos **producto** cuando se exija la factorización exacta.
+@/
+@ 2.21 | Pureza
+$\rho$ es puro si $\Tr(\rho^2)=1$. Equivale a que sea un proyector de rango uno. Si $\Tr(\rho^2)<1$ es mixto.
+> Prueba espectral
++ Escribir la traza en una base propia
+Los valores propios $\lambda_i$ de una densidad son no negativos y suman uno. Por tanto $0\le\lambda_i\le1$ y
+= 1-\Tr(\rho^2)=\sum_i\lambda_i(1-\lambda_i)\ge0.
++ Identificar el caso de igualdad
+Una suma de términos no negativos solo puede anularse si cada término vale cero. Así cada valor propio pertenece a $\{0,1\}$ y exactamente uno vale uno. En su base propia, $\rho$ es el proyector sobre esa dirección. Recíprocamente, un proyector de rango uno satisface $\rho^2=\rho$ y tiene traza uno.
+>/
+@/
+@+ 2.22 | Entropía de von Neumann
+Para una densidad de dimensión finita, el cálculo funcional espectral da
+= S(\rho)=-\Tr(\rho\log_2\rho)=-\sum_i\lambda_i\log_2\lambda_i. :: 81–82
+El producto en el núcleo se interpreta mediante la extensión continua de $t\log_2 t$. Para un cúbit de vector de Bloch $r$ los dos valores propios son $(1\pm\|r\|)/2$.
+@/
+En particular, las dos matrices que siguen producen la misma ley al medir en la base de coordenadas y, sin embargo, tienen espectros diferentes.
+= |+\rangle\langle+|=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad \rho_*=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}.
+? ¿Qué medición distingue las leyes de esos dos estados? | La base de coordenadas | La base $|+\rangle,|-\rangle$ | Ninguna medición proyectiva | 1 | En la segunda base el primer estado da $+$ con probabilidad uno. La mezcla máxima da cada resultado con probabilidad $1/2$ en cualquier base ortonormal.
+
+## compuestos | Mezclas, mediciones y entrelazamiento
+Considera una pareja de cúbits en el estado puro
+= |\psi_p\rangle=\sqrt p\,|00\rangle+\sqrt{1-p}\,|11\rangle,\qquad 0\le p\le1.
+ Si ignoramos un subsistema, los términos cruzados desaparecen porque $\langle0|1\rangle=0$. Cada parte conserva el espectro $(p,1-p)$.
+% bell | Dos subsistemas de un estado puro | El primer panel representa la matriz conjunta. El segundo compara las entropías. En $p=1/2$ cada parte tiene 1 bit de entropía y el conjunto tiene 0.
+@ 2.23 | Propiedades de la entropía cuántica
+En dimensión $N$ la entropía es continua, cóncava e invariante bajo conjugación unitaria. Para una mezcla de densidades,
+= S\left(\sum_i p_i\rho_i\right)\ge\sum_i p_i S(\rho_i),\qquad 0\le S(\rho)\le\log_2 N.
+El mínimo caracteriza a los estados puros, y el máximo a $I/N$. Para una medición proyectiva cuyo resultado se olvida, $S(\rho')\ge S(\rho)$, con igualdad exactamente si $\rho'=\rho$.
+! Corrección de (iii) | Una diagonal constante no asegura mezcla máxima. El estado $|+\rangle\langle+|$ de la lección anterior tiene diagonal $(1/2,1/2)$ y entropía cero. Se requiere el espectro uniforme.
+> Por qué aumenta la entropía al olvidar el resultado
++ Comparar los soportes
+Para proyectores ortogonales $P_m$ con suma $I$, pon $\rho'=\sum_m P_m\rho P_m$. Si $v\in\ker\rho'$, la suma de los cuadrados de las normas de $\sqrt{\rho}\,P_m v$ es cero. Cada término se anula y, al sumar, $\sqrt{\rho}\,v=0$. Por tanto $\supp\rho\subseteq\supp\rho'$.
++ Calcular la traza por bloques
+Sea $L$ el logaritmo en base dos de $\rho'$ sobre su soporte, prolongado por cero en su núcleo. Este operador conmuta con los $P_m$. Por ciclicidad de la traza,
+= \Tr(\rho L)=\sum_m\Tr(\rho P_m L P_m)=\Tr(\rho' L).
++ Aplicar la desigualdad de Klein
+La identidad anterior y [2.28](#r2.28) dan $S(\rho')-S(\rho)=D(\rho\Vert\rho')\ge0$. La igualdad exige que las densidades coincidan. La demostración de Klein usa la desigualdad clásica de Gibbs, así que esta referencia no introduce circularidad.
++ Deducir la concavidad y las cotas
+Para $\bar\rho=\sum_i p_i\rho_i$, cada estado de peso positivo tiene soporte contenido en el de $\bar\rho$. Al expandir las trazas,
+= S(\bar\rho)-\sum_i p_i S(\rho_i)=\sum_{i:p_i>0}p_i D(\rho_i\Vert\bar\rho)\ge0.
+Las cotas extremas se siguen de [2.2](#r2.2) aplicada al espectro. En dimensión finita los valores propios ordenados varían continuamente y se conservan bajo conjugación unitaria. Esto prueba las dos propiedades restantes.
+>/
+@/
+@ 2.24 | Cota superior de la entropía de una mezcla
+Para una familia finita de estados con pesos $p_i$,
+= S\left(\sum_i p_i\rho_i\right)\le H(p)+\sum_i p_i S(\rho_i). :: 87
+La igualdad ocurre exactamente cuando los soportes de los estados de **peso positivo** son ortogonales dos a dos.
+> Demostración con la matriz de Gram
++ Incorporar los pesos a los vectores
+Escribe $\rho_i=\sum_j\lambda_{ij}|v_{ij}\rangle\langle v_{ij}|$ en una base propia ortonormal. Forma $V$ con columnas $\sqrt{p_i\lambda_{ij}}v_{ij}$. El producto $VV^\dagger$ suma los proyectores ponderados y es la mezcla $\sum_i p_i\rho_i$.
++ Cambiar el orden de los factores
+Las matrices $VV^\dagger$ y $G=V^\dagger V$ tienen los mismos valores propios no nulos con multiplicidad, pues son los cuadrados de los valores singulares positivos de $V$. En particular, tienen la misma entropía. La diagonal de $G$ contiene los cuadrados de las normas de las columnas, es decir, $p_i\lambda_{ij}$.
++ Medir en la base de columnas
+Borrar los coeficientes de $G$ fuera de la diagonal es una medición sin conservar el resultado. Por [2.23](#r2.23), la entropía de la diagonal es al menos la de la mezcla. La regla de la cadena da
+= H((p_i\lambda_{ij})_{ij})=H(p)+\sum_i p_i S(\rho_i).
++ Localizar la igualdad
+La igualdad equivale a que $G$ ya sea diagonal. Sus entradas fuera de la diagonal son productos internos entre columnas distintas de $V$. Para un mismo $i$ hay ortogonalidad por construcción. Entre índices distintos, la ortogonalidad de las columnas no nulas equivale a la de los soportes de los estados con peso positivo.
+>/
+@/
+@ 2.25 | Entropía clásica de una medición
+La variable de resultados tiene entropía
+= \widetilde H(P;\rho)=-\sum_m\Tr(P_m\rho)\log_2\Tr(P_m\rho). :: 88
+En general esta cantidad depende del observable. La entropía del estado posterior sin leer la salida es $\widetilde H(P;\rho)+\sum_m p_m S(\rho_m)$ por ortogonalidad de los bloques.
+@/
+@+ 2.26 | Sistemas compuestos y subaditividad fuerte
+Un estado puro bipartito cumple $S(A)=S(B)$ porque los espectros reducidos no nulos coinciden. Puede ocurrir $S(A)>S(AB)$, como muestra el estado de Bell. En general,
+= \begin{aligned}S(AB)&\le S(A)+S(B),\\ S(ABC)+S(B)&\le S(AB)+S(BC).\end{aligned}
+En la primera hay igualdad exactamente para estados producto. En la segunda hay igualdad si y solo si se anula la información mutua condicional $I(A;C\mid B)$. Por ejemplo, basta $\rho_{ABC}=\rho_{AB}\otimes\rho_C$.
+! Contraejemplo a 2.26(iv) | Toma $A,C$ bits justos independientes y $B=A\oplus C$. El estado diagonal de la ley tiene $\rho_{AC}=\rho_A\otimes\rho_C$, pero la izquierda vale $2+1=3$ y la derecha $2+2=4$. La independencia marginal no basta.
+@/
+@ 2.27 | Entropía condicional e información mutua cuánticas
+= \begin{aligned}S(A\mid B)&=S(AB)-S(B),\\ I(A;B)&=S(A)+S(B)-S(AB).\end{aligned}
+La información mutua es no negativa. En cambio $S(A\mid B)=-1$ para el par de Bell. En (91) los signos de las tres trazas impresas deben invertirse para que concuerden con (92).
+@/
+@ 2.28 | Entropía relativa y desigualdad de Klein
+Si $\supp\rho\subseteq\supp\sigma$, definimos
+= D(\rho\Vert\sigma)=\Tr[\rho(\log_2\rho-\log_2\sigma)]. :: 94
+En otro caso vale $+\infty$. La desigualdad de Klein da $D\ge0$ con igualdad si y solo si $\rho=\sigma$. En particular $I(A;B)=D(\rho_{AB}\Vert\rho_A\otimes\rho_B)$, que prueba la primera desigualdad de 2.26 y su caso de igualdad.
+> Reducción de Klein a la divergencia clásica
++ Construir dos leyes sobre los pares de índices
+Sean $\lambda_i,\mu_j$ los autovalores de $\rho,\sigma$ en bases ortonormales $u_i,v_j$. Pon $w_{ij}=|\langle u_i,v_j\rangle|^2$. Por Parseval sus filas y columnas suman uno. Así $p_{ij}=\lambda_i w_{ij}$ y $q_{ij}=\mu_j w_{ij}$ son leyes de probabilidad.
++ Comparar las divergencias
+Si falta la inclusión de soportes existe un par de índices con $p_{ij}>0$ y $q_{ij}=0$ y ambas divergencias son infinitas. Bajo la inclusión, al expandir las trazas se obtiene
+= D(\rho\Vert\sigma)=\sum_{p_{ij}>0}\lambda_i w_{ij}\log_2\frac{\lambda_i}{\mu_j}=D_{\rm KL}(p\Vert q).
+La segunda igualdad usa que el factor positivo $w_{ij}$ se cancela en el cociente. La [desigualdad de Gibbs](#r2.7) da la no negatividad.
++ Recuperar la igualdad de operadores
+Si la divergencia es cero, $p=q$ y $\lambda_i=\mu_j$ siempre que $w_{ij}>0$. Al desarrollar $u_i$ en la base de los $v_j$, solo aparecen vectores propios de $\sigma$ para $\lambda_i$. Por tanto $\sigma u_i=\lambda_i u_i=\rho u_i$ para todo $i$, lo que prueba $\rho=\sigma$. El recíproco se lee en la definición.
+>/
+@/
+? ¿Cuánto vale $I(A;B)$ en el estado puro de Bell? | $0$ bits | $1$ bit | $2$ bits | 2 | Los dos estados reducidos son $I/2$. La fórmula da $1+1-0=2$. Si se miden en la base de coordenadas, las dos salidas clásicas solo comparten un bit.

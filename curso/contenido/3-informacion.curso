@@ -1,0 +1,480 @@
+# informacion | 3 | Cohomología de la información | Cohomología
+~ La identidad de Shannon permite calcular la entropía de una pareja en dos etapas. Para convertir esa identidad en una condición cohomológica necesitamos decir qué preguntas son compatibles, qué datos admiten y cómo cambia una ley al observar una respuesta.
+
+## variables | Preguntas, resultados y refinamientos
+Anota el palo y el color de una carta de la baraja francesa. Del palo puedes deducir el color. Del color no recuperas el palo. Escribiremos $X\to Y$ cuando la respuesta a $X$ determine la de $Y$. Una pregunta que determine simultáneamente a otras dos servirá de lugar común para compararlas.
+% variables | Tres observaciones de una carta | Se toman 4 cartas, una por palo, con 2 valores posibles. La tabla identifica qué pares de resultados ocurren. El producto de las preguntas puede tener menos respuestas que el producto cartesiano de sus alfabetos.
+: Sentido de las flechas | La pregunta más precisa está en el origen de la flecha. El producto $XY$ es el mayor de los refinamientos comunes en este orden.
+@+ 3.1 | Estructura de información
+Un par $(\mathbf S,E)$ consta de un orden parcial pequeño, visto como categoría, y un funtor covariante $E:\mathbf S\to\mathbf{Mes}$. Hay un terminal $\mathbf 1$. Si $W\to X$ y $W\to Y$, existe el producto $X\times Y$, abreviado $XY$. Este es el sentido concreto de «localmente cartesiana» en la tesis.
+$E_{\mathbf 1}$ tiene un solo punto. Cada $E_X$ es un espacio medible cuyos puntos son medibles y las proyecciones inducen una inyección
+= E_{XY}\hookrightarrow E_X\times E_Y,\qquad z\longmapsto (E_{\pi_X}z,E_{\pi_Y}z).
+La estructura es **finita** si todos los alfabetos son finitos, **discreta** si son a lo sumo numerables y **particionada** si todos los mapas de resultados son sobreyectivos. Tiene variables localmente finitas si cada intervalo $X\to Z\to Y$ contiene solo un número finito de objetos $Z$.
+@/
+@ 3.2 | Cambiar de estructura
+Un morfismo $(\phi,\alpha)$ preserva el terminal y los productos existentes mediante un funtor $\phi:\mathbf S\to\mathbf S'$. La transformación natural $\alpha:E\Rightarrow E'\phi$ convierte cada respuesta de forma compatible con las proyecciones. Para $(\psi,\beta)$ a continuación se tiene
+= (\psi,\beta)\circ(\phi,\alpha)=(\psi\phi,(\beta_{\phi(X)}\circ\alpha_X)_X). :: 97
+! Orden de composición | El primer mapa sale de $E_X$ y el segundo sale de $E'_{\phi(X)}$. Esto determina los índices de la fórmula corregida.
+Una equivalencia admite una inversa salvo isomorfismos compatibles. La tesis llama semiisomorfismo al caso de igualdad estricta en los funtores de variables e isomorfismo al caso estricto también en resultados. Su noción de monomorfismo exige fidelidad, inyección en objetos e inyección en cada alfabeto.
+@/
+@ 3.3 | El caso de un complejo simplicial
+Toma conjuntos de coordenadas $I$ en un complejo $K$ cerrado bajo caras e incluye $\varnothing$. Ordena por inclusión inversa. La flecha $I\to J$ olvida coordenadas mediante $E_I=\prod_{i\in I}E_i\to E_J$. Si ambas caras están en una tercera, su unión también lo está y es su producto. Las caras elementales omiten un índice.
+Un mapa entre complejos induce el morfismo deseado cuando, además de llevar caras a caras, se especifican mapas compatibles de los alfabetos. Una proyección de productos no proporciona por sí sola una inclusión canónica en sentido contrario.
+@/
+@ 3.4 | Datos de un subobjeto
+Se elige una subcategoría con el mismo terminal, cerrada bajo los productos locales requeridos, y cuyos productos coinciden con los del ambiente. Los subespacios medibles $E'_X\subseteq E_X$ han de ser estables al proyectar, con un punto en el terminal e inyecciones conjuntas en los productos.
+> Justificación en el caso discreto
++ Identificar la imagen
+Usa las inyecciones de [3.2](#r3.2) para identificar cada variable y cada respuesta con su imagen. Se retienen las flechas que vienen del dominio. Que haya otras flechas entre los mismos objetos en la categoría ambiente no obliga a incorporarlas.
++ Verificar la estabilidad
+Para $u:X\to Y$, la naturalidad dice $E'(\phi u)\alpha_X=\alpha_Y E(u)$. Así la proyección de cualquier respuesta de la imagen permanece en la imagen. La preservación de productos asegura que los refinamientos comunes exigidos en la subcategoría coincidan con los del ambiente.
++ Reconstruir el morfismo
+A la inversa, las inclusiones de variables y respuestas que cumplen estas propiedades definen el funtor y la transformación natural requeridos. En el caso discreto las identificaciones son medibles en ambos sentidos. En espacios generales hay que comprobar la medibilidad de la inversa sobre la imagen.
+>/
+@/
+@ 3.5 | Subestructuras y componentes
+Una subestructura **plena** retiene todas las flechas entre sus variables. Una **completa** retiene todos sus resultados. Es **cuasinormal** si con $X$ contiene cada $Y$ al que apunta $X$.
+Para medir la conexión se retira el terminal. Escribimos $\mathbf S^*=\mathbf S\setminus\{\mathbf 1\}$ y $\pi_0(\mathbf S)$ para las componentes por zigzags de flechas en $\mathbf S^*$. Se readjunta el terminal a cada una para obtener la subestructura correspondiente. Conservarlo desde el inicio conectaría artificialmente todas las variables.
+@/
+@ 3.6 | Límites y colímites finitos
+La tesis atribuye a $\mathbf{Info}$ la existencia de límites y colímites finitos. Las dos construcciones más delicadas son el igualador y el coigualador de dos mapas paralelos $(\phi,\alpha),(\psi,\beta)$.
+> Igualador y bosquejo del cociente
++ Construir el igualador
+Conserva la subcategoría plena de los objetos con $\phi(X)=\psi(X)$ y los puntos con $\alpha_X(x)=\beta_X(x)$, con sus estructuras medibles inducidas. Si $u:X\to Y$ une dos objetos retenidos, las imágenes de la flecha coinciden porque el destino es un orden. La naturalidad permite restringir las proyecciones.
++ Comprobar la propiedad universal
+El terminal se conserva. Si dos objetos retenidos tienen un refinamiento común retenido, existe su producto en el ambiente y ambos funtores le dan el mismo valor por preservación de productos. La inyección en los pares de respuestas se hereda por restricción. Todo morfismo que iguale los dos mapas toma valores en estos subconjuntos y factoriza de forma única por la inclusión.
++ Bosquejar el coigualador
+Para coigualar hay que identificar $\phi(X)$ con $\psi(X)$ y las imágenes correspondientes de cada respuesta. Las identificaciones se propagan por las flechas y los productos. Se impone antisimetría y se identifican respuestas de productos con ambas proyecciones iguales. Todo morfismo que coiguale debe respetar esas identificaciones. La tesis describe el procedimiento por congruencias y colímites de alfabetos. Aquí se omite la construcción general de la clausura y de sus estructuras medibles.
+>/
+@/
+? Si $X$ determina $Y$, ¿cuál es el producto de ambas variables en el orden? | $Y$ | $X$ | El terminal | 1 | $X$ es cota inferior de $X,Y$. Cualquier otra cota inferior apunta a $X$. La propiedad universal identifica $XY=X$, aunque el conjunto $E_X\times E_Y$ sea mayor.
+
+## particiones | Qué se conserva al cambiar de modelo
+Cada observación determinista en $\Omega$ induce una partición por sus fibras no vacías. Dos puntos quedan en el mismo bloque cuando ningún resultado de la observación los distingue. Comparar observaciones equivale entonces a comparar las relaciones de equivalencia correspondientes.
+@ 3.7 | Orden de refinamiento
+Se escribe $P\le Q$ si cada bloque de $P$ está contenido en algún bloque de $Q$. El encuentro $P\wedge Q$ es el refinamiento común menos fino. La reunión $P\vee Q$ es el engrosamiento común más fino.
+@/
+% diamond | El diamante de las particiones | Con 3 puntos hay exactamente 5 particiones. Las operaciones con las tres particiones intermedias proporcionan un contraejemplo a la distributividad del enunciado impreso.
+@+ 3.8 | La retícula de particiones y su límite lógico
+Las particiones de un conjunto no vacío forman una retícula acotada. La partición en puntos es $\mathbf 0$ y la de un bloque es $\mathbf 1$. Para las relaciones de equivalencia $R_P$ y $R_Q$,
+= R_{P\wedge Q}=R_P\cap R_Q,\qquad R_{P\vee Q}=\operatorname{Eq}(R_P\cup R_Q).
+La segunda operación genera la menor relación de equivalencia que contiene la unión. Las fórmulas también dan ínfimos y supremos arbitrarios.
+! Corrección de la proposición | La afirmación impresa de distributividad falla desde tres puntos. Tampoco se obtiene un álgebra de Heyting al invertir este orden.
+> Prueba y contraejemplo
++ Construir el encuentro y la reunión
+La intersección de relaciones de equivalencia sigue siendo de equivalencia y es la mayor contenida en todas. Para formar la menor que contiene la unión se intersectan todas las que contienen dicha unión. Esa familia contiene al menos la relación total. Si $1\sim2$ en una relación y $2\sim3$ en otra, la reunión fuerza $1\sim3$ aunque este par falte en la unión.
++ Calcular los dos lados
+Llama $A=12|3$, $B=13|2$, $C=23|1$ a las tres particiones en dos bloques. Dos distintas tienen encuentro $\mathbf 0$ y reunión $\mathbf 1$. Por tanto,
+= A\wedge(B\vee C)=A,\qquad (A\wedge B)\vee(A\wedge C)=\mathbf 0.
+La primera partición identifica los puntos 1 y 2. La segunda permite distinguirlos.
++ Extender el contraejemplo
+En un conjunto mayor deja todos los demás puntos como bloques individuales. Las operaciones sobre los tres puntos originales se conservan, de modo que la desigualdad persiste. El diamante de las cinco particiones es isomorfo a su dual, donde se repite la obstrucción.
+>/
+@/
+@ 3.9 | Estructura de las particiones
+En una subcategoría plena que contiene la trivial y conserva los encuentros locales del ambiente, toma $E_P$ igual al conjunto de bloques, con la estructura medible discreta. Un refinamiento manda cada bloque al único que lo contiene. El bloque de $P\wedge Q$ es una intersección no vacía y queda determinado por las dos proyecciones.
+@/
+@ 3.10 | Particiones conexas del cuadrado
+Se puede dividir $[0,1]^2$ en franjas horizontales o verticales y obtener rectángulos al refinar. Fija una convención para asignar cada borde a una sola pieza. Con un número finito de franjas se obtiene un ejemplo finito de bloques conexos. Para familias generales hay que comprobar que las intersecciones usadas sigan siendo conexas.
+@/
+### De los bloques a los proyectores
+@ 3.11 | Descomposiciones ortogonales
+Una descomposición de $\Lambda$ en subespacios cerrados ortogonales no nulos equivale a una familia de proyectores ortogonales que suma la identidad. $P\le Q$ significa que para todo $P_j$ hay un $Q_k$ con $Q_kP_j=P_j$. Los encuentros y reuniones, cuando existen, se entienden en este orden.
+@/
+@ 3.12 | Medidas compatibles
+En una subcategoría plena de descomposiciones con el terminal y los encuentros locales, toma como resultados los sumandos. Un refinamiento común hace que todos los proyectores de las dos familias conmuten entre sí. Recíprocamente, al conmutar, los $P_jQ_k\ne0$ son proyectores mutuamente ortogonales que suman la identidad. Estos dan el encuentro y sus dos etiquetas determinan un resultado.
+@/
+@ 3.13 | Una base fija devuelve las particiones
+Fijada una base ortonormal $h$, a cada bloque de una partición de $h$ se asocia su subespacio generado y cerrado. Los subespacios así obtenidos son ortogonales y sus sumas reconstruyen la partición más gruesa. Recuperar para cada sumando los vectores de $h$ que contiene da la inversa. El isomorfismo solo abarca las descomposiciones adaptadas a esa base.
+@/
+@ 3.14 | Coestructuras de información
+En el planteamiento dual se tiene un orden pequeño con inicial $\mathbf 0$ y, para $X\to Y\leftarrow Z$, un coproducto $X\sqcup Z$. El funtor covariante $E$ tiene $E_{\mathbf 0}=\varnothing$, puntos medibles y aplicación sobreyectiva $E_X\amalg E_Z\to E_{X\sqcup Z}$ inducida por las inclusiones. Se conservan las nociones de finitud y discreción de los alfabetos.
+! Variables del coproducto | Se usan los dos orígenes $X,Z$. El coproducto impreso $Y\sqcup Z$ sería siempre $Y$ bajo la hipótesis dada.
+@/
+@ 3.15 | Coestructura de subconjuntos
+En $\mathcal P(\Omega)$ las flechas son inclusiones. La unión $X\cup Z$ es el coproducto y todo elemento suyo viene de al menos un sumando. Una subcategoría plena con el vacío y cerrada bajo esas uniones locales hereda la coestructura, con los conjuntos como sus propios alfabetos discretos.
+@/
+@ 3.16 | Morfismos de coestructuras
+Se pide la preservación del inicial y de los coproductos locales. Una transformación natural convierte resultados de la fuente en resultados del destino. La composición se obtiene evaluando la segunda transformación en la imagen de la variable por el primer funtor, igual que en [3.2](#r3.2).
+@/
+? En el ejemplo del diamante, ¿qué relación genera la reunión de $12|3$ con $23|1$? | La que identifica los tres puntos | Solo los pares de la unión | La igualdad | 0 | La transitividad obliga a identificar $1$ y $3$. Por simetría y reflexividad se obtiene la relación total, correspondiente a $\mathbf 1$.
+
+## bar | El complejo bar y las tres caras de una identidad
+Si sabemos $X$, podemos responder todas las preguntas más gruesas. Reúnelas en $S_X$. El producto de dos sigue ahí y es conmutativo, asociativo e idempotente. La pregunta vacía actúa como unidad. Para $X\to Y$ la inclusión $S_Y\subseteq S_X$ invierte el sentido de la flecha.
+= S_X=\{Y:X\to Y\},\qquad \cA_X=\mathbb K[S_X]. :: 110
+El anillo de monoide $\cA_X$ tiene como base las preguntas de $S_X$. Para multiplicar, se prolonga bilinealmente el producto de preguntas. En el curso trabajamos con $\mathbb K=\R$ al promediar probabilidades.
+@ 3.17 | El topos de información
+La topología trivial sobre $\mathbf S$ hace que toda pregavilla sea gavilla. Así, $\mathcal I_{\mathbf S}=\Set^{\mathbf S^{\op}}$ es el topos de información y $X\mapsto\cA_X$ es su pregavilla de anillos.
+@/
+@ 3.18 | Morfismo geométrico esencial
+Un morfismo de estructuras induce un morfismo geométrico entre los topos de información, con $\phi_!\dashv\phi^*\dashv\phi_*$. Si es una equivalencia, los topos lo son. La tesis añade la existencia de una aplicación de anillos $\phi^*\cA'\to\cA$ cuando $\phi$ es inyectivo en objetos.
+> Demostración y alcance de la aplicación de anillos
++ Identificar los adjuntos
+La precomposición por $\phi^{\op}$ preserva límites calculados objeto a objeto. Sus adjuntos izquierdo y derecho son las respectivas extensiones de Kan. Por ello la imagen inversa define un morfismo geométrico esencial. Una inversa de una equivalencia induce la inversa por precomposición.
++ Construir un morfismo de anillos
+Sobre el mismo cuerpo, compón el aumento que envía cada generador a $1$ con la inclusión de escalares en $\cA_X$. Los productos de generadores siguen siendo generadores. Por bilinealidad el mapa es multiplicativo, preserva la unidad y conmuta con las restricciones. Esta construcción olvida las etiquetas de las preguntas.
++ Probar la proyección que conserva etiquetas
+Incluye la cadena $A<\mathbf 1$ en $A<B<\mathbf 1$ con los mismos extremos y con un solo resultado para cada objeto. El funtor preserva productos y terminal. En el contexto $A$, el producto $AB=A$ pertenece a la imagen. La proyección lineal que conserva $A$ y anula $B$ cumple
+= \pi(AB)=A,\qquad \pi(A)\pi(B)=A\cdot 0=0.
+Por eso la inyectividad en objetos, por sí sola, no justifica esa fórmula de proyección como mapa de anillos.
+>/
+@/
+@+ 3.19 | La definición cohomológica
+Sobre el módulo constante $\mathbb K_{\mathbf S}$, cada generador de $\cA$ actúa como la identidad. Para una gavilla de $\cA$-módulos $\cF$ se define
+= \cH^n(\mathbf S,\cF)=\Ext^n_{\cA}(\mathbb K_{\mathbf S},\cF). :: 111
+En grado cero se buscan familias naturales de secciones fijadas por las preguntas. En los grados siguientes calcularemos los grupos mediante una resolución del primer argumento.
+@/
+@ 3.20 | Mayer y Vietoris para subestructuras
+Sean $U,V$ subestructuras cuasinormales de una estructura particionada. Con coeficientes restringidos desde la misma $\cF$, la sucesión exacta larga contiene
+= \begin{aligned}\cdots\to\cH^n(U\cup V)&\to\cH^n(U)\oplus\cH^n(V)\\&\xrightarrow{\,r_U-r_V\,}\cH^n(U\cap V)\xrightarrow{\partial}\cH^{n+1}(U\cup V)\to\cdots .\end{aligned}
+La exactitud en la suma expresa que dos clases con igual restricción al solapamiento se levantan a una clase sobre la unión. La unicidad depende de la flecha anterior.
+@/
+@ 3.21 | Invariancia por equivalencia
+Al transportar los anillos por los isomorfismos inducidos por una equivalencia de estructuras y transportar también los coeficientes se obtiene $\cH^n(\mathbf S,\cF)\cong\cH^n(\mathbf S',\phi_*\cF)$. Una equivalencia exacta preserva resoluciones y los grupos de morfismos.
+@/
+### Cómo se calcula
+La notación $X_0[X_1,\ldots,X_n]$ separa el coeficiente del generador libre. Se exige que los $X_i$ sean preguntas contestables desde el mismo contexto. En grado dos las tres operaciones de borde son actuar, combinar y borrar.
+% bar | Las tres caras del borde | El borde de $[X,Y]$ tiene 3 términos. Cada uno produce dos contribuciones al aplicar otra vez el borde. Los signos opuestos las cancelan por parejas.
+@+ 3.22 | Resolución proyectiva bar
+Sea $B_n(X)=\cA_X[S_X^n]$. El aumento de $B_0$ envía $X_0[\,]$ a $1$. Para $n\ge1$ se define
+= \begin{aligned}\partial_n(X_0[X_1,\ldots,X_n])={}&X_0X_1[X_2,\ldots,X_n]\\ &+\sum_{i=1}^{n-1}(-1)^i X_0[X_1,\ldots,X_iX_{i+1},\ldots,X_n]\\ &+(-1)^nX_0[X_1,\ldots,X_{n-1}].\end{aligned} :: 119
+Con estos mapas $B_\bullet\to\mathbb K_{\mathbf S}$ es una resolución proyectiva.
+> Demostración por contracción y levantamiento
++ Comprobar que el borde se anula al iterar
+Las caras satisfacen $d_i d_j=d_{j-1}d_i$ para $i<j$. Para operaciones separadas se trata de cambiar los índices, y para operaciones adyacentes se usa la asociatividad. En el borde doble las dos composiciones reciben signos $(-1)^{i+j}$ y $(-1)^{i+j-1}$. Se cancelan y $\partial^2=0$. Además, el aumento anula $\partial_1$.
++ Construir la contracción
+Objeto a objeto, como espacios vectoriales, define $s_{-1}(1)=\mathbf 1[\,]$ y, para $n\ge0$,
+= s_n(X_0[X_1,\ldots,X_n])=\mathbf 1[X_0,X_1,\ldots,X_n].
+La primera cara de $\partial s$ recupera el generador. Las restantes se cancelan con $s\partial$, pues insertar el coeficiente en la primera posición desplaza cada signo.
++ Deducir la exactitud
+Con $\partial_0$ igual al aumento, la identidad obtenida es
+= \partial_{n+1}s_n+s_{n-1}\partial_n=\id_{B_n}.
+Si $\partial_n b=0$, entonces $b=\partial_{n+1}s_n b$. En grado aumentado se tiene $\partial_0s_{-1}=\id$. La exactitud se comprueba en cada objeto sobre los espacios vectoriales subyacentes, aunque $s$ no sea $\cA$-lineal.
++ Levantar una aplicación
+Dado $B_n\to N$ y un epimorfismo $M\to N$, elige una preimagen del valor de cada tupla en el contexto $T=X_1\cdots X_n$, con $T=\mathbf 1$ para la tupla vacía. Es posible porque el epimorfismo es sobreyectivo objeto a objeto en este topos de pregavillas. En cualquier contexto $X$ que admita la tupla hay una única flecha $X\to T$. Restringe la preimagen por esa flecha y prolonga linealmente sobre $\cA_X$. La unicidad de la flecha asegura la naturalidad del levantamiento. Luego $B_n$ es proyectivo.
+>/
+@/
+@ 3.23 | Localidad de las cocadenas
+Escribir $C^n=\Hom_{\cA}(B_n,\cF)$ identifica una cocadena con aplicaciones $F_X:S_X^n\to\cF_X$ naturales en $X$. Para una flecha $\pi:X\to Y$ y una tupla $\mathbf Z\in S_Y^n$ la condición es
+= F_X[\mathbf Z]=\cF(\pi)\big(F_Y[\mathbf Z]\big). :: 125
+La extensión al módulo libre se fija por $F(X_0[\mathbf Z])=X_0\cdot F[\mathbf Z]$. El coborde $\delta F=F\partial$ en grado uno queda
+= (\delta F)[X,Y]=X\cdot F[Y]-F[XY]+F[X].
+@/
+? ¿Qué queda de $\partial_1\partial_2[X,Y]$ al desarrollar los tres términos? | $XY-X$ | $[XY]$ | Cero | 2 | Se obtiene $(XY-X)-(XY-\mathbf 1)+(X-\mathbf 1)=0$ en el módulo de grado cero. La cancelación no usa propiedades probabilísticas.
+
+## cadena | El condicionamiento como acción
+Vuelve al ejemplo de las cartas. Si primero observas el color $X$, la pregunta por el valor $Y$ queda sometida a una distribución distinta en cada grupo. La información que falta se calcula en cada rama y se promedia con el peso de esa rama.
+% conditional | Marginalizar y condicionar | En una ley sobre 3 puntos se agrupan los dos primeros. Cambia la masa del grupo y el reparto interior para ver cómo se mueve la ley en el triángulo. La suma ponderada reproduce la entropía completa.
+@ 3.24 | Dos operaciones sobre una ley
+En una estructura discreta sea $\mathcal P_X$ el conjunto de probabilidades de $E_X$. Escribe $\pi:E_X\to E_Y$ para el mapa de respuestas. La marginal vive en $E_Y$, mientras que la ley condicionada sigue en $E_X$. Si $p_y>0$,
+= p_y=(Y_*P)(y)=\sum_{\pi(x)=y}P(x),\qquad P(x\mid Y=y)=\frac{\mathbf 1_{\{\pi(x)=y\}}P(x)}{p_y}.
+En los promedios omitiremos los términos con $p_y=0$. La imagen directa por una composición se calcula sumando sucesivamente sobre las fibras.
+@/
+@ 3.25 | Familias admisibles de leyes
+El funtor $Q\subseteq\mathcal P$ selecciona en cada $X$ un subcomplejo de caras del simplex de leyes. Las marginalizaciones $Q_X\to Q_Y$ son sobreyectivas. Se dice completo si $Q=\mathcal P$, y simétrico cuando las permutaciones de los vértices conservan el conjunto permitido. En la versión numerable del complejo se restringen las leyes a soporte finito.
+@/
+@+ 3.26 | El módulo funcional
+Sea $\cF_X=\mathrm{Mes}(Q_X,\R)$. Para $X\to Y$, la restricción de una función $f_Y$ es $f_Y\circ Y_*$. El generador $Y\in S_X$ actúa sobre $f_X$ por promedio condicionado,
+= (Y\cdot f_X)(P)=\sum_{y:p_y>0}p_y\, f_X(P(\,\cdot\mid Y=y)).
+> Por qué es una acción
++ Comprobar que el promedio está definido
+Condicionar sobre una fibra de masa positiva solo puede reducir el soporte. Al ser $Q_X$ unión de caras, la ley condicionada sigue en $Q_X$. Sobre cada cara, las coordenadas condicionadas son cocientes medibles donde el denominador es positivo. El promedio es lineal en $f_X$.
++ Condicionar dos veces
+Escribe $p_{yz}=P(Y=y,Z=z)$. Cuando $p_{yz}>0$, el segundo condicionamiento da la ley sobre la intersección de las dos fibras,
+= P(x\mid Y=y,Z=z)=\frac{\mathbf 1_{\{Y=y,Z=z\}}(x)P(x)}{p_{yz}}.
+El peso de este término en el promedio doble es $P(Y=y)P(Z=z\mid Y=y)=p_{yz}$.
++ Identificar el producto
+La inyección de resultados de $YZ$ en pares de respuestas permite indexar las fibras no vacías por el producto. Al sumar,
+= (Y\cdot(Z\cdot f))(P)=\sum_{y,z:\,p_{yz}>0}p_{yz}f(P(\,\cdot\mid Y=y,Z=z))=((YZ)\cdot f)(P).
+La pregunta terminal deja la ley intacta. Finalmente, si una pregunta procede de un contexto más grueso, sumar sobre las fibras de la proyección antes o después de condicionar por esa pregunta da la misma ley marginal condicionada. Así la acción respeta las restricciones.
+>/
+@/
+@ 3.27 | Estructura lineal
+Los grupos resultantes son espacios vectoriales sobre el cuerpo de coeficientes, aquí $\R$.
+> Demostración
++ Fijar las operaciones lineales
+El promedio condicionado distribuye sobre sumas de funciones y conmuta con multiplicar por un escalar. Las familias que satisfacen la localidad forman un subespacio porque cada igualdad de restricción es lineal.
++ Pasar a cohomología
+Cada cara del coborde es lineal, luego también lo es $\delta$. La identidad $\delta^n\delta^{n-1}=0$ implica que la imagen de $\delta^{n-1}$ es un subespacio del núcleo de $\delta^n$. El cociente hereda las operaciones del espacio de cociclos.
+>/
+@/
+@ 3.28 | Transporte de cocadenas
+Supón que cada $\alpha_X:E_X\to E'_{\phi(X)}$ es biyectiva y que $\phi_*Q_X\subseteq Q'_{\phi(X)}$. La imagen de una ley y el regreso de una cocadena se escriben
+= (\phi_*P)(x')=\sum_{x\in\alpha_X^{-1}(x')}P(x). :: 133
+= (\phi^*F)_X[\mathbf Y](P)=F_{\phi(X)}[\phi(\mathbf Y)](\phi_*P).
+! Índices de la suma | La fibra se toma sobre la respuesta de destino $x'$ y se suman probabilidades de origen $P(x)$. La biyección identifica fibras condicionadas y la naturalidad conserva las marginales. Cada cara conmuta con el transporte y se induce una aplicación en cohomología.
+@/
+### Grados cero y uno
+Una cocadena de grado cero es una familia natural $f_X$. Al restringir desde el terminal resulta $f_X(P)=f_{\mathbf1}(\delta_*)=\lambda$. Los promedios conservan constantes. Esto da $\cH^0\cong\R$ y, como $\delta^0=0$, todo cociclo de grado uno representa una clase única sin tener que dividir por cobordes no nulos.
+@+ 3.29 | Shannon es un cociclo
+Define $H_X[Y](P)=H(Y_*P)$. Es local por composición de marginales. Además,
+= (\delta H)[X,Y]=H(Y\mid X)-H(X,Y)+H(X)=0. :: 144
+> Demostración
++ Traducir las tres caras
+Fija una ley $P$ en un contexto desde el que puedan observarse $X$ e $Y$. Al evaluar una 1-cocadena $F$ sobre el borde de $[X,Y]$ en [3.22](#r3.22) se obtiene
+= (\delta F)[X,Y]=X\cdot F[Y]-F[XY]+F[X].
+La entropía de una marginal satisface la localidad porque tomar imágenes directas conmuta con la composición de proyecciones.
++ Evaluar la acción
+Escribe $p_{xy}=P(X=x,Y=y)$ y $p_x=\sum_y p_{xy}$. Aplicar [3.26](#r3.26) a $H[Y]$ produce una entropía de las leyes de $Y$ dentro de cada fibra,
+= (X\cdot H[Y])(P)=\sum_{x:p_x>0}p_x H((p_{xy}/p_x)_y)=H(Y\mid X).
++ Separar la entropía conjunta
+En el soporte de la ley conjunta se cumple $p_{xy}=p_x p_{y\mid x}$. Por tanto,
+= \begin{aligned}H(X,Y)&=-\sum_{p_{xy}>0}p_{xy}\log_2 p_x-\sum_{p_{xy}>0}p_{xy}\log_2 p_{y\mid x}\\&=H(X)+\sum_{x:p_x>0}p_x H(Y\mid X=x).\end{aligned}
+La inyección de [3.1](#r3.1) identifica la ley de $XY$ con la de los pares realizables. Añadir ceros para los demás pares no cambia la entropía.
++ Sustituir y cancelar
+La expresión del coborde se vuelve $H(Y\mid X)-H(X,Y)+H(X)=0$ por el paso anterior. Así se consigue un cociclo. La cuestión de si todo cociclo es un múltiplo suyo requiere hipótesis adicionales sobre los productos disponibles, como se verá en [3.30](#r3.30).
+>/
+@/
+? Si $P=(1/4,1/4,1/2)$ y $X$ distingue el último punto de los dos primeros, ¿cuál es la entropía de la pregunta completa condicionada por $X$? | $1$ bit | $1/2$ bit | $3/2$ bits | 1 | En el primer grupo, de peso $1/2$, quedan dos puntos equiprobables. En el segundo queda uno. El promedio vale $(1/2)1+(1/2)0=1/2$.
+
+## unicidad | Cuándo Shannon es la única posibilidad
+La igualdad $\delta H=0$ prueba existencia. Para la unicidad necesitamos suficientes leyes sobre las que se puedan comparar los dos órdenes de observación. La pieza mínima es una tabla con tres casillas ocupadas en forma de L.
+% windows | Las ventanas del producto | Recorre un ejemplo de 4 columnas y 3 filas. Cada ventana de $2\times2$ compara dos leyes binarias. Un camino que toca demasiado pronto el borde puede omitir comparaciones necesarias.
+@ 3.30 | Producto no degenerado
+Sean $E_X=\{x_1,\ldots,x_n\}$ y $E_Y=\{y_1,\ldots,y_m\}$, con $n,m\ge2$. Identifica los resultados conjuntos con su imagen en la cuadrícula. Un camino de $(1,1)$ a $(n,m)$ avanza un índice por vez hacia el este o el norte. En la versión finita corregida se exige que pase por $(n-1,m-1)$. Se pueden elegir las enumeraciones.
+**Ventanas.** En cada punto del camino con $a<n$ y $b<m$, el cuadrado de columnas $a,a+1$ y filas $b,b+1$ debe contener tres resultados distintos y todas las leyes sobre esos tres han de pertenecer a $Q_{XY}$.
+**Levantamientos.** En cada paso interior al este, para toda $P\in Q_X$ soportada en $\{x_i:i\ge a\}$ se exige una ley $L\in Q_{XY}$ con $X_*L=P$, soportada en una de las dos configuraciones
+= \{(x_a,y_b)\}\cup\{(x_i,y_{b+1}):i>a\}
+o la obtenida al intercambiar $y_b,y_{b+1}$. Para un paso al norte se intercambian las funciones de $X$ y $Y$. El último par en cada eje se trata ya con la ley binaria.
+! Corrección del borde | Hay $n+m-2$ pasos y $n+m-1$ vértices. La última ventana interior debe comparar los dos pares finales. Además, el mapa marginal se aplica a la ley levantada. Para alfabetos numerables se usan leyes de soporte finito y un recorrido que permita las comparaciones en todos los pares consecutivos necesarios.
+> Por qué importa la última ventana
++ Elegir un camino que llega demasiado pronto al borde
+En una tabla $3\times2$, sube desde $(1,1)$ a $(1,2)$ y avanza dos veces a la derecha. Solo se inspecciona la primera ventana. Admite todas las leyes del triángulo con vértices $(1,1),(1,2),(2,1)$ y de las aristas $\{(1,1),(2,2)\}$ y $\{(2,2),(3,2)\}$. Para las preguntas individuales toma sus imágenes marginales.
++ Comprobar lo que sí se satisface
+El triángulo da las tres casillas de la primera ventana. La primera arista levanta cualquier ley de las dos filas para el paso al norte, asignando una columna distinta a cada fila. En el borde superior ya no quedan ventanas. El par de columnas $x_2,x_3$ solo aparece junto en la segunda arista, en la cual $Y$ es constante.
++ Construir el cociclo adicional
+Elige una función medible $G[X]$ que solo sea no nula en el interior de la arista de $x_2,x_3$. Pon $G[\mathbf1]=G[Y]=0$ y $G[XY]=G[X]\circ X_*$. En la última arista condicionar por $Y$ conserva $G[X]$. En los otros soportes tanto ese valor como el promedio condicionado son cero. Así
+= G[XY]=G[X]+X\cdot G[Y]=G[Y]+Y\cdot G[X].
+Las relaciones con repeticiones y con $XY$ se siguen de que la función se anula en leyes puntuales y de que condicionar por $X$ fija su respuesta.
++ Descartar la proporcionalidad
+Elige $G[X]$ distinto de cero en el punto medio de esa última arista. La ley equiprobable sobre $x_1,x_2$ da cero para $G[X]$ y un bit para Shannon, por lo que un factor común tendría que ser cero. El punto medio sobre $x_2,x_3$ lo contradice. El recorrido debe asegurar la comparación de ambos pares.
+>/
+@/
+@+ 3.31 | Un único factor en un producto
+Para un producto no degenerado, un cociclo medible de grado uno toma la forma $F[Z]=\lambda H[Z]$ para $Z=X,Y,XY$, con un mismo escalar real. Desarrollamos el caso finito con las condiciones corregidas de [3.30](#r3.30).
+> Prueba en tres pasos
++ Reducir a leyes binarias
+De $XX=X$ y la identidad de cociclo se obtiene $X\cdot F[X]=0$. En una masa puntual condicionar no cambia la ley, luego $F[X]$ se anula allí. Lo mismo vale para $Y$. En una ventana, numera los tres vértices de la L con el codo primero y pesos $p_1,p_2,p_3$. El segundo comparte fila con el primero y el tercero comparte columna.
+Con $p_1=0$, los dos resultados restantes se determinan mutuamente. Los términos condicionados desaparecen y los dos órdenes de observación identifican las funciones binarias. Llama $u(t)$ al valor común para $t=p_2$. Se parametriza así la ley de las columnas por la masa de la segunda columna y la de las filas por la masa de la primera fila.
+Para una ley general, $F[X]=u(p_2)$ y $F[Y]=u(1-p_3)$. Al observar $X$ solo la primera columna conserva incertidumbre en $Y$. Al observar $Y$ solo la primera fila conserva incertidumbre en $X$. Igualar los dos cálculos de $F[XY]$ da
+= \begin{aligned}(1-p_2)u\left(\frac{p_1}{1-p_2}\right)-u(1-p_3)\\=(1-p_3)u\left(\frac{p_2}{1-p_3}\right)-u(p_2).\end{aligned} :: 154
+Los términos de peso nulo se omiten. Es [la ecuación fundamental](#r2.18) con $x=p_3$ e $y=p_2$. La función es medible por restricción. Se obtiene $u=\lambda h_2$. La simetría de $h_2$ elimina la dependencia del orden de los dos extremos.
++ Comparar las escalas entre ventanas
+Dos ventanas sucesivas comparten un par binario en un eje. Evaluar la ley equiprobable en ese par da $h_2(1/2)=1$, por lo que las constantes coinciden. Llegar a la última ventana interior asegura que todos los pares consecutivos de ambos ejes participan. Este es el punto preciso donde se usa la corrección de [3.30](#r3.30).
++ Pasar de dos masas a muchas
+En un paso al este levanta una ley de cola $P$ como en [3.30](#r3.30). En su levantamiento, $Y$ distingue $x_a$ del resto y está determinada por $X$. Al empezar por $X$ no queda información en $Y$. Al empezar por $Y$ queda por identificar la cola en una sola rama. Si $p_a$ es la masa del primer punto de la ley actual, esto da
+= F[X](P)=\lambda h_2(p_a)+(1-p_a)F[X](P_{\mathrm{resto}}).
+La cola se normaliza y el segundo término se omite si no queda masa. La regla al norte es análoga. Iterar hasta el último par da, ahora con $p_i$ las masas originales y $r_i=1-\sum_{j<i}p_j$,
+= F[X](P)=\lambda\sum_{i:r_i>0} r_i h_2(p_i/r_i)=\lambda H(P). :: 157
+En efecto, cada sumando antes de multiplicar por $\lambda$ es $-p_i\log_2 p_i-r_{i+1}\log_2 r_{i+1}+r_i\log_2 r_i$. Los términos de cola se cancelan porque $r_1=1$ y $r_{n+1}=0$. Se procede igual para $Y$. Por último, $F[XY]=F[X]+X\cdot F[Y]$ y [3.29](#r3.29) dan la fórmula conjunta.
+>/
+@/
+@+ 3.32 | Teorema de Baudot y Bennequin en el caso clásico
+Considera la subcategoría plena $\mathbf S_+$ de variables $X$ cuyo conjunto $Q_X$ contiene alguna ley no puntual. Supón que cada una recibe una flecha desde un producto no degenerado en el sentido anterior. Con coeficientes funcionales reales se obtiene
+= \cH^1(\mathbf S,\cF)\cong\prod_{D\in\pi_0(\mathbf S_+)}\R. :: 159
+Cada coordenada asigna un múltiplo de Shannon a su componente. Si toda variable distinta del terminal admite alguna ley no puntual, $\mathbf S_+=\mathbf S^*$ y se recupera la formulación de la tesis.
+! Conexión y entropía | La igualdad $\lambda_1H[Y]=\lambda_2H[Y]$ permite cancelar $H[Y]$ solo cuando esta función no es idénticamente cero. Una variable constante distinta del terminal puede conectar dos familias sin relacionar sus escalas.
+> Demostración por descenso y propagación
++ Descender desde un producto
+Si $W\to X$ y $W$ es un producto como en [3.31](#r3.31), entonces $XW=W$. Evalúa el cociclo en el orden $X,W$ y despeja el primer término en el contexto $W$,
+= \begin{aligned}F[X]&=F[W]-X\cdot F[W]\\&=\lambda_W\big(H[W]-X\cdot H[W]\big)=\lambda_W H[X].\end{aligned}
+La sobreyectividad de $Q_W\to Q_X$ extiende la igualdad a toda ley admitida en $X$.
++ Propagar el factor por zigzags
+Si dos productos descienden a $X\in\mathbf S_+$, elige una ley de entropía positiva en $X$. Al evaluarla, se puede cancelar $H[X]$ y las dos constantes coinciden. Para una flecha $X\to Y$ en $\mathbf S_+$, cualquier producto que sirva para $X$ sirve para $Y$ por composición. El mismo factor se propaga así a lo largo de todo zigzag.
++ Construir la recíproca
+Asigna un escalar a cada componente y multiplica por él la entropía de cada pregunta de esa componente. En las demás variables toda ley es puntual y el valor debe ser cero. Si $XY$ admite una ley no puntual, une por proyecciones las variables de $\mathbf S_+$ que intervienen en su identidad de cociclo. Todos los términos potencialmente no nulos llevan el mismo factor. Si $XY$ solo admite leyes puntuales, sus marginales también lo son. La regla de la cadena se conserva en los dos casos.
++ Identificar las clases
+La construcción es local porque el valor de una pregunta depende de su marginal. Cada parámetro se recupera evaluando en una ley de entropía positiva de la componente. Como $\delta^0=0$ en el módulo funcional clásico, los cociclos distintos representan clases distintas. Se obtiene el producto de rectas anunciado en (159).
+>/
+@/
+? Dos productos no degenerados apuntan a una variable común $Y$ cuya única ley es puntual. ¿Qué obliga a concluir la igualdad de sus dos restricciones en $Y$? | Las dos constantes son iguales | Las dos constantes son cero | Esa igualdad no determina las constantes | 2 | Evaluando en $Y$ solo obtenemos $\lambda_1\,0=\lambda_2\,0$. Para comparar escalas hace falta una ley compartida de entropía positiva.
+
+## superiores | Ejemplos degenerados y grados superiores
+El orden de variables es solo una parte del dato. Cambiar las caras admitidas en el simplex puede cambiar el espacio de cociclos sin añadir ni quitar una sola flecha.
+% supports | Soportes que admiten comparación | En una tabla de $4\times4$, el primer bloque admite siempre las leyes de un cuadrado. En el segundo se pueden conservar las 4 casillas o solo la diagonal. Cada bloque coloreado admite sus propias leyes, sin mezclas entre bloques.
+@ 3.33 | Una pregunta aislada
+Considera solo $X\to\mathbf1$ con $|E_X|\ge2$ y todas las probabilidades. Una función medible sobre el simplex que se anule en sus vértices determina un cociclo al tomar cero en el terminal. La única condición propia es $X\cdot F[X]=0$, que se reduce a los valores en leyes puntuales. Ya en una arista se obtienen infinitas funciones linealmente independientes, por ejemplo $t^k(1-t)$ para $k\ge1$.
+@/
+@ 3.34 | Dos bloques o una diagonal
+Con $X,Y$ de cuatro resultados, toma solo leyes contenidas en uno de dos bloques cuadrados disjuntos de tamaño $2\times2$, sobre los índices $1,2$ y $3,4$. Cada bloque impone una escala común a las dos marginales, pero ninguna ley las liga entre bloques. Se obtiene $\R^2$.
+Si el segundo se reduce a las dos casillas diagonales, sus dos marginales se determinan mutuamente. En ese tramo queda libre cualquier función medible de $p$ nula en $0$ y $1$. La dimensión pasa a ser infinita.
+! Lectura de (169) | La segunda pareja de restricciones corresponde a $X$ y a $Y$ y lleva el mismo factor $\lambda_2$ del segundo bloque.
+@/
+@ 3.35 | Cota por la altura
+En una estructura particionada y de variables localmente finitas, la tesis da para el módulo funcional la cota
+= \operatorname{cdim}\cH^\bullet(\mathbf S,\cF)\le h(\mathbf S). :: 172
+Se cuenta el número de flechas estrictas en una cadena de longitud máxima, o se toma el supremo. Con altura dos se descartan los grados mayores que dos. Nada obliga a que el grupo de grado dos sobreviva.
+@/
+@ 3.36 | Separación en componentes
+Para un número finito de componentes y $n\ge1$, los grupos se descomponen como suma directa de los de las componentes con su terminal readjunto.
+> Demostración y precisión para familias infinitas
++ Separar dos componentes
+Readjunta el terminal a cada componente. Dos componentes así ampliadas se intersectan solo en el terminal. Allí los grupos positivos se anulan y en grado cero la diferencia de restricciones $\R\oplus\R\to\R$ es $(a,b)\mapsto a-b$, que es sobreyectiva.
++ Aplicar exactitud
+En la sucesión de [3.20](#r3.20) la conexión que llega al grado uno es cero por esa sobreyectividad. Para los grados mayores el grupo anterior del solapamiento ya es cero. En cada grado positivo la restricción a las dos componentes es inyectiva y sobreyectiva. Una inducción cubre un número finito de componentes.
++ Distinguir familias infinitas
+En grado uno, con infinitas componentes las restricciones describen un producto de espacios. Se puede escoger un cociclo en cada componente, todos con valor cero sobre la pregunta terminal, sin condición de soporte finito. La suma directa solo recoge familias con un número finito de coordenadas no nulas.
+>/
+@/
+@ 3.37 | Qué implica la exactitud en grado dos
+El diagrama (173) reúne dos familias $U,V$ de particiones conexas del cuadrado. Comparten la división horizontal y la partición trivial. Para $D=U\cap V$ se tiene $h(D)=1$, luego $\cH^2(D)=0$. La sucesión exacta da
+= \begin{aligned}0\to\coker\big(\cH^1(U)\oplus\cH^1(V)\to\cH^1(D)\big)&\to\cH^2(U\cup V)\\&\to\cH^2(U)\oplus\cH^2(V)\to0.\end{aligned}
+! Precisión sobre (174) | La anulación de $\cH^2(D)$ prueba la sobreyectividad de la última restricción. Para deducir el isomorfismo del texto se necesitaría también la sobreyectividad de la diferencia de restricciones en grado uno.
+> Comprobación con las particiones de la figura original
++ Acotar la imagen de las restricciones
+En cada mitad del diagrama, una pregunta separa un cuadrante y la otra distingue arriba y abajo. Hay tres resultados conjuntos en forma de L. Con todas las leyes, [3.31](#r3.31) fuerza un múltiplo de Shannon en la división horizontal. La imagen de la diferencia de restricciones queda por tanto en la recta de $h_2$.
++ Encontrar una clase fuera de la imagen
+En $D$ queda una sola pregunta binaria. Por [3.33](#r3.33), $f(t)=t(1-t)$ da un cociclo. Si fuera $\lambda h_2(t)$, evaluar en $1/2$ daría $\lambda=1/4$. En $1/4$, tendríamos que obtener $3/16$, pero $h_2(1/4)/4$ es aproximadamente $0{,}2028$, distinto de $0{,}1875$. De forma exacta, $h_2(1/4)=2-\tfrac34\log_2 3>3/4$ porque $3^3<2^5$.
++ Usar la conexión
+La exactitud hace que el núcleo de la conexión desde $\cH^1(D)$ sea la imagen de la diferencia de restricciones. Por el paso anterior, la conexión de $[f]$ es una clase no nula de $\cH^2(U\cup V)$ que se restringe a cero en ambas partes. Con esta lectura del diagrama y de las leyes admisibles, la restricción de (174) no es inyectiva.
+>/
+@/
+? Si una estructura particionada de variables localmente finitas tiene altura 2, ¿qué se puede deducir de [3.35](#r3.35)? | $\cH^3=0$ | $\cH^2\ne0$ | $\cH^1$ tiene dimensión dos | 0 | La cota excluye grupos en grados estrictamente mayores que la altura. No da la dimensión de los grupos inferiores.
+
+## cuantizacion | Medidas por bloques y traza local
+La probabilidad de una salida cuántica resume una matriz entera en un solo número. Para entender qué se pierde en esta operación hay que distinguir el peso de un bloque de la distribución del estado dentro de él.
+% blocktrace | Dos estados con las mismas trazas locales | Dos bloques de dimensión 2 tienen los mismos pesos en ambas matrices. Modifica el espectro interno del primero. La traza local no detecta la variación, pero la entropía del estado sí.
+: Alcance | Para los cálculos espectrales concretos suponemos dimensión finita. En dimensión infinita hay que comprobar la convergencia y la finitud de las entropías utilizadas.
+@ 3.38 | Estructura cuantizada
+Cada elemento de $E_X$ es ahora un espacio de Hilbert complejo separable y $V_X=\bigoplus_{A\in E_X} A$. Para $X\to Y$, los espacios de una fibra no vacía se suman ortogonalmente para formar el espacio de la respuesta de $Y$, salvo isometría. Se eligen encajes coherentes $V_X\hookrightarrow V_Y$. Los proyectores asociados a dos observaciones con refinamiento común han de conmutar sobre ese contexto.
+@/
+@ 3.39 | Densidades, condicionamiento y marginalización
+Los estados admitidos por $\mathcal P_X$ son densidades diagonales por bloques para la descomposición $X$, imágenes de $\sigma\mapsto\sum_A P_A\sigma P_A$. Para la proyección de un evento $A$ de $Y$ en ese contexto se define
+= p_A=\Tr(P_A\rho),\qquad \rho_{|A}=\frac{P_A\rho P_A}{p_A}\quad(p_A>0).
+El encaje isométrico $J:V_X\to V_Y$ transporta $\rho$ a $J\rho J^\dagger$, prolongando por cero en el complemento. Es una inclusión de estados al olvidar distinciones de bloques. La traza parcial de sistemas compuestos es una operación diferente.
+@/
+@ 3.40 | Familias de estados
+Un subfuntor $Q$ de $\mathcal P$ selecciona subconjuntos medibles estables por condicionamiento y por conjugación unitaria compatible con los bloques. La tesis pide marginalizaciones sobreyectivas y llama completo a $Q=\mathcal P$. En el caso numerable exige soporte en un número finito de bloques.
+! Compatibilidad de las hipótesis | La inclusión desde matrices diagonales finas hacia las diagonales por bloques gruesos puede no ser sobreyectiva. Por ejemplo, al fusionar dos líneas se admiten en el bloque grande matrices con términos cruzados. Conviene verificar la sobreyectividad por separado antes de usarla.
+@/
+@ 3.41 | Transformaciones unitarias
+Una transformación de los espacios de estado es una familia de operadores unitarios $U_X$ que respeta las descomposiciones especificadas y conmuta con los encajes. Para una flecha con encaje $J$ esta condición se lee $U_YJ=JU_X$ cuando se conserva el mismo sistema de espacios.
+@/
+@+ 3.42 | El módulo de funciones invariantes
+Se toman funciones medibles $f_X:Q_X\to\R$ invariantes bajo las conjugaciones permitidas. Las restricciones son precomposición por el transporte de estados. La acción de una pregunta se define por
+= (Y\cdot f_X)(\rho)=\sum_{A:p_A>0}p_A f_X(\rho_{|A}).
+El término de peso cero se omite. La invariancia se entiende para las transformaciones que respetan también los eventos de la observación, o que los permutan de forma compatible.
+@/
+@ 3.43 | Composición del condicionamiento
+En el contexto compatible, estas operaciones determinan una acción de $\cA$.
+> Demostración
++ Identificar la proyección conjunta
+Para proyectores que conmutan, $R_{AB}=P_AQ_B$ vuelve a ser un proyector ortogonal. En efecto, la conmutatividad permite reagrupar los factores en $R_{AB}^2=R_{AB}$ y da $R_{AB}^\dagger=R_{AB}$. Su imagen es la intersección de las dos imágenes.
++ Multiplicar los pesos
+Si $p_A=\Tr(P_A\rho)>0$, la probabilidad de $B$ después de $A$ es $\Tr(Q_B P_A\rho P_A)/p_A$. Por ciclicidad de la traza y conmutatividad,
+= p_A\,p_{B\mid A}=\Tr(R_{AB}\rho).
+Cuando este producto es positivo, condicionar sucesivamente da $R_{AB}\rho R_{AB}/\Tr(R_{AB}\rho)$. Los términos de masa cero se omiten.
++ Sumar en el módulo
+Cada término del promedio doble tiene el peso y el estado de su resultado conjunto. La suma es por tanto la acción del producto de preguntas. El proyector identidad da la unidad. Conjugar a la vez el estado y los eventos conserva los pesos y conjuga los estados condicionados. La compatibilidad con los encajes da la naturalidad y la extensión lineal define la acción del anillo.
+>/
+@/
+@ 3.44 | Traza local
+El mapa $\Tr_X$ olvida la distribución interna de cada bloque y devuelve la ley clásica
+= \Tr_X(\rho)(A)=\Tr(P_A\rho),\qquad \sum_A\Tr(P_A\rho)=1.
+La igualdad usa $\sum_A P_A=I$. Si cada bloque es una recta y la matriz es diagonal en esa base, estos pesos determinan completamente el estado.
+@/
+@ 3.45 | Cocadenas simétricas
+La tesis considera $C_s^\bullet\subseteq C^\bullet$ para un funtor clásico simétrico. Pide invariancia al permutar las probabilidades de resultados. Para que la simetría sea compatible con $\delta$ deben respetarse las fibras de las preguntas involucradas o reetiquetarse también las preguntas.
+! Precisión sobre la notación | El complejo ambiente es $C^\bullet$. Una permutación arbitraria de átomos con la pregunta fija puede cambiar la masa de una fibra. Por ejemplo, al agrupar los dos primeros átomos de $(1/2,1/3,1/6)$ se obtiene $5/6$, y al intercambiar primero y tercero se obtiene $1/2$.
+@/
+@ 3.46 | Obtención de cocadenas cuánticas por traza
+Si $\Tr_X(Q_X^q)=Q_X^c$ y se usan simetrías compatibles, precomponer con $\Tr_X$ define una aplicación de complejos del sector clásico simétrico al sector cuántico invariante y por tanto una aplicación en cohomología.
+> Demostración
++ Comprobar la localidad
+Los proyectores de los bloques finos que forman una misma respuesta gruesa se suman ortogonalmente en el contexto de partida. Tomar la traza contra el estado da
+= \Tr_Y(Y_*\rho)=Y_*(\Tr_X\rho).
+Esta identidad permite intercambiar la restricción de una cocadena con la precomposición por la traza local.
++ Transportar las simetrías
+La conjugación unitaria que respeta los bloques conserva sus pesos. Si los permuta, la ley clásica queda reetiquetada. La hipótesis de simetría para las permutaciones compatibles asegura que el valor no cambia.
++ Comparar las caras del coborde
+Para la primera cara, $\Tr_X(\rho_{|A})=(\Tr_X\rho)_{|A}$ porque se divide cada peso compatible por $p_A>0$ y se anulan los demás. Por tanto los promedios coinciden. Las otras caras solo combinan o eliminan preguntas. La precomposición conmuta con $\delta$, así que envía cociclos a cociclos y cobordes a cobordes.
+>/
+@/
+@+ 3.47 | ¿Se recupera toda cocadena invariante?
+El enunciado impreso afirma la sobreyectividad de $\Tr^*$. La condición necesaria para recuperar una función por este camino es que sea constante en cada fibra de la traza local. Cuando además la función inducida en las leyes es medible, simétrica y local, esta condición también basta.
+> Comprobación y contraejemplo al enunciado general
++ Detectar la condición necesaria
+Si $F=G\circ\Tr_X$, dos estados con los mismos pesos por bloques dan el mismo valor de $F$. A la inversa, si $F$ es constante en cada fibra, se puede definir $G(p)=F(\rho)$ para cualquier representante de $p$. Para que esta definición dé la cocadena requerida hay que verificar además la medibilidad, la simetría y la localidad.
++ Elegir dos estados de una misma fibra
+Toma una estructura con una sola variable, el terminal, y un único bloque $\mathbb C^2$ que admite todas las densidades. Las matrices
+= \rho_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad \rho_2=\begin{pmatrix}1/2&0\\0&1/2\end{pmatrix}
+tienen la misma traza local $(1)$. La única proyección de contexto es la identidad.
++ Separarlos con una función invariante
+La cocadena de grado cero $F(\rho)=\Tr(\rho^2)$ es continua y la ciclicidad de la traza la hace invariante bajo conjugación unitaria. Pero $F(\rho_1)=1$ y $F(\rho_2)=1/2$. Ninguna función del peso único toma los dos valores. Diagonalizar conserva el espectro completo y la suma del bloque pierde esa información.
+>/
+@/
+@ 3.48 | Transporte cuántico
+Con identificaciones biyectivas de resultados y un cambio de espacio $\Phi$ que preserve la estructura unitaria, los proyectores y los estados admisibles, la tesis considera
+= \phi_*\rho=\sum_{A\in E'_{\phi(X)}}P_A\Phi\rho\Phi^{-1}P_A. :: 193
+La cocadena se transporta por evaluación en $\phi(\mathbf Y)$ y $\phi_*\rho$. Cuando el transporte entrelaza marginalizaciones y condicionamientos, se obtiene un morfismo de complejos.
+> Verificación para una identificación unitaria de bloques
++ Transportar el estado
+Supón $\Phi^{-1}=\Phi^\dagger$ y $P_{\alpha(A)}\Phi=\Phi P_A$ para cada respuesta. Sustituir en (193) da
+= \phi_*\rho=\Phi\left(\sum_A P_A\rho P_A\right)\Phi^\dagger=\Phi\rho\Phi^\dagger.
+El último paso utiliza que la densidad de partida ya es diagonal por bloques.
++ Transportar el condicionamiento
+Por ciclicidad de la traza, $\Tr(P_{\alpha(A)}\phi_*\rho)=\Tr(P_A\rho)$. Para cada término de peso positivo, el numerador del condicionado también se conjuga por $\Phi$. Así se obtiene $\phi_*(\rho_{|A})=(\phi_*\rho)_{|\alpha(A)}$.
++ Pasar al complejo
+Los promedios que forman la primera cara tienen los mismos pesos y argumentos correspondientes. Las caras interiores conmutan con el transporte por preservación de productos y la última por omisión. La naturalidad hace compatibles las restricciones. Por tanto el transporte entrelaza los cobordes.
+>/
+@/
+? Dos matrices diagonales por bloques tienen la misma traza en cada bloque. ¿Qué tiene que coincidir? | El espectro completo | La distribución de los resultados de esa medición | La pureza $\Tr(\rho^2)$ | 1 | Estas trazas son exactamente las probabilidades de la medición. En un bloque de dimensión mayor que uno pueden repartirse entre varios autovalores.
+
+## coborde | La entropía como primitiva
+En el modelo clásico el terminal lleva una sola ley. En el cuántico, un bloque que ocupa todo el espacio aún puede albergar muchas densidades. Por eso una cocadena de grado cero puede depender del espectro del estado y producir un coborde no nulo.
+% primitive | Separar el peso de los espectros internos | Se comparan 2 bloques ortogonales. La longitud de cada parte de la barra corresponde a su contribución en bits. Mueve los pesos para calcular $S(\rho)-\sum_A p_A S(\rho_{|A})$.
+@ 3.49 | Cociclos invariantes de grado cero
+La tesis afirma $\cH_U^0\cong\R$, generado por las constantes. La ecuación que se debe resolver es
+= f(\rho)=\sum_{A:p_A>0}p_A f(\rho_{|A}). :: 201
+> Prueba bajo una hipótesis suficiente y límite del argumento
++ Añadir una hipótesis suficiente
+Supón que cada estado se resuelve mediante una pregunta admisible en estados puros y que la invariancia y la localidad identifican los valores de $f$ en todos esos estados puros. Llama $c$ a ese valor común.
++ Aplicar la identidad de grado cero
+La pregunta elegida convierte (201) en $f(\rho)=\sum_{A:p_A>0}p_A c=c$. Esto vale para cada estado de la familia. A la inversa, la normalización de los pesos garantiza que las constantes son cociclos.
++ Probar el límite del argumento
+La tesis pasa por la sobreyectividad examinada en [3.47](#r3.47). En el ejemplo de un único bloque, la única pregunta es la identidad y la ecuación se reduce a $f=f$. También la pureza es un cociclo no constante. Por tanto la clasificación necesita justificar alguna restricción que excluya ese ejemplo.
+>/
+@/
+@+ 3.50 | La entropía de los pesos es un coborde
+Sea $\widetilde H[Y](\rho)=H((p_A)_A)$ la entropía clásica de la observación. Para una densidad diagonal por los bloques de $Y$ y entropías finitas,
+= S(\rho)=\widetilde H[Y](\rho)+\sum_A p_A S(\rho_{|A}). :: 209
+Como $\delta^0 f[Y]=Y\cdot f-f$, se tiene $\widetilde H=\delta^0(-S)$.
+> Demostración espectral
++ Determinar el espectro por bloques
+En cada bloque de peso positivo escribe $P_A\rho P_A=p_A\rho_{|A}$. Sean $\lambda_{Aj}$ los autovalores de la densidad condicionada. Suman uno. Como los bloques son ortogonales y $\rho$ es diagonal por bloques, los autovalores no nulos de $\rho$ son los productos $p_A\lambda_{Aj}$ positivos, contados con multiplicidad.
++ Separar el peso del estado interno
+Usa $\log_2(p_A\lambda_{Aj})=\log_2 p_A+\log_2\lambda_{Aj}$ en esos términos. Al sumar en cada bloque,
+= \begin{aligned}S(\rho)&=-\sum_{A,j}p_A\lambda_{Aj}\log_2(p_A\lambda_{Aj})\\&=-\sum_Ap_A\log_2 p_A+\sum_Ap_A S(\rho_{|A}).\end{aligned}
+Se omiten los bloques de peso nulo y se usa el convenio $0\log 0=0$. La hipótesis de finitud impide que al restar aparezca una diferencia de infinitos.
++ Determinar el signo
+La segunda suma es $(Y\cdot S)(\rho)$ por [3.42](#r3.42). El coborde de grado cero resta la función original al promedio condicionado. En consecuencia,
+= \delta^0(-S)[Y](\rho)=S(\rho)-(Y\cdot S)(\rho)=\widetilde H[Y](\rho).
+La entropía es invariante por conjugación unitaria y añadir ceros al espectro al aplicar un encaje no la altera. De este modo la primitiva respeta los cambios de contexto contemplados.
+>/
+@/
+@ 3.51 | No degeneración en la versión cuántica
+Se trasladan las ventanas y los levantamientos de [3.30](#r3.30) a densidades soportadas en los subespacios correspondientes. El peso de una casilla se lee por traza. Para aplicar un argumento clásico hay que comprobar que las familias de pesos satisfacen efectivamente los levantamientos y que la cocadena tratada depende solo de esos pesos.
+@/
+@ 3.52 | Reducción de los cociclos a la regla binaria
+La tesis formula $F[Z]=\lambda\widetilde H[Z]$ para $Z=X,Y,XY$ en un producto cuántico no degenerado. El razonamiento da esa conclusión en el sector de cociclos que descienden a funciones medibles de las masas por bloques y cuyas leyes clásicas satisfacen las condiciones de [3.31](#r3.31).
+> Demostración en ese sector
++ Descender a las leyes clásicas
+Supón $F=\Tr^*G$. Por [3.46](#r3.46), $0=\delta F=\Tr^*(\delta G)$. La aplicación de estados a leyes es sobreyectiva sobre las familias elegidas. Al evaluar en cualquier representante de cada ley obtenemos $\delta G=0$.
++ Aplicar el resultado binario
+Las hipótesis de [3.31](#r3.31) fuerzan una sola constante para los dos ejes y el producto. Al volver por la traza, $F[Z]=\lambda\widetilde H[Z]$ para cada una de esas tres preguntas.
++ Comprobar las masas de cola
+Con $p_i=\Tr(\rho_i)$ para el bloque sin normalizar y $r_i=1-\sum_{j<i}p_j$, la escisión usa $r_i h_2(p_i/r_i)$ en las colas positivas. Ambas fracciones de la ley binaria tienen denominador $r_i$, pues la segunda es $(r_i-p_i)/r_i$. Así se corrige la segunda fracción de (219). Extender el argumento a todos los cociclos invariantes exigiría justificar el descenso que la sola diagonalización no garantiza.
+>/
+@/
+@+ 3.53 | Alcance de la anulación en grado uno
+El teorema de Baudot y Bennequin presentado en la tesis concluye $\cH_U^1=0$ y propone $-S$ como primitiva de $\widetilde H$. La identidad de [3.50](#r3.50) prueba directamente que la clase concreta $[\widetilde H]$ es cero. Para concluir la anulación de todo el grupo se necesita que cada cociclo sea un coborde.
+> Argumento condicional y normalización
++ Fijar el alcance de la hipótesis
+Supón que cada cociclo invariante se reduce como en [3.52](#r3.52), que toda variable pertinente admite el refinamiento requerido y que las variables con entropía no nula son conexas. El argumento de propagación de [3.32](#r3.32) da entonces un factor global $\lambda$.
++ Construir una primitiva global
+Por [3.50](#r3.50) se obtiene $F=\lambda\widetilde H=\delta^0(-\lambda S)$ y todo cociclo de grado uno es exacto bajo esas hipótesis. Si hay varias componentes, tener una primitiva en cada una exige aún comprobar que concuerden en el terminal antes de afirmar que existe una primitiva global.
++ Determinar qué significa unicidad
+Si $\delta^0 f=\widetilde H=\delta^0(-S)$, entonces $f+S$ pertenece al núcleo de grado cero. Cuando ese núcleo son las constantes, todas las primitivas son $-S+c$. Exigir valor cero en un estado puro fija $c=0$. Sin esa normalización, añadir una constante no nula contradice la unicidad literal del enunciado.
+>/
+@/
+? Si $f$ es una primitiva de $\widetilde H$, ¿qué sucede al reemplazarla por $f+7$? | El coborde no cambia | Se añade 7 al coborde | Se invierte el signo del coborde | 0 | Las probabilidades de los condicionamientos suman uno. En $Y\cdot(f+7)-(f+7)$ las constantes se cancelan.

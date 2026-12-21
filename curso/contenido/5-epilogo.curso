@@ -1,0 +1,45 @@
+# abiertos |  | Lo que queda por entender | Epílogo
+~ Volvamos a las ocho cajas. La partición define la pregunta, la ley asigna pesos a sus respuestas y el árbol decide cómo seguir. Lo que permite calcular la información en cualquier orden es una identidad local. La cohomología pregunta qué otras funciones pueden satisfacerla y cuáles se explican como cobordes.
+En el caso clásico, dentro de las hipótesis de [3.32](#r3.32), la libertad consiste en elegir una escala por componente. En el modelo cuántico por bloques, [3.50](#r3.50) exhibe una primitiva explícita. En las estrategias, [4.17](#r4.17) explica por qué una pregunta que se hace pocas veces contribuye poco al promedio, aunque cada vez que se formule sea muy informativa.
+### Ocho problemas de la conclusión de la tesis
+Estas preguntas recogen el programa que plantea el autor al final de la memoria. La lista se refiere a esa versión del trabajo.
+* **Grados superiores.** Calcular los grupos por encima del grado uno. El ejemplo [3.37](#r3.37) propone comenzar por cómo se pegan dos familias de observaciones.
+* **Producto de clases.** Construir un producto cup compatible con el condicionamiento. Antes de calcularlo habría que probar que cambiar un representante por un coborde conserva la clase del producto.
+* **Espacio clasificante.** Encontrar un espacio cuya cohomología, con coeficientes adecuados, recupere la de una estructura de información. El nervio recuerda flechas. La acción sobre las leyes también tiene que quedar codificada.
+* **Sistemas cuánticos compuestos.** Describir lo que cambia al distinguir mediciones locales, medidas conjuntas y estados entrelazados. El par de Bell de la [lección 2.6](#compuestos) muestra por qué descartar un subsistema puede aumentar la entropía.
+* **Gavillas de estrategias.** Identificar un modelo de gavillas sobre el topos de información que reproduzca la cohomología arborescente y su localidad.
+* **Procesos estocásticos.** Relacionar estrategias de profundidad creciente con tasas de información. Una primera prueba consiste en desplegar el árbol de trayectorias de una [cadena de dos estados](#fig-markov).
+* **Homotopía.** Estudiar qué información conservan las caras y degeneraciones antes de pasar al complejo lineal, y qué transformaciones de estrategias conviene considerar equivalentes.
+* **Otras reglas de la cadena.** La complejidad prefija de Kolmogórov satisface, con una máquina universal fijada, una relación con error acotado,
+= K(x,y)=K(x)+K(y\mid x,K(x))+O(1). :: 286
+Para formular una clase cohomológica a partir de esta expresión hay que precisar qué se identifica al ignorar el término acotado y cómo se modela el dato adicional $K(x)$.
+### Dos direcciones de lectura
+La memoria relaciona este proyecto con las entropías de Tsallis, los coeficientes de conteo generalizados y familias de leyes gaussianas estudiadas por Vigneaux. También plantea la posibilidad de estudiar información semántica mediante topos y teoría de tipos, a partir de la propuesta de Belfiore y Bennequin.
+### Problema de síntesis
+Una fuente escoge una de ocho cajas. La mitad izquierda recibe peso $3/4$ y cada mitad reparte su masa uniformemente entre sus cuatro cajas. Calcula la entropía de la posición completa de dos maneras. Después reemplaza cada mitad por un bloque cuántico de dimensión cuatro con la misma ley diagonal y calcula el coborde de $-S$ para la pregunta por la mitad.
+> Solución razonada
++ Contar las ocho masas
+En la mitad izquierda hay cuatro probabilidades $3/16$ y en la derecha hay cuatro de $1/16$. Suman uno. El cálculo directo da, en bits,
+= -4\frac{3}{16}\log_2\frac{3}{16}-4\frac{1}{16}\log_2\frac{1}{16}=4-\frac34\log_2 3\approx2{,}8113.
++ Volver a calcular con el árbol
+La primera respuesta aporta $h_2(3/4)$. Una vez elegida una mitad, quedan cuatro posiciones equiprobables. El árbol da la misma cantidad al sumar la información de los niveles,
+= h_2(3/4)+(3/4)\log_2 4+(1/4)\log_2 4=h_2(3/4)+2.
+El valor adicional de dos bits se mantiene para cualquier reparto de probabilidad entre las dos mitades, siempre que el reparto dentro de cada mitad sea uniforme.
++ Cambiar las mitades por bloques
+En la matriz diagonal la entropía inicial es la de los ocho autovalores. Cada estado condicionado es $I_4/4$ dentro de su bloque, con entropía dos. Aplicar [3.50](#r3.50) a la pregunta por la mitad da
+= \delta^0(-S)[X](\rho)=S(\rho)-\sum_{i=1}^2p_i S(\rho_{|i})=h_2(3/4)\approx0{,}8113.
+El coborde mide la información revelada por la primera pregunta. Los dos bits restantes son la incertidumbre que aún queda dentro del bloque elegido.
+>/
+# fuentes |  | Fuentes y convenciones | Referencias
+Este curso independiente se basa en la tesis de maestría de **Alexandre Bestandji**, *Topología de la información mediante la cohomología de los topos*, dirigida por **Daniel Bennequin** en Sorbonne Université, curso 2024–2025. Se trabajó con la versión del 6 de enero de 2026 y la traducción no oficial al español de México de **Neocats**. La [ficha del seminario de la EPFL](https://memento.epfl.ch/event/information-topology-through-topos-cohomology-2/) enlaza la [tesis original](https://drive.google.com/file/d/1C4F2XrVpvbKuem9WGmIVTn8aQ4yt7AjK/view?usp=sharing).
+Los números azules identifican los 159 enunciados de la tesis. Cada uno indica la página impresa. Los títulos de las 26 lecciones, las figuras interactivas, los ejercicios y sus soluciones son recursos de esta edición. Las notas de precisión incorporan las erratas documentadas en el proyecto de traducción y comprobaciones matemáticas adicionales del curso. Los argumentos condicionales explicitan qué hipótesis utilizan.
+El cuerpo es real salvo indicación contraria. Los logaritmos en los cálculos de información son de base dos. Se distingue el objeto terminal $\mathbf1$, una función indicadora $\mathbf1_A$ y la identidad lineal $I$ por su contexto. El signo $\partial$ indica borde en cadenas y $\delta$ indica coborde en cocadenas.
+### Bibliografía para profundizar
+& Topos y gavillas | M. Artin, A. Grothendieck y J. L. Verdier, *Théorie des topos et cohomologie étale des schémas* (SGA 4). S. Mac Lane e I. Moerdijk, *Sheaves in Geometry and Logic*.
+& Álgebra homológica | C. A. Weibel, *An Introduction to Homological Algebra* (1994).
+& Entropía clásica | C. E. Shannon, *A Mathematical Theory of Communication* (1948). P. Kannappan y C. T. Ng, *Measurable Solutions of Functional Equations Related to Information Theory* (1973). J. C. Baez, T. Fritz y T. Leinster, *A Characterization of Entropy in Terms of Information Loss* (2011).
+& Información cuántica | M. A. Nielsen e I. L. Chuang, *Quantum Computation and Quantum Information* (2010).
+& Cohomología de la información | P. Baudot y D. Bennequin, [The Homological Nature of Entropy](https://www.mdpi.com/1099-4300/17/5/3253) (2015). J. P. Vigneaux, *Topology of Statistical Systems* (tesis doctoral, 2019). H. Dubé, *On the Structure of Information Cohomology* (tesis doctoral, 2023).
+& Operadas y semántica | T.-D. Bradley, *Entropy as a Topological Operad Derivation* (2021). J.-C. Belfiore y D. Bennequin, *Topos and Stacks of Deep Neural Networks* (2021).
+### Edición digital
+La referencia visual fue [HilbNets de Sakana AI](https://pub.sakana.ai/hilbnets/). Las fórmulas se componen con KaTeX y los diagramas se calculan en tu dispositivo. La última lección visitada y las respuestas acertadas se recuerdan en este navegador cuando el almacenamiento local está disponible.

@@ -15,6 +15,7 @@ docs=[
 for lang,filename,digest in docs:
     f=base/filename
     assert hashlib.sha256(f.read_bytes()).hexdigest()==digest,filename
+    assert (base/'docs/lecturas'/f.name).read_bytes()==f.read_bytes(),f'La copia web difiere de {filename}'
     raw=subprocess.run(['mutool','draw','-q','-F','txt','-o','-',str(f)],capture_output=True,check=True).stdout.decode('utf-8')
     pages=[page for page in raw.split('\f') if page.strip()]
     assert len(pages)==83

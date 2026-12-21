@@ -1,0 +1,181 @@
+# estrategias | 4 | El caso dinámico | Estrategias
+~ Cuando buscas una piedra, después de una respuesta afirmativa sigues preguntando por un grupo de cajas y después de una negativa cambias de grupo. El siguiente paso depende de lo que sabes. Para describir ese cambio se sustituye la lista fija de preguntas por un árbol.
+
+## operadas | Insertar una pregunta en otra
+Imagina una pregunta con tres salidas ordenadas. En la segunda decides preguntar algo con dos salidas. El resultado conjunto tiene cuatro posibilidades ordenadas. La sustitución conserva tanto el orden de las ramas como el lugar donde se introduce la nueva pregunta.
+% graft | Composición parcial de árboles | Inserta un árbol de aridad 2 en una de las 3 posiciones de la primera operación. Las otras ramas se conservan. La aridad final es $3+2-1=4$.
+: Convención de lectura | La raíz se dibuja arriba. Las posiciones libres de una operación se leen como posibles respuestas al recorrer el árbol hacia las hojas.
+@+ 4.1 | Operada mediante sustitución simultánea
+En una categoría monoidal simétrica $(\cC,\otimes,\mathbf 1)$, una sucesión simétrica $P$ consta de objetos $P(r)$ con acciones de los grupos $\mathfrak S_r$. Una operada añade una unidad $\eta:\mathbf 1\to P(1)$ y aplicaciones, para $n=\sum_i n_i$,
+= \mu:P(r)\otimes P(n_1)\otimes\cdots\otimes P(n_r)\longrightarrow P(n).
+**Equivariancia.** Permutar dentro de cada operación insertada permuta las posiciones del bloque correspondiente. Permutar las entradas exteriores permuta bloques completos conservando su orden interno.
+**Asociatividad.** Dados $p,q_i,u_{ij}$, los dos órdenes de sustitución dan el mismo resultado,
+= \mu(\mu(p;q_1,\ldots,q_r);(u_{ij})_{i,j})=\mu(p;(\mu(q_i;(u_{ij})_j))_i).
+**Unidad.** Para $e$ la operación identidad, $\mu(e;p)=p=\mu(p;e,\ldots,e)$.
+@/
+@ 4.2 | Operada mediante composiciones parciales
+La inserción $p\circ_i q$ reemplaza la posición $i$ por las $s$ posiciones de $q$. Lleva $P(r)\otimes P(s)$ a $P(r+s-1)$ y es compatible con las permutaciones de las posiciones. Para $u\in P(t)$, las asociaciones anidada y disjunta son
+= \begin{aligned}(p\circ_i q)\circ_{i+j-1}u&=p\circ_i(q\circ_j u),\\(p\circ_i q)\circ_{k+s-1}u&=(p\circ_k u)\circ_i q\quad (i<k).\end{aligned}
+Además $e\circ_1p=p=p\circ_i e$. Se recupera la sustitución simultánea insertando desde la última posición hasta la primera. En el otro sentido, deja identidades en todas las posiciones salvo $i$.
+! Índices | En la segunda igualdad, $u$ ocupa la posición original $k$ y $q$ la original $i$. El desplazamiento $s-1$ se necesita en el lado que inserta primero $q$.
+@/
+@ 4.3 | Aridades cero y uno
+Según la convención de la tesis, $P$ es unitaria si $P(0)=\mathbf 1$, no unitaria si $P(0)$ es el objeto inicial y conexa si además $P(1)=\mathbf 1$ en este último caso. Una aumentación es un morfismo $P\to I$ a la operada que solo tiene la identidad en aridad uno y el inicial en las otras. La existencia de la operación identidad no depende de que haya operaciones de aridad cero.
+@/
+@ 4.4 | Módulos sobre una operada
+Un módulo derecho es una sucesión simétrica $M$ con acciones
+= \theta:M(r)\otimes P(n_1)\otimes\cdots\otimes P(n_r)\longrightarrow M(n).
+La equivariancia sigue la misma permutación por bloques. Actuar dos veces equivale a componer primero las operaciones de $P$ y actuar una vez. Insertar identidades conserva $m$. Un módulo izquierdo intercambia los papeles de la raíz y las inserciones, con $P(r)$ en la raíz y $M(n_i)$ en las entradas.
+! Codominio | El resultado de la acción en (235) sigue perteneciendo al módulo $M(n)$. El primer argumento de $\theta$ es $m$.
+@/
+@ 4.5 | Suboperadas y submódulos
+Una suboperada consiste en subobjetos por aridad que contienen la unidad y son estables bajo las permutaciones y todos los productos permitidos. Un submódulo derecho es una familia de subobjetos estable bajo las permutaciones y la acción del mismo $P$.
+@/
+? Insertas una pregunta de cuatro salidas en la primera posición de otra de tres. ¿Qué índice nuevo tiene la antigua tercera posición? | 3 | 6 | 7 | 1 | Se reemplaza una posición por cuatro. Las posiciones posteriores se desplazan tres lugares, así que la tercera pasa a ser la sexta.
+
+## observaciones | De una estrategia a sus probabilidades
+Usa $\Omega=\{1,2,3,4,5,6\}$ y una ley uniforme. Pregunta si el número es par. Si lo es, pregunta si es mayor que tres. Si es impar, pregunta si es primo. La respuesta completa se describe por una rama y por el resultado que se obtuvo en ella.
+% split | Una segunda pregunta en cada rama | Con 6 números equiprobables, cada primera respuesta tiene probabilidad $1/2$. Elige otra pregunta en la segunda etapa y observa los cambios de las fibras y sus pesos.
+@+ 4.6 | Operada de particiones ordenadas
+Para $\Omega$ finito no vacío, $P(r)$ consta de listas $(A_1,\ldots,A_r)$ disjuntas dos a dos y de unión $\Omega$. Se admiten posiciones vacías. Pon $P(0)=\varnothing$. La operación $\mu$ usa una partición $B_i$ de $\Omega$ distinta en cada posición,
+= \mu(A;B_1,\ldots,B_r)=(A_i\cap B_{ij})_{i,j}\quad\text{en orden lexicográfico}. :: 241
+Con unidad $(\Omega)$ y permutaciones de las posiciones, se obtiene una operada conexa y no unitaria.
+> Demostración
++ Verificar la partición resultante
+Cada punto $\omega$ pertenece a un único $A_i$ y, para ese $i$, a un único $B_{ij}$. Así $\omega$ determina exactamente una pareja $(i,j)$ y las intersecciones cubren $\Omega$ sin solaparse entre posiciones distintas. Algunas posiciones pueden quedar vacías.
++ Comparar las asociaciones
+Con un tercer nivel de particiones $C_{ijk}$, las dos formas de sustituir producen
+= (A_i\cap B_{ij})\cap C_{ijk}=A_i\cap(B_{ij}\cap C_{ijk}).
+En ambos casos se recorre el mismo orden lexicográfico de las ternas. Coinciden las listas ordenadas y, por ello, las dos composiciones.
++ Comprobar unidad y simetrías
+Intersectar con $\Omega$ deja cada parte intacta. Reordenar la primera lista permuta bloques completos de la lista final y reordenar $B_i$ permuta las posiciones dentro del bloque $i$. Esto da la equivariancia. Hay una sola partición de longitud uno y se ha tomado $P(0)=\varnothing$.
+>/
+@/
+@ 4.7 | Observables locales y ramas muertas
+En cada contexto $X$ se toman alfabetos ordenados $S$ con funciones $\pi_{XS}:E_X\to S$. La familia generadora contiene la observación completa ordenada y la trivial, es estable por reordenamientos y crece al refinar el contexto. En el terminal solo deja el alfabeto unitario. La clausura por sustitución genera $P_X$,
+= \mu(S;S_1,\ldots,S_n)=\coprod_{i=1}^n\{s_i\}\times S_i. :: 242
+Si $\pi_{XS}(x)=s_i$, la respuesta de la composición es $(s_i,\pi_{XS_i}(x))$. Una rama $(s_i,t)$ está muerta si $\pi_{XS}^{-1}(s_i)\cap\pi_{XS_i}^{-1}(t)=\varnothing$. La aridad cuenta posiciones, incluso las vacías.
+@/
+@ 4.8 | Observables generados por preguntas estáticas
+Para cada $Y\in S_X$ se toma el alfabeto $E_Y$ con todos sus órdenes posibles y la proyección desde $E_X$. Una pregunta disponible en $Y$ también lo está en $X$ si $X\to Y$. Al cerrar bajo composición se permiten decisiones que dependen de la rama previa.
+@/
+@ 4.9 | El ejemplo particionado
+En el modelo de particiones un observable ordenado enumera las fibras y el producto de observaciones toma sus intersecciones. Una parte vacía es exactamente una rama muerta. Las suboperadas que respetan las inclusiones locales y los generadores requeridos proporcionan ejemplos de operadas de observables.
+@/
+### Registrar la rama elegida
+En el ejemplo inicial, la primera rama contiene $\{2,4,6\}$. El segundo resultado afirmativo tiene probabilidad condicional $2/3$ y peso conjunto $(1/2)(2/3)=1/3$. La otra rama usa $\{1,3,5\}$. Allí la primalidad distingue $\{3,5\}$ de $\{1\}$. Los dos cálculos necesitan la ley en su rama.
+@+ 4.10 | Módulo de probabilidades divididas
+Linealiza la operada mediante $V_X(r)=\R[P_X(r)]$ y escribe $M_X(r)=\R[Q_X\times\{1,\ldots,r\}]$. El generador $(P,j)$ selecciona el árbol $j$ del bosque. Si $S_j$ tiene $n_j$ salidas, pon $N_j=\sum_{k<j}n_k$. La acción es
+= \theta((P,j);S_1,\ldots,S_r)=\sum_{i:p_i>0} p_i\big(P(\cdot\mid S_j=i),N_j+i\big),\quad p_i=P(S_j=i). :: 253
+Esta operación define un módulo derecho. Las salidas sin masa no generan sumandos.
+> Demostración
++ Localizar la salida elegida
+Los árboles anteriores a $j$ ocupan exactamente $N_j$ posiciones. La respuesta local $i$ del árbol marcado tiene, por tanto, índice global $N_j+i$. Si se permutan árboles, se desplazan juntos los índices de cada bloque. Una permutación de las salidas del árbol marcado actúa solo dentro de ese bloque.
++ Comparar dos etapas de observación
+Para una rama que primero exige $A$ y después $B$, el peso y la ley de la hoja satisfacen
+= P(A)P(B\mid A)=P(A\cap B),\qquad P(\,\cdot\mid A)(\,\cdot\mid B)=P(\,\cdot\mid A\cap B)
+cuando la intersección tiene masa positiva. La notación de la izquierda indica dos condicionamientos sucesivos. Si la masa es cero, las dos construcciones omiten la hoja. El orden lexicográfico da el mismo índice global al sustituir por etapas y al sustituir de una vez.
++ Verificar la unidad
+La observación trivial tiene una sola salida de peso uno. Si se inserta en cada posición, $N_j=j-1$, el índice final es $j$ y la ley sigue siendo $P$. Las identidades de equivariancia, asociación y unidad se extienden por linealidad desde los generadores.
+>/
+@/
+? Un bosque tiene árboles de aridades $2,3,4$. Al elegir el segundo árbol y obtener su tercera salida, ¿qué posición global registra el módulo? | 3 | 6 | 5 | 2 | Antes del segundo árbol hay dos posiciones. La tercera salida de este ocupa la posición $2+3=5$.
+
+## arboles | El complejo de estrategias y la poda
+Un bosque es una lista de árboles. Al fijar una estrategia se marca una raíz $j$. Cada nivel nuevo asigna una observación a cada salida del anterior. La composición de sucesiones simétricas, escrita $\circ$, organiza esas posiciones. El grado $k$ cuenta niveles de observación.
+= B_k(M_X,V_X,\mathrm{Id})=M_X\circ V_X^{\circ k},\qquad k\ge0. :: 257
+En este complejo la primera cara realiza la observación elegida y reparte la ley por sus salidas. Una cara intermedia fusiona dos niveles por $\mu$. La última olvida el nivel final. Las degeneraciones insertan preguntas identidad. Al dualizar se obtienen funciones de bosques y probabilidades divididas.
+% pruning | Podar sin cambiar la observación | Una pregunta binaria se repite en cada rama. Dos de las 4 historias formales son imposibles, ya que exigen respuestas contradictorias a una misma pregunta. Elimina sus subárboles y compara la ley final.
+@ 4.11 | Localidad arborescente
+Para un bosque $T$ de $k$ pisos que se puede observar desde $Y$ y para $X\to Y$, se exige
+= F_X((P,j);T)=F_Y((Y_*P,j);T). :: 263
+Esta es la naturalidad de la familia. La convención de proyección lineal de la tesis asigna cero a los argumentos que la proyección al contexto de destino anula. Al comparar dos valores hay que especificar el contexto en que el bosque está definido.
+@/
+@ 4.12 | Equivalencia por poda
+Dos bosques son equivalentes si, tras borrar las ramas muertas junto con sus descendientes, queda el mismo bosque. Una cocadena invariante por poda toma el mismo valor en cada clase. Una fibra vacía es imposible para cualquier ley. Una fibra no vacía puede tener probabilidad cero solo para la ley actual.
+@/
+@ 4.13 | Cocadenas estrategas
+Se pide que al marcar la raíz $j$ el valor dependa únicamente del árbol con esa raíz y de la ley. Se puede escribir $F[S_1;\ldots;S_k](P)$ entendiendo que cada $S_i$ es el conjunto ordenado de preguntas del nivel $i$ de ese árbol.
+@/
+@+ 4.14 | El subcomplejo de observación
+Las condiciones de localidad, invariancia por poda y dependencia del árbol marcado se conservan por el coborde. Se obtiene el complejo $C^\bullet$ de la tesis. En la suma alternada, los términos extremos realizan la primera observación y olvidan el último nivel,
+= \begin{aligned}(\delta F)[S_1;\ldots;S_{k+1}]={}&S_1\cdot F[S_2;\ldots;S_{k+1}]\\&+\sum_{i=1}^k(-1)^i F[\ldots;\mu(S_i;S_{i+1});\ldots]\\&+(-1)^{k+1}F[S_1;\ldots;S_k].\end{aligned} :: 270
+> Estabilidad y bosquejo de la resolución
++ Conservar la raíz y la poda
+La primera cara obtiene una combinación de subárboles del árbol elegido. Las ramas imposibles reciben peso cero. Al fusionar niveles, cualquier intersección contenida en una fibra vacía sigue vacía. Omitir el último nivel deja iguales las observaciones anteriores. Así se mantienen las identificaciones por poda y la dependencia del árbol marcado.
++ Verificar la localidad
+Para una pregunta $S$ definida desde $Y$, las respuestas se leen igualmente antes y después de proyectar a $Y$. En cada fibra de peso positivo se comprueba
+= (Y_*P)(\,\cdot\mid S=i)=Y_*\big(P(\,\cdot\mid S=i)\big).
+Ambos lados suman los mismos pesos sobre las preimágenes compatibles y dividen por la misma probabilidad. El coborde conserva, por tanto, la localidad.
++ Cancelar las caras dobles
+Las dos maneras de fusionar tres niveles coinciden por asociatividad de $\mu$. La primera cara satisface la misma compatibilidad por la acción $\theta$ de [4.10](#r4.10). Para niveles separados solo hay un desplazamiento de índices. Cada composición aparece dos veces con signos opuestos, de donde $\delta^2=0$.
++ Bosquejar la contracción local
+La tesis presenta una resolución local mediante una homotopía que añade el observable completo $X$ en las hojas del argumento de una cocadena. Las caras no finales se cancelan entre $\delta s$ y $s\delta$. Al final se usa que preguntar por un observable determinado por $X$ y después por $X$ da, tras podar y reordenar, la pregunta completa. La construcción se hace en cada contexto y por sí sola no prueba la exactitud del complejo de secciones globales.
+>/
+@/
+@ 4.15 | Cohomología de la información arborescente
+La cohomología del complejo anterior se denota
+= \cH_\tau^k(\mathbf S,\cF)=\frac{\ker(\delta:C^k\to C^{k+1})}{\im(\delta:C^{k-1}\to C^k)}. :: 269
+En grado cero el denominador es cero. La letra $\tau$ recuerda que se permiten estrategias distintas después de cada respuesta.
+@/
+@ 4.16 | El sector estático
+Supón que olvidar el orden y las partes vacías de cada observable $S$ da una variable $u(S)\in S_X$. Al restringir a bosques con una sola pregunta repetida uniformemente en cada piso se recupera el complejo estático, con las identificaciones de orden y poda de la construcción.
+> Correspondencia de las caras
++ Pasar de una lista a un bosque
+Una sucesión $Y_1,\ldots,Y_k$ determina un bosque al ordenar las salidas y repetir la misma pregunta en cada nodo de un nivel. En sentido inverso se lee $u(S_i)$ en el piso $i$. Esto usa que las preguntas estáticas están representadas y que se identifica el reordenamiento de salidas.
++ Identificar las caras interiores
+Fusionar dos niveles consecutivos forma las intersecciones de las dos familias de respuestas. Después de suprimir las ramas imposibles se obtiene el refinamiento conjunto. Es la operación que en el complejo bar reemplaza dos símbolos consecutivos por su producto.
++ Comparar los extremos
+La primera cara promedia los mismos condicionamientos que en el complejo estático y la última omite la misma pregunta final. Los signos alternan con el mismo índice en ambos complejos. Las correspondencias inversas conmutan con $\delta$ e inducen el isomorfismo de (271).
+>/
+@/
+? Si una rama posible tiene probabilidad cero en la ley actual, ¿se puede declarar muerta para todas las leyes? | Sí, por el promedio | Solo si su fibra es vacía | Sí, al normalizar las otras ramas | 1 | El promedio omite la rama en el cálculo presente. La equivalencia por poda exige que ningún elemento del contexto pueda seguirla.
+
+## clasificacion | Cuánta información aporta una estrategia
+Una búsqueda puede decidir qué preguntar en función del camino recorrido. Compara dos estrategias que llegan a las mismas cuatro hojas de pesos $1/2,1/4,1/8,1/8$. Su número medio de preguntas es distinto. Su información esperada coincide.
+% strategy | Distancia hasta las hojas e información | Un árbol equilibrado usa siempre 2 preguntas. Un árbol que identifica antes los resultados más frecuentes tiene menor profundidad media para la ley inicial. Varía la masa de la primera hoja y comprueba cuándo deja de convenir.
+### Grado cero y la ecuación de grado uno
+Sin niveles de observación solo queda una familia de funciones de la ley. En el caso clásico, la localidad a través del terminal vuelve constante a toda esa familia. Condicionar y promediar conserva la constante, luego $\cH_\tau^0\cong\R$ y los cobordes de grado uno son cero.
+Para una pregunta raíz $S$ y continuaciones $T_i$, la condición de grado uno es la aditividad fuerte de Khinchin. Escribe $p_i=P(S=i)$ y $P_i=P(\cdot\mid S=i)$,
+= F[\mu(S;T_1,\ldots,T_n)](P)=F[S](P)+\sum_{i:p_i>0}p_iF[T_i](P_i). :: 276
+@+ 4.17 | Shannon en un árbol
+La entropía de la ley de los resultados finales satisface (276). Cualquier refinamiento por preguntas sucesivas contribuye con la entropía local ponderada por la probabilidad de alcanzar el nodo.
+> Demostración
++ Escribir los pesos de las hojas
+Sea $p_i=P(S=i)$ y, cuando $p_i>0$, sea $q_{ij}=P(T_i=j\mid S=i)$. La hoja $(i,j)$ tiene probabilidad $p_iq_{ij}$. Para cada rama de peso positivo se cumple $\sum_j q_{ij}=1$.
++ Descomponer la entropía
+Expande el logaritmo en los términos de masa positiva y usa la normalización de cada fila,
+= \begin{aligned}-\sum_{i,j}p_iq_{ij}\log_2(p_iq_{ij})&=-\sum_i p_i\log_2p_i\\&\quad+\sum_i p_i\left(-\sum_jq_{ij}\log_2 q_{ij}\right).\end{aligned}
+La primera suma es la información de la raíz. La segunda promedia las entropías de sus continuaciones, que es la identidad (276).
++ Iterar hasta las hojas
+Sea $q_v$ la probabilidad de llegar al nodo interno $v$ y $H_v$ la entropía de sus salidas condicionada a haber llegado. Sustituye la descomposición anterior en cada subárbol. El peso de cada nodo se multiplica por los pesos condicionales a lo largo de su camino y resulta
+= H(\mathrm{hojas})=\sum_{\substack{v\text{ interno}\\q_v>0}}q_vH_v.
+En particular, un nodo que nunca se alcanza aporta cero. La profundidad media, en cambio, se obtiene sumando $q_v$ sobre los nodos internos. Las dos cantidades coinciden en un árbol binario cuando todas las decisiones alcanzables son equiprobables.
+>/
+@/
+@+ 4.18 | Clasificación de las estrategias clásicas
+Para una estructura discreta, el funtor de probabilidad correspondiente y la operada generada por las preguntas estáticas de [4.8](#r4.8), supón los refinamientos no degenerados y las condiciones de conexión de [3.32](#r3.32). Entonces
+= \cH_\tau^1(\mathbf S,\cF)\cong\cH^1(\mathbf S,\cF)\cong\prod_{D\in\pi_0(\mathbf S_+)}\R. :: 279
+El parámetro de cada componente multiplica su entropía de Shannon. Si las únicas variables triviales son las terminales se recupera el índice de componentes del texto.
+> Demostración por inducción sobre la construcción
++ Restringir a los generadores
+Considera un cociclo arborescente y evalúalo solo en preguntas estáticas y composiciones uniformes. Por [4.16](#r4.16), (276) se convierte en la condición de cociclo estático. El [teorema 3.32](#r3.32) determina su valor en los generadores mediante una constante por componente.
++ Inducir sobre la construcción
+Descompón cualquier estrategia no elemental en su raíz y sus continuaciones. Por inducción se conocen los valores de estas. La ecuación (276) determina el valor de la composición. En particular, si dos cociclos coinciden en los generadores, su diferencia se anula en los árboles obtenidos por sustitución.
++ Construir la extensión
+La entropía de la ley final con el factor de la componente satisface (276) por [4.17](#r4.17). Las preguntas informativas que se comparan en un mismo contexto quedan ligadas por su refinamiento común. Las ramas de peso nulo no aportan términos y podar las imposibles conserva la ley. Esta fórmula da una extensión independiente de la expresión elegida para el árbol.
++ Pasar de cociclos a clases
+La restricción es inyectiva por el argumento inductivo y sobreyectiva por la extensión. En grado cero las funciones clásicas naturales son constantes y su coborde es cero. Por tanto el isomorfismo de cociclos da el isomorfismo de cohomología en (279).
+>/
+@/
+@ 4.19 | Observables locales cuantizados
+Los resultados locales son espacios de Hilbert de dimensión finita. La suma ortogonal de los espacios de una fibra de $\pi_{XS}$ se identifica isométricamente con el espacio de la respuesta correspondiente. La sustitución representa el refinamiento de esos espacios dentro de un contexto compatible.
+@/
+@ 4.20 | El resultado dinámico cuántico
+En el modelo cuantizado finito con operada generada por las preguntas estáticas, la tesis enuncia $\cH^0_{U\tau}\cong\R$. Añadiendo los refinamientos no degenerados enuncia $\cH^1_{U\tau}=0$ y relaciona la primitiva $-S$ con la entropía de los pesos.
+! Alcance de la conclusión | En (284) el grado indicado por el texto es cero. Las observaciones de [3.49](#r3.49) y [3.53](#r3.53) también se aplican aquí. Para la anulación general hay que justificar la reducción de todos los cociclos y la compatibilidad global de las primitivas. Para la unicidad se fija una normalización.
+En un árbol concreto de proyecciones compatibles con el estado por bloques de cada nodo, aplicar [3.50](#r3.50) sucesivamente cancela los términos internos. Si $\rho_\ell$ es el estado condicionado final y $p_\ell$ el peso de su hoja, resulta
+= H((p_\ell)_\ell)=S(\rho)-\sum_\ell p_\ell S(\rho_\ell).
+Esta identidad describe cuánto de la incertidumbre inicial se ha convertido en respuestas y cuánto queda dentro de cada hoja.
+@/
+? Con pesos $1/2,1/4,1/8,1/8$, ¿cuál es la profundidad media si las hojas están a distancias $1,2,3,3$? | $7/4$ preguntas | $2$ preguntas | $9/4$ preguntas | 0 | La media es $1/2+2/4+3/8+3/8=7/4$. Aquí también coincide con la entropía, pues cada profundidad vale $-\log_2 p_i$. En el árbol equilibrado la media es 2 y la entropía sigue siendo $7/4$.
