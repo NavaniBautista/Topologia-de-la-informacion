@@ -1,63 +1,97 @@
 <p align="center">
-  <a href="https://navanibautista.github.io/Topologia-de-la-informacion/"><img src="imagenes/portada.png" width="100%" alt="Topología de la información. Una partición clásica, un cúbit y un árbol de observaciones para la misma probabilidad. Abre el curso interactivo."></a>
+  <a href="https://navanibautista.github.io/Topologia-de-la-informacion/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="imagenes/portada-noche.gif">
+      <img src="imagenes/portada.gif" width="100%" alt="Topología de la información. Las mismas observaciones caen a la vez en una partición clásica, en un cúbit y en un árbol de preguntas. Abre el curso interactivo.">
+    </picture>
+  </a>
 </p>
 
 <h2 align="center"><a href="https://navanibautista.github.io/Topologia-de-la-informacion/">Abrir el curso interactivo ↗</a></h2>
 
 <p align="center">
-  <a href="https://navanibautista.github.io/Topologia-de-la-informacion/Cuaderno-Bestandji.pdf">Cuaderno de ejercicios</a> &nbsp;·&nbsp;
+  <a href="https://navanibautista.github.io/Topologia-de-la-informacion/Cuaderno-Bestandji.pdf">Cuaderno en PDF</a> &nbsp;·&nbsp;
   <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf">Tesis en español</a> &nbsp;·&nbsp;
   <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-fr.pdf">Original en francés</a>
 </p>
 
 **¿Por qué el árbol de la portada tiene dos bits más que el cúbit?** El cúbit tiene autovalores 0,75 y 0,25. La primera bifurcación del árbol usa esas mismas probabilidades. Después de elegir una rama todavía quedan cuatro hojas equiprobables. Para distinguirlas hacen falta dos respuestas binarias más.
 
-[Mueve la probabilidad en la portada](https://navanibautista.github.io/Topologia-de-la-informacion/) y observa qué cambia. Al final del curso podrás [deducir la diferencia de dos bits](https://navanibautista.github.io/Topologia-de-la-informacion/#pr-abiertos) con la regla de la cadena.
+Este curso recorre la tesis de **Alexandre Bestandji** sobre topos y entropía en 26 lecciones. Cada una tiene una explicación animada, controles para experimentar, un reto y un ejercicio con pista y solución. Al final podrás [deducir la diferencia de dos bits](https://navanibautista.github.io/Topologia-de-la-informacion/#pr-abiertos) con la regla de la cadena.
+
+## Cada figura se mira, se explora y se resuelve
+
+<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-conditional">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/figura-noche.gif">
+    <img src="imagenes/figura.gif" width="100%" alt="La figura 3.4 en uso. Se reproduce la explicación, se arrastra una ley de probabilidad dentro del triángulo y se resuelve el reto al llegar al centro.">
+  </picture>
+</a>
+
+1. **Mira.** La explicación avanza sola, paso a paso, con un texto breve en cada uno. Las 26 figuras suman 153 pasos. Puedes detenerla, regresar, cambiar la velocidad o escucharla si tu navegador tiene una voz en español.
+2. **Explora.** Mueve los controles o arrastra los puntos marcados con un aro. Los dos dibujos y las cantidades cambian al mismo tiempo.
+3. **Resuelve el reto.** Lleva la figura a la situación que se pide. El curso reconoce la respuesta y explica por qué funciona.
 
 ## Cuatro capítulos, cuatro experimentos
 
-El curso recorre la tesis de **Alexandre Bestandji** en 26 lecciones, con 27 figuras interactivas y 26 ejercicios con pistas y soluciones. **Selecciona una imagen** para abrir el experimento correspondiente.
+**Selecciona una animación** para abrir el experimento correspondiente.
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-cycle"><img src="imagenes/ciclo.png" width="100%" alt="Un ciclo orientado con incrementos 2, −1 y −1. Abrir el experimento."></a>
-      <br><b>1 · Topos y cohomología</b>
-      <p>Recorre un triángulo. ¿Qué valor debe tener la última arista para volver a la altura de partida?</p>
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#topos">Empezar el capítulo 1 →</a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-binary"><img src="imagenes/moneda.png" width="100%" alt="Curva de la entropía binaria y contribuciones de las dos caras de la moneda. Abrir el experimento."></a>
-      <br><b>2 · Shannon y von Neumann</b>
-      <p>Cambia el sesgo de una moneda. ¿Cuándo es de un bit la entropía de cada lanzamiento?</p>
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#entropia">Empezar el capítulo 2 →</a>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-conditional"><img src="imagenes/cadena.png" width="100%" alt="Distribución sobre tres resultados y su distribución condicional. Abrir el experimento."></a>
-      <br><b>3 · Cohomología de la información</b>
-      <p>Agrupa dos de tres resultados. ¿Cómo se reparte la incertidumbre entre elegir un grupo y elegir dentro de él?</p>
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#informacion">Empezar el capítulo 3 →</a>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-strategy"><img src="imagenes/arbol.png" width="100%" alt="Árbol de preguntas que identifica el resultado A en el primer paso. Abrir el experimento."></a>
-      <br><b>4 · Estrategias de observación</b>
-      <p>Compara dos árboles para las mismas cuatro respuestas. ¿Cuándo conviene ofrecer una salida temprana?</p>
-      <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#estrategias">Empezar el capítulo 4 →</a>
-    </td>
-  </tr>
-</table>
+### 1 · Topos y cohomología
+
+Recorre un triángulo. ¿Qué valor debe tener el último tramo para volver a la altura de partida? Cuando no hay forma de lograrlo, el sobrante es una clase de cohomología. [Empezar el capítulo 1 →](https://navanibautista.github.io/Topologia-de-la-informacion/#topos)
+
+<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-cycle">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/ciclo-noche.gif">
+    <img src="imagenes/ciclo.gif" width="100%" alt="Un recorrido por un triángulo con desniveles 2, −1 y un tercero por decidir. Con −1 el recorrido cierra. Con 1 aparece una escalera imposible con un sobrante de 2.">
+  </picture>
+</a>
+
+### 2 · Shannon y von Neumann
+
+Cambia el sesgo de una moneda. Lo raro sorprende más, pero ocurre pocas veces. ¿Cuándo se equilibran las dos cosas? [Empezar el capítulo 2 →](https://navanibautista.github.io/Topologia-de-la-informacion/#entropia)
+
+<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-binary">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/moneda-noche.gif">
+    <img src="imagenes/moneda.gif" width="100%" alt="La curva de la entropía binaria junto a dos columnas cuya área es el aporte de cada cara. La entropía es máxima cuando ambas caras sorprenden un bit.">
+  </picture>
+</a>
+
+### 3 · Cohomología de la información
+
+Agrupa dos de tres resultados. ¿Cómo se reparte la incertidumbre entre elegir un grupo y elegir dentro de él? Esa contabilidad es la ecuación de un cociclo. [Empezar el capítulo 3 →](https://navanibautista.github.io/Topologia-de-la-informacion/#informacion)
+
+<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-conditional">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/cadena-noche.gif">
+    <img src="imagenes/cadena.gif" width="100%" alt="Una ley sobre tres resultados como punto de un triángulo. Condicionar la envía a la base o al vértice, y las dos partes de la entropía suman el total.">
+  </picture>
+</a>
+
+### 4 · Estrategias de observación
+
+Compara dos árboles para las mismas cuatro respuestas. ¿Cuándo conviene ofrecer una salida temprana? [Empezar el capítulo 4 →](https://navanibautista.github.io/Topologia-de-la-informacion/#estrategias)
+
+<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-strategy">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="imagenes/arbol-noche.gif">
+    <img src="imagenes/arbol.gif" width="100%" alt="Cuarenta búsquedas bajan por un árbol parejo y por otro con salida temprana. A la derecha, el costo medio de cada uno según el peso de A y la entropía como piso.">
+  </picture>
+</a>
 
 ## De la figura a la demostración
 
 Prueba con el [teorema 3.32 de Baudot y Bennequin](https://navanibautista.github.io/Topologia-de-la-informacion/#r3.32). Lee las hipótesis, abre la [demostración paso a paso](https://navanibautista.github.io/Topologia-de-la-informacion/#pr-3.32) y compara el resultado con la misma página en los dos idiomas.
 
+- El [mapa del curso](https://navanibautista.github.io/Topologia-de-la-informacion/#mapa) propone cuatro rutas según lo que ya sabes y muestra qué lección prepara a cuál.
+- El [juego de las ocho cajas](https://navanibautista.github.io/Topologia-de-la-informacion/#fig-piedra) deja comprobar la regla de la cadena antes de escribirla.
 - **Buscar** con <kbd>/</kbd> permite localizar los 159 enunciados por nombre o número, además de figuras y argumentos.
-- **Ampliar** abre una figura con sus controles. Usa <kbd>←</kbd> y <kbd>→</kbd> para recorrer ejemplos y <kbd>Esc</kbd> para volver al texto.
+- **Ampliar** abre una figura en grande. Usa <kbd>←</kbd> y <kbd>→</kbd> para recorrer la explicación y <kbd>Esc</kbd> para volver al texto.
 - **Paso a paso** divide 46 argumentos, esquemas y soluciones en 146 pasos. Las notas de precisión señalan hipótesis y correcciones.
+- La luna de la barra superior activa el **modo noche**. Los colores de las figuras se distinguen también con daltonismo.
 
-El curso es público y se puede leer sin cuenta. El navegador guarda el avance de los ejercicios y la última lección en el dispositivo.
+El curso es público y se puede leer sin cuenta. El navegador guarda en el dispositivo los ejercicios y retos resueltos, y la última lección.
 
 ## Biblioteca
 
@@ -65,27 +99,40 @@ El curso es público y se puede leer sin cuenta. El navegador guarda el avance d
 | --- | --- | --- |
 | [Topologie de l’Information par la cohomologie des Topos](tesis/tesis-fr.pdf) | Alexandre Bestandji · Francés | PDF · 83 páginas |
 | [Topología de la información mediante la cohomología de los topos](traduccion/tesis-es-MX.pdf) | Traducción de Neocats · Español de México | PDF · 83 páginas |
-| [Cuaderno del curso](docs/Cuaderno-Bestandji.pdf) | Lecciones, láminas y solucionario | PDF · 71 páginas |
+| [Cuaderno del curso](docs/Cuaderno-Bestandji.pdf) | Lecciones, láminas con su relato, retos y solucionario | PDF · 76 páginas |
 | [Fuentes de la traducción](traduccion/fuentes-latex.zip) | LaTeX, figuras y fuentes matemáticas | ZIP |
 
 La traducción independiente conserva la numeración, la paginación y las erratas de contenido del original. El autor de la tesis no la ha revisado. La portada cuenta como primera hoja del PDF, de modo que la página impresa 5 corresponde a la hoja 6 del visor.
 
 <details>
-<summary><strong>Leer sin conexión, editar el curso y comprobar las fuentes</strong></summary>
+<summary><strong>Leer sin conexión, editar el curso y publicarlo</strong></summary>
 
 Descarga el [repositorio completo](https://github.com/NavaniBautista/Topologia-de-la-informacion/archive/refs/heads/main.zip), descomprímelo y abre `docs/index.html`. Conserva las carpetas que acompañan al archivo.
 
-Para generar una copia autónoma que incluya el cuaderno y los dos PDF de la tesis, usa Node.js 22.15 o posterior en la raíz del repositorio.
+Para editar solo necesitas Node.js 22.15 o posterior. No hay que instalar paquetes.
 
 ```sh
-node construir.mjs --comprobar
+node construir.mjs               # genera docs/ y una copia autónoma en un solo archivo
+node construir.mjs --comprobar   # confirma que docs/ corresponde al contenido
+node desplegar.mjs               # sube main y publica docs/ en gh-pages
 ```
 
-El archivo se guarda en `curso/.vistas/entrega/Curso-Bestandji.html`. La opción `--comprobar` coteja los archivos generados con `docs/`. Para probar cambios en el contenido, ejecuta `node construir.mjs` sin esa opción. Consulta la [guía de edición](curso/LEEME.md), las [lecciones](curso/contenido) y el [código de las figuras](curso/componentes).
+La copia autónoma incluye el cuaderno y los dos PDF de la tesis. Se guarda en `curso/.vistas/entrega/Curso-Bestandji.html`.
 
-- `cd curso && npm test` comprueba los modelos matemáticos y las figuras.
-- `python3 verificar.py` desde la raíz comprueba las dos ediciones y el [inventario de los 159 enunciados](curso/contenido/numeracion.json) con MuPDF.
-- `node ilustrar.mjs` regenera las cinco imágenes de esta página con el código del curso. Requiere Python 3, Cairo, librsvg, Lato y Latin Modern.
+| Carpeta o archivo | Contenido |
+| --- | --- |
+| [`curso/contenido`](curso/contenido) | Lecciones, ejercicios y [relato de las figuras](curso/contenido/guiones.txt), en texto sencillo |
+| [`curso/componentes`](curso/componentes) | Escenas de las figuras, reproductor, portada, juego y mapa |
+| [`curso/pruebas`](curso/pruebas) | Comprobaciones y cuaderno en PDF |
+| [`docs`](docs) | Sitio publicado, estilos y tipografías |
+| [`imagenes`](imagenes) | Animaciones de esta página |
+
+La [guía de edición](curso/LEEME.md) explica el formato del contenido y cómo se escribe una escena.
+
+- `cd curso && npm test` revisa 7960 cuadros de animación, los modelos matemáticos, el contraste y que todos los retos tengan solución.
+- `python3 curso/pruebas/navegador.py` usa el sitio en un navegador real, en claro y de noche, en cinco anchos de pantalla.
+- `python3 curso/pruebas/imprimir.py` genera el cuaderno y `python3 ilustrar.py` filma las animaciones de esta página.
+- `python3 verificar.py` coteja las dos ediciones con el [inventario de los 159 enunciados](curso/contenido/numeracion.json).
 - Para compilar la traducción, descomprime `traduccion/fuentes-latex.zip` y ejecuta `bash build.sh` con pdfLaTeX instalado.
 
 </details>
