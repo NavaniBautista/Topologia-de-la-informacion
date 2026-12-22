@@ -1,6 +1,7 @@
-"""Cotejar los 159 enunciados con ambas ediciones. Requiere Python y MuPDF."""
-import json, re, unicodedata, subprocess, hashlib, sys, zipfile
+"""Cotejar los 159 enunciados con ambas ediciones. Requiere Python y PyMuPDF (pip install pymupdf)."""
+import json, re, unicodedata, hashlib, sys, zipfile
 from pathlib import Path
+import pymupdf
 
 base=Path(__file__).resolve().parent
 inventory=Path(sys.argv[1]) if len(sys.argv)>1 else base/'curso/contenido/numeracion.json'
@@ -16,8 +17,7 @@ for lang,filename,digest in docs:
     f=base/filename
     assert hashlib.sha256(f.read_bytes()).hexdigest()==digest,filename
     assert (base/'docs/lecturas'/f.name).read_bytes()==f.read_bytes(),f'La copia web difiere de {filename}'
-    raw=subprocess.run(['mutool','draw','-q','-F','txt','-o','-',str(f)],capture_output=True,check=True).stdout.decode('utf-8')
-    pages=[page for page in raw.split('\f') if page.strip()]
+    with pymupdf.open(f) as doc:pages=[page.get_text() for page in doc]
     assert len(pages)==83
     for i,p in enumerate(pages[1:],1):
         assert p.strip().splitlines()[-1].strip()==str(i),(filename,i)

@@ -10,10 +10,10 @@
 \tcbuselibrary{breakable,skins}
 \usepackage[unicode,hypertexnames=false]{hyperref}
 \usepackage{bookmark}
-\definecolor{azul}{HTML}{204CB7}
-\definecolor{morado}{HTML}{602AAE}
+\definecolor{azul}{HTML}{1546AD}
+\definecolor{morado}{HTML}{6A26C9}
 \definecolor{amarillo}{HTML}{FFDA24}
-\definecolor{dorado}{HTML}{735100}
+\definecolor{dorado}{HTML}{785400}
 \definecolor{texto}{HTML}{1A1D22}
 \definecolor{gris}{HTML}{525D69}
 \definecolor{linea}{HTML}{CAD3DE}
@@ -21,7 +21,7 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5.5pt plus 1pt minus 1.2pt}
 \setlength{\emergencystretch}{1.6em}
-\linespread{1.095}
+\linespread{1.07}
 \raggedbottom
 \clubpenalty=8000\widowpenalty=8000
 \setlist[enumerate]{label={\sffamily\textcolor{azul}{\Alph*.}},noitemsep,leftmargin=2em,topsep=4pt}
@@ -46,15 +46,18 @@
 \newcommand{\apunte}[2]{\par\smallskip{\sffamily\small\color{gris}\textbf{\color{azul}#1.} #2\par}\smallskip}
 \newcommand{\formula}[2]{\par\noindent\begingroup\def\tagform{#2}\ifx\tagform\empty\makebox[\linewidth]{\maxsizebox{\linewidth}{!}{$\displaystyle #1$}}\else\makebox[\dimexpr\linewidth-35pt]{\maxsizebox{\dimexpr\linewidth-35pt}{!}{$\displaystyle #1$}}\hfill{\small(#2)}\fi\endgroup\par}
 \newcommand{\subtitulo}[1]{\par\Needspace{5\baselineskip}\addvspace{9pt}{\Large\bfseries\raggedright #1\par}\nobreak}
-\newcommand{\lamina}[4]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\hypertarget{fig-#1}{}\includegraphics[width=\linewidth]{#1.pdf}\par\vspace{5pt}\lineagris\vspace{5pt}{\sffamily\small\color{gris}\textbf{\color{azul}Figura #2.\enspace}\textbf{\color{texto}#3.} #4\par}\end{minipage}\par\addvspace{7pt}}
+\newcommand{\ancho}{.94}
+\newcommand{\lamina}[5]{\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}\hypertarget{fig-#1}{}\makebox[\linewidth]{\includegraphics[width=\ancho\linewidth,page=#5]{laminas.pdf}}\par\vspace{5pt}\lineagris\vspace{5pt}{\sffamily\small\color{gris}\textbf{\color{azul}Figura #2.\enspace}\textbf{\color{texto}#3.} #4\par}\end{minipage}\par\addvspace{7pt}}
+\newcommand{\paso}[3]{\par\hangindent=1.35em\noindent\makebox[1.35em][l]{\bfseries\color{morado}#1}\textbf{\color{texto}#2.} #3}
+\newcommand{\relato}[2]{\par\begingroup\sffamily\small\color{gris}\setlength{\parskip}{2.6pt plus .6pt}#1\par\addvspace{4pt}\noindent\textbf{\color{azul}Reto.} \textcolor{texto}{#2}\par\endgroup\addvspace{8pt}}
 \newcommand{\seccion}[3]{\clearpage\hypertarget{#1}{}\bookmark[level=0,dest=#1]{#2. #3}\label{ref:#1}\renewcommand{\tema}{#2}{\sffamily\bfseries\color{azul}#2\par}\vspace{3pt}{\fontsize{26}{28}\selectfont\bfseries\raggedright #3\par}\vspace{4pt}}
 \newcommand{\leccion}[3]{\par\Needspace{15\baselineskip}\addvspace{16pt}\hypertarget{#1}{}\bookmark[level=1,dest=#1]{#2. #3}\label{ref:#1}{\fontsize{19}{22}\selectfont\bfseries\raggedright\textcolor{morado}{#2}\enspace #3\par}\nobreak}
 \newcommand{\inicioresultado}[4]{\par\Needspace{4\baselineskip}\begin{resultado}\hypertarget{r#1}{}{\large\bfseries\raggedright\textcolor{azul}{#2 #1}\enspace #3\hfill{\sffamily\footnotesize\mdseries\color{gris}Tesis, p.~#4}\par}\nobreak}
 \newcommand{\inicioprueba}[1]{\par\Needspace{3\baselineskip}\begingroup\small\textbf{\color{morado}#1}\par\nobreak}
-\newcommand{\pasoprueba}[2]{\par\smallskip{\sffamily\small\bfseries\color{morado}#1.\enspace #2\par}\nobreak}
+\newcommand{\pasoprueba}[2]{\par\smallskip{\sffamily\small\bfseries\noindent\textcolor{morado}{#1.\enspace #2}\par}\nobreak}
 \newcommand{\finprueba}{\unskip\nobreak\hspace{3pt}\hfill{\color{azul}$\square$}\par\endgroup}
 \newcommand{\ejercicio}[6]{\par\addvspace{9pt}\noindent\begin{minipage}{\linewidth}\lineagris\vspace{7pt}\hypertarget{ej-#1}{}{\sffamily\bfseries\color{azul}Ejercicio #2}\hfill{\sffamily\small\hyperlink{sol-#1}{Ver solución \(\rightarrow\)}}\par\smallskip #3\par\begin{enumerate}\item #4\item #5\item #6\end{enumerate}\vspace{6pt}\lineagris\end{minipage}\par}
-\newcommand{\respuesta}[5]{\par\Needspace{5\baselineskip}\addvspace{6pt}\hypertarget{sol-#1}{}{\bfseries\textcolor{azul}{#2}\enspace #3\hfill{\sffamily\small\mdseries\hyperlink{ej-#1}{Volver al ejercicio}}}\par\nobreak\textbf{#4.}\enspace #5\par}
+\newcommand{\respuesta}[6]{\par\Needspace{5\baselineskip}\addvspace{6pt}\hypertarget{sol-#1}{}{\bfseries\textcolor{azul}{#2}\enspace #3\hfill{\sffamily\small\mdseries\hyperlink{ej-#1}{Volver al ejercicio}}}\par\nobreak\textbf{#4.}\enspace #5\par\smallskip{\sffamily\small\color{gris}\textbf{\color{azul}Reto.} #6\par}}
 \newcommand{\capindice}[2]{\par\addvspace{6pt}{\sffamily\bfseries\hyperlink{#1}{#2}\hfill\pageref*{ref:#1}}\par\nobreak}
 \newcommand{\lecindice}[3]{\noindent\hspace{4pt}\makebox[2.5em][l]{\color{gris}#2}\hyperlink{#1}{{\color{texto}#3}}\nobreak{\color{linea}\dotfill}\pageref*{ref:#1}\par}
 \begin{document}
@@ -70,7 +73,7 @@
 \vspace{2mm}
 {\large\sffamily\color{gris}Basado en la tesis de Alexandre Bestandji\par}
 \vspace{8mm}
-\includegraphics[width=\linewidth]{lamina.pdf}
+\includegraphics[width=\linewidth,page=1]{laminas.pdf}
 \end{center}
 \vspace{2mm}
 \lineagris
@@ -87,7 +90,7 @@ La tesis invierte el problema. Si medir en dos etapas ha de dar el mismo resulta
 \clearpage
 \hypertarget{indice}{}\bookmark[level=0,dest=indice]{Índice}
 {\fontsize{25}{29}\selectfont\bfseries Índice del curso\par}
-{\sffamily\small\color{gris}Los números de las lecciones organizan el curso. Cada definición y resultado lleva el número y la página de la tesis. Las notas en dorado indican precisiones o correcciones. Las figuras muestran un estado de los controles de la versión web.\par}
+{\sffamily\small\color{gris}Los números de las lecciones organizan el curso. Cada definición y resultado lleva el número y la página de la tesis. Las notas en dorado indican precisiones o correcciones. Cada figura muestra un cuadro de la explicación animada de la versión web. Debajo está el relato completo, paso a paso, y un reto. Las respuestas están al final.\par}
 \begingroup\setlength{\parskip}{1.5pt}\small
 %INDICE%
 \endgroup

@@ -6,6 +6,7 @@ def cmd(name,*args):
  return '\\'+name+''.join('{'+str(a)+'}' for a in args)
 
 def inline(s):
+ s=re.sub(r'(?<!\\)%',r'\\%',s)
  def link(m):
   text,url=m.groups()
   return cmd('hyperlink',url[1:],text) if url[0]=='#' else cmd('href',url,text)
@@ -17,6 +18,17 @@ def inline(s):
  return ''.join(part if i%2 else fmt_plain(part) for i,part in enumerate(re.split(r'(\$[^$]*\$)',s)))
 
 folder=Path('contenido')
+# Relato de cada figura: pasos y reto con su respuesta
+tales={}
+for row in (folder/'guiones.txt').read_text(encoding='utf8').splitlines():
+ row=row.strip()
+ if not row or row.startswith('//'):continue
+ mark,_,rest=row.partition(' ')
+ if mark=='#':tale=tales[rest]={'steps':[]}
+ else:
+  a,b=rest.split(' | ')
+  if mark=='-':tale['steps'].append((a,b))
+  else:tale['challenge']=(a,b)
 db=json.loads((folder/'numeracion.json').read_text())
 intro=Path('pruebas/cuaderno.tex').read_text()
 toc,body,answers=[],[],[]
@@ -63,15 +75,17 @@ for f in sorted(folder.glob('*.curso')):
   elif k=='&':add(r'{\small\sffamily '+cmd('textbf',fields[0]+'.')+' '+inline(fields[1])+r'\par}')
   elif k=='%':
    fig+=1
-   add(cmd('lamina',fields[0],fig,inline(fields[1]),inline(fields[2])))
+   tale=tales[fields[0]];told=tale['challenge'][1]
+   add(cmd('lamina',fields[0],n,inline(fields[1]),inline(fields[2]),fig+1))
+   add(cmd('relato',''.join(cmd('paso',i,inline(a),inline(b)) for i,(a,b) in enumerate(tale['steps'],1)),inline(tale['challenge'][0])))
   elif k=='?':
    q,a,b,c,idx,why=fields
    add(cmd('ejercicio',lid,n,*map(inline,(q,a,b,c))))
-   answers.append(cmd('respuesta',lid,n,name,'ABC'[int(idx)],inline(why)))
+   answers.append(cmd('respuesta',lid,n,name,'ABC'[int(idx)],inline(why),inline(told)))
   else:add(inline(row))
-toc.append(cmd('capindice','soluciones','Solucionario de los 26 ejercicios'))
-add(cmd('seccion','soluciones','Apéndice','Solucionario de los 26 ejercicios'))
-add('La letra identifica la opción correcta. Cada enlace vuelve al enunciado y a sus tres opciones.')
+toc.append(cmd('capindice','soluciones','Solucionario'))
+add(cmd('seccion','soluciones','Apéndice','Solucionario'))
+add('La letra identifica la opción correcta. Cada enlace vuelve al enunciado y a sus tres opciones. La última línea responde el reto de la figura.')
 body+=answers
 assert len(answers)==26 and fig==26
 Path('.vistas/cuaderno').mkdir(parents=True,exist_ok=True)
