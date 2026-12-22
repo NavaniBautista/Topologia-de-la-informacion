@@ -333,7 +333,7 @@ La exactitud hace que el núcleo de la conexión desde $\cH^1(D)$ sea la imagen 
 
 ## cuantizacion | Medidas por bloques y traza local
 La probabilidad de una salida cuántica resume una matriz entera en un solo número. Para entender qué se pierde en esta operación hay que distinguir el peso de un bloque de la distribución del estado dentro de él.
-% blocktrace | Dos estados con las mismas trazas locales | Dos bloques de dimensión 2 tienen los mismos pesos en ambas matrices. Modifica el espectro interno del primero. La traza local no detecta la variación, pero la entropía del estado sí.
+% blocktrace | Estados distintos con las mismas trazas locales | Dos bloques de dimensión 2 tienen pesos fijos. Modifica el reparto interno del primero. La traza local no detecta la variación, pero la entropía del estado sí.
 : Alcance | Para los cálculos espectrales concretos suponemos dimensión finita. En dimensión infinita hay que comprobar la convergencia y la finitud de las entropías utilizadas.
 @ 3.38 | Estructura cuantizada
 Cada elemento de $E_X$ es ahora un espacio de Hilbert complejo separable y $V_X=\bigoplus_{A\in E_X} A$. Para $X\to Y$, los espacios de una fibra no vacía se suman ortogonalmente para formar el espacio de la respuesta de $Y$, salvo isometría. Se eligen encajes coherentes $V_X\hookrightarrow V_Y$. Los proyectores asociados a dos observaciones con refinamiento común han de conmutar sobre ese contexto.

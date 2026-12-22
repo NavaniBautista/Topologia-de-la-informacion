@@ -117,7 +117,7 @@ Para un proceso discreto, cuando existe el límite,
 Si los símbolos son independientes con ley común $p$, la regla de la cadena da $(n+1)H(p)$ en el numerador. Si todos repiten $X_0$, el numerador es constante y la tasa es cero para $H(X_0)$ finita.
 @/
 % markov | Una cadena de dos estados | El parámetro $a$ controla el salto de 0 a 1. Fijamos el regreso en $b=0{,}25$. El gráfico compara el peso del estado 1 en cada instante con el límite estacionario.
-En «Sin salto», $a=0$ y el estado inicial 0 es absorbente. La trayectoria es constante y la tasa vale cero por cálculo directo. En este extremo ninguna potencia de $P$ tiene todas sus entradas positivas. Para $0<a<1$ basta la primera potencia y para $a=1$ basta la segunda.
+Con $a=0$ el estado inicial 0 es absorbente. La trayectoria es constante y la tasa vale cero por cálculo directo. En este extremo ninguna potencia de $P$ tiene todas sus entradas positivas. Para $0<a<1$ basta la primera potencia y para $a=1$ basta la segunda.
 @+ 2.13 | Tasa de una cadena de Markov
 Sea $P=(p_{ij})$ una matriz estocástica finita cuyas potencias son estrictamente positivas desde cierto índice. Hay una única ley estacionaria $m=mP$. Para toda ley inicial $\mu$, $\mu P^n\to m$ y
 = h(X)=-\sum_{i,j}m_i p_{ij}\log_2p_{ij}. :: 58
@@ -147,7 +147,7 @@ Como en el caso discreto, la divergencia es infinita si falla la continuidad abs
 ## axiomas | ¿Por qué aparece el logaritmo?
 Supón que el primer resultado, de masa $p_i$, esconde dos posibilidades. Al separarlas añadimos la incertidumbre de una moneda de parámetro $\lambda$, pero solo en la fracción $p_i$ de los ensayos. La regla de agrupamiento aplicada a una cantidad desconocida $F$ exige
 = \begin{aligned}F(\ldots,\lambda p_i,(1-\lambda)p_i,\ldots)&=F(\ldots,p_i,\ldots)\\ &\quad+p_i F(\lambda,1-\lambda).\end{aligned} :: 64
-% grouping | Dos formas de agrupar tres sucesos | Las masas $1/2,1/3,1/6$ son las mismas en ambos árboles. Compara la contribución de la primera pregunta y la de la segunda, ponderada por la probabilidad de llegar a ella.
+% grouping | Tres formas de agrupar tres sucesos | Las masas $1/2,1/3,1/6$ son las mismas en los tres árboles. Compara la contribución de la primera pregunta y la de la segunda, ponderada por la probabilidad de llegar a ella.
 @ 2.15 | Axiomas de Shannon
 Para una función real sobre leyes finitas, continuidad en cada simplex, crecimiento no decreciente sobre las uniformes y aditividad fuerte por escisión binaria caracterizan $F=cH$ con $c\ge0$. Si se exige crecimiento estricto, $c>0$.
 @/

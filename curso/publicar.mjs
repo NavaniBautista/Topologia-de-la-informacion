@@ -5,17 +5,18 @@ import {Script} from 'node:vm';
 const text=f=>read(f,'utf8');
 
 export function buildScript(){
- const order=['portada','dibujo','topos','entropia','estructuras','estrategias','catalogo','figuras','curso'];
- const known=new Set();
+ const order=['dibujo','portada','guion','topos','entropia','estructuras','estrategias','catalogo','figuras','piedra','mapa','curso'];
+ const known=new Map();
  const chunks=order.map(name=>{
    let source=text('componentes/'+name+'.js');
    const symbols=Array.from(source.matchAll(/^export (?:function|const) (\w+)/gm),m=>m[1]);
    source=source.replace(/^export /gm,'').replace(/^import {([^}]+)} from '\.\/(\w+)\.js';/gm,(_,names,dep)=>{
-    if(!known.has(dep))throw Error('Falta dependencia '+dep);
+    const missing=names.split(',').map(x=>x.trim()).filter(x=>x&&!known.get(dep)?.includes(x));
+    if(missing.length)throw Error(`El módulo ${dep} no exporta ${missing.join(', ')}, que usa ${name}`);
     return 'const {'+names+'}=mod.'+dep+';';
    });
    if(/^(import|export) /m.test(source))throw Error('Revisar módulo '+name);
-   known.add(name);
+   known.set(name,symbols);
    return 'mod.'+name+'=(()=>{\n'+source+'\nreturn {'+symbols.join(',')+'};\n})();';
  });
  const js="'use strict';\n(()=>{const mod={};\n"+chunks.join('\n')+'\n})();\n';
@@ -32,7 +33,7 @@ export function offline(dir){
  const js=text('dist/js/curso.js');
  if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error('Cierre de etiqueta incrustado');
  html=html.replace(/<link rel="(?:preload|stylesheet)"[^\n]*\n/g,'')
-  .replace('<script defer src="./js/curso.js"></script>',()=>'<style>\n'+css+'\n</style>')
+  .replace(/<script defer src="\.\/js\/curso\.js[^"]*"><\/script>/,()=>'<style>\n'+css+'\n</style>')
   .replace('./Cuaderno-Bestandji.pdf',uri('dist/Cuaderno-Bestandji.pdf','application/pdf'))
   .replace(/href="\.\/lecturas\/tesis-(?:es-MX|fr)\.pdf#page=\d+"/g,'href="#lecturas"')
   .replace('./lecturas/tesis-es-MX.pdf',uri('dist/lecturas/tesis-es-MX.pdf','application/pdf'))

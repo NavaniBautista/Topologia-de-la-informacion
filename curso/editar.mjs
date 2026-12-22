@@ -1,9 +1,13 @@
 import {buildScript} from './publicar.mjs';
-import {render} from './soporte.mjs';
-import {plate,sphere,tree,h2,fmt as decimal} from './componentes/portada.js';
+import {render,voice} from './soporte.mjs';
+import {plate,sphere,tree} from './componentes/portada.js';
+import {h2,fmt as decimal} from './componentes/dibujo.js';
 import {catalogue} from './componentes/catalogo.js';
 import {initialPanel} from './componentes/figuras.js';
+import {stonePanel} from './componentes/piedra.js';
+import {mapMarkup} from './componentes/mapa.js';
 import {readFileSync as read, writeFileSync as write, readdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import katex from './herramientas/katex.mjs';
 const readText = file => read(file, 'utf8');
 const inventory = JSON.parse(readText('contenido/numeracion.json'));
@@ -22,7 +26,11 @@ const frames = {
  steps:'<path d="M4 7h4m2 5h4m2 5h4M8 7v5h2m4 0v5h2"/>',
  check:'<path d="m4 12 6 6L20 6"/>',
  reset:'<path d="M3 4v6h6M3.8 9a9 9 0 1 1 .6 7"/>',
- link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>'
+ link:'<path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>',
+ on:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.3a8 8 0 0 1 0 11.4"/>',
+ off:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5m0-5-5 5"/>',
+ moon:'<path d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/>',
+ sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4m0 14.2v2.4M2.5 12h2.4m14.2 0h2.4M5.3 5.3 7 7m10 10 1.7 1.7m0-13.4L17 7M7 17l-1.7 1.7"/>'
 };
 const icon = n => `<svg class="icon ${n}" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${frames[n]}</svg>`;
 const macros = {'\\Hom':'\\operatorname{Hom}', '\\Ext':'\\operatorname{Ext}', '\\id':'\\mathrm{id}', '\\im':'\\operatorname{im}', '\\coker':'\\operatorname{coker}', '\\Sh':'\\operatorname{Sh}', '\\Ab':'\\mathbf{Ab}', '\\Set':'\\mathbf{Set}', '\\Tr':'\\operatorname{Tr}', '\\supp':'\\operatorname{supp}', '\\op':'\\mathrm{op}', '\\cC':'\\mathcal{C}', '\\cD':'\\mathcal{D}', '\\cS':'\\mathcal{S}', '\\cA':'\\mathcal{A}', '\\cF':'\\mathcal{F}', '\\cH':'\\mathcal{H}', '\\R':'\\mathbb R', '\\Z':'\\mathbb Z', '\\Pp':'\\mathbb P', '\\N':'\\mathbb N', '\\cO':'\\mathcal{O}', '\\cQ':'\\mathcal Q', '\\HH':'\\mathcal H', '\\E':'\\mathbb{E}', '\\Aut':'\\operatorname{Aut}', '\\Ob':'\\operatorname{Ob}', '\\Fin':'\\mathrm{Fin}', '\\cT':'\\mathcal{T}', '\\cE':'\\mathcal{E}', '\\Spec':'\\operatorname{Spec}'};
@@ -32,17 +40,18 @@ const math = (t,displayMode=false) => {
 };
 function fmt(s){
  return s.split(/(\$[^$]+\$)/g).map((p,i)=>i%2?math(p.slice(1,-1)):
- esc(p).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
+ esc(p).replace(/\bnegra\b/g,'<span data-noche="blanca">negra</span>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>')
  .replace(/\[([^\]]+)\]\((#[\w.-]+|https:\/\/[a-zA-Z0-9._/?&=%#-]+)\)/g,'<a href="$2">$1</a>')).join('');
 }
 function eq(s){
  const [formula, tag]=s.split(' :: ');
  return `<div class="equation"><div class="math-line">${math(formula,true)}</div>${tag?`<span class="eqnum">(${esc(tag)})</span>`:''}</div>`;
 }
-const play = `<button class="round play-button" type="button" aria-label="Reproducir animación">${icon('pause')}${icon('play')}</button>`;
+const play = `<button class="play-button" type="button" aria-label="Reproducir animación">${icon('pause')}${icon('play')}</button>`;
+const media = `<button type="button" class="voz" aria-pressed="false" aria-label="Narración en voz alta" title="Narrar en voz alta" hidden>${icon('on')}${icon('off')}</button><button type="button" class="ritmo" aria-label="Velocidad 1×. Cambiar" title="Velocidad de la animación">1×</button>`;
 const close = `<button class="close round" type="button" aria-label="Cerrar">${icon('x')}</button>`;
 const chapters=[], lessons=[], terms=[], labs=[], quizzes=[], proofs=[],ids=new Set();
-let chapter,lesson,inTerm,html='',inProof=false;
+let chapter,lesson,inTerm,html='',inProof=false,beats=0;
 const unique=id=>{if(ids.has(id)) throw Error('Id duplicado '+id);ids.add(id);return id};
 const lineFields = s => s.split(' | ').map(x=>x.trim());
 const help=new Map();
@@ -52,12 +61,23 @@ for(const line of readText('contenido/apoyos.txt').split('\n')){
  if(!catalogue[id]||help.has(id)||!inventory[ref]||!hint||unexpected!==undefined)throw Error('Revisar el apoyo '+id);
  help.set(id,{ref,question,explanation,hint});
 }
+// El relato vive aparte del código. Cada escena debe tener un guion por paso.
+const scripts=new Map();
+for(const row of readText('contenido/guiones.txt').split('\n')){
+ if(!row.trim()||row.startsWith('//'))continue;
+ const body=row.slice(2).trim(),[a,b,extra]=lineFields(body),current=[...scripts.values()].at(-1);
+ if(row[0]==='#'){if(!catalogue[body]||scripts.has(body))throw Error('Revisar el relato de '+body);scripts.set(body,{steps:[]});continue}
+ if(!b||extra!==undefined||!current)throw Error('Relato incompleto en '+row);
+ if(row[0]==='-')current.steps.push({title:{html:fmt(a),plain:esc(voice(a))},text:fmt(b),voice:voice(a+(/[?!.]$/.test(a)?' ':'. ')+b)});
+ else if(row[0]==='*')current.challenge={text:fmt(a),done:fmt(b)};
+ else throw Error('Marca desconocida en '+row);
+}
 const finishLesson=()=>{if(inTerm||inProof)throw Error('Sección no cerrada');if(lesson){html+=`<!--fin-${lesson.id}--></section>`;lesson=null;}};
 const finishChap=()=>{finishLesson();if(chapter){html+='</section>';chapter=null;}};
 const permalink=(n,title)=>`<a class="permalink" href="#${n}" aria-label="Enlace a ${esc(title)}" title="Enlace a esta sección">${icon('link')}</a>`;
 const editions=[['es','Español','tesis-es-MX.pdf'],['fr','Francés','tesis-fr.pdf']];
 const sourceLinks=page=>editions.map(([lang,name,file])=>`<a data-doc="${lang}" data-page="${page+1}" href="./lecturas/${file}#page=${page+1}" hreflang="${lang}" type="application/pdf" rel="noopener" target="_blank" aria-label="Abrir la tesis en ${name.toLowerCase()}, página ${page}, en otra pestaña">${name} <span aria-hidden="true">↗</span></a>`).join('');
-const library=`<div id="lecturas" class="editions"><h4>Las dos ediciones de la tesis</h4><p>Ambos documentos tienen 83 páginas. Los enlaces al pie de cada enunciado abren la página correspondiente en tu lector de PDF. En los dos archivos, la portada ocupa la primera hoja sin número.</p><div>${editions.map(([lang,name,file])=>`<a id="pdf-${lang}" href="./lecturas/${file}" download="${file}" hreflang="${lang}">${icon('down')}${lang==='es'?'Traducción en español':'Original en francés'} <small>PDF</small></a>`).join('')}</div></div>`;
+const library=`<div id="lecturas" class="editions"><h3 class="sub">Las dos ediciones de la tesis</h3><p>Ambos documentos tienen 83 páginas. Los enlaces al pie de cada enunciado abren la página correspondiente en tu lector de PDF. En los dos archivos, la portada ocupa la primera hoja sin número.</p><div>${editions.map(([lang,name,file])=>`<a id="pdf-${lang}" href="./lecturas/${file}" download="${file}" hreflang="${lang}">${icon('down')}${lang==='es'?'Traducción en español':'Original en francés'} <small>PDF</small></a>`).join('')}</div></div>`;
 for(const file of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort()){
  const rows=readText('contenido/'+file).split('\n').map(s=>s.trim());
  for(const row of rows){
@@ -103,23 +123,25 @@ for(const file of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort(
  else if(key===':'){html+=`<aside class="sidenote"><b>${fmt(parts[0])}</b> ${fmt(parts[1])}</aside>`}
  else if(key==='!'){html+=`<p class="precision"><b>${fmt(parts[0])}.</b> ${fmt(parts[1])}</p>`}
  else if(key==='~'){html+=`<p class="lead">${fmt(s)}</p>`}
- else if(key==='###'){html+=`<h4>${fmt(s)}</h4>`}
+ else if(key==='###'){html+=lesson?`<h4>${fmt(s)}</h4>`:`<h3 class="sub">${fmt(s)}</h3>`}
  else if(key==='*'){html+=`<p class="point">${fmt(s)}</p>`}
  else if(key==='%'){
     const [id,name,caption]=parts; const labId=unique('fig-'+id); labs.push(id);
     if(!partial&&!catalogue[id])throw Error('Falta el diagrama de '+id);
     lesson.lab=id;
-    const {ref,question,explanation}=help.get(id);
-    const zoom=`<button class="zoom" type="button" aria-label="Ampliar y estudiar la figura de la lección ${lesson.number}" aria-controls="visor" aria-haspopup="dialog" title="Ampliar y estudiar">${icon('expand')}<span>Ampliar</span></button>`;
-    const content=catalogue[id]?initialPanel(id,catalogue[id],play,zoom):'';
-    const note=`<div class="lab-note"><h3>${fmt(question)}</h3><p>${fmt(explanation)}</p><a href="#r${ref}">Consultar ${inventory[ref][0].toLowerCase()} ${ref} →</a></div>`;
-    html+=`<figure data-picture data-lab="${id}" data-number="${lesson.number}" id="${labId}" aria-label="${esc(name)}"><div class="lab-main">${content}${note}</div><figcaption><strong>${fmt(name)}.</strong> ${fmt(caption)}</figcaption></figure>`;
+    const {ref,question,explanation}=help.get(id),script=scripts.get(id),scene=catalogue[id];
+    if(!script?.challenge||script.steps.length!==scene.beats.length)throw Error(`El relato de ${id} tiene ${script?.steps.length} pasos y la escena ${scene.beats.length}`);
+    const zoom=`<button class="zoom" type="button" aria-label="Ampliar la figura ${lesson.number}" aria-controls="visor" aria-haspopup="dialog" title="Ampliar la figura">${icon('expand')}<span>Ampliar</span></button>`;
+    const icons=Object.fromEntries(['play','pause','reset','left','right','check'].map(n=>[n,icon(n)]));
+    const content=initialPanel(id,scene,{icons,question:fmt(question),script:script.steps,challenge:script.challenge});
+    beats+=script.steps.length;
+    html+=`<figure class="escena" data-picture data-lab="${id}" data-number="${lesson.number}" id="${labId}" aria-label="${esc(name)}"><figcaption><strong><span>Figura ${lesson.number}</span>${fmt(name)}</strong>${fmt(caption)}</figcaption><div class="lab-tools">${media}${zoom}</div>${content}<div class="lab-note"><h3>${fmt(question)}</h3><p>${fmt(explanation)}</p><a href="#r${ref}">Consultar ${inventory[ref][0].toLowerCase()} ${ref}</a></div></figure>`;
  } else if(key==='?'){
     const [question,a,b,c,answer,why]=parts;
     if(!why||!['0','1','2'].includes(answer))throw Error('Ejercicio incompleto '+row);
     const qid=unique('ej-'+lesson.id);quizzes.push(qid);
     const hint=help.get(lesson.lab).hint;
-    html+=`<form class="exercise" id="${qid}" data-answer="${answer}"><fieldset><legend><span class="exercise-title">Ejercicio ${lesson.number}${icon('check')}</span>${fmt(question)}</legend><div class="choices">${[a,b,c].map((t,i)=>`<label><input type="radio" value="${i}" name="choice"><span>${fmt(t)}</span></label>`).join('')}</div><div class="quiz-actions"><button type="submit" class="ts-button">Comprobar</button><button class="hint-button" type="button" aria-expanded="false" aria-controls="pista-${qid}">Pista</button><button class="solution-button" type="button" aria-expanded="false" aria-controls="sol-${qid}">Ver solución</button><small role="status"></small></div><div class="hint" id="pista-${qid}" hidden><b>Pista.</b> ${fmt(hint)}</div><div class="why" id="sol-${qid}" hidden><b>Solución.</b> ${fmt(why)}</div></fieldset></form>`;
+    html+=`<form class="exercise" id="${qid}" data-answer="${answer}"><fieldset><legend><span class="exercise-title">Ejercicio ${lesson.number}${icon('check')}</span>${fmt(question)}</legend><div class="choices">${[a,b,c].map((t,i)=>`<label><input type="radio" value="${i}" name="choice"${/^\$[^$]+\$$/.test(t.trim())?` aria-label="${esc(voice(t))}"`:''}><span>${fmt(t)}</span></label>`).join('')}</div><div class="quiz-actions"><button type="submit" class="ts-button">Comprobar</button><button class="hint-button" type="button" aria-expanded="false" aria-controls="pista-${qid}">Pista</button><button class="solution-button" type="button" aria-expanded="false" aria-controls="sol-${qid}">Ver solución</button><small role="status"></small></div><div class="hint" id="pista-${qid}" hidden><b>Pista.</b> ${fmt(hint)}</div><div class="why" id="sol-${qid}" hidden><b>Solución.</b> ${fmt(why)}</div></fieldset></form>`;
  } else if(key==='&'){
    html+=`<p class="reference"><b>${fmt(parts[0])}.</b> ${fmt(parts[1])}</p>`;
  } else {html+=`<p>${fmt(row)}</p>`}
@@ -129,19 +151,22 @@ finishChap();
 // Recorrer el temario sin perder la introducción de un capítulo nuevo.
 for(const [i,l] of lessons.entries()){
  const prev=lessons[i-1],next=lessons[i+1];
- const back=prev?`<a href="#${prev.id}" aria-label="Anterior, lección ${prev.number}. ${esc(prev.title)}">${icon('left')} Anterior <span>${prev.number}</span></a>`:`<a href="#motivacion">${icon('left')} Motivación</a>`;
- const go=next?`<a href="#${next.chapter!==l.chapter?next.chapter:next.id}" aria-label="Siguiente, lección ${next.number}. ${esc(next.title)}">Siguiente <span>${next.number}</span> ${icon('right')}</a>`:`<a href="#abiertos">Epílogo ${icon('right')}</a>`;
+ const back=prev?`<a href="#${prev.id}" aria-label="Anterior ${prev.number}. ${esc(prev.title)}">${icon('left')} Anterior <span>${prev.number}</span></a>`:`<a href="#motivacion">${icon('left')} Motivación</a>`;
+ const go=next?`<a href="#${next.chapter!==l.chapter?next.chapter:next.id}" aria-label="Siguiente ${next.number}. ${esc(next.title)}">Siguiente <span>${next.number}</span> ${icon('right')}</a>`:`<a href="#abiertos">Epílogo ${icon('right')}</a>`;
  html=html.replace(`<!--fin-${l.id}-->`,`<nav class="lesson-nav" aria-label="Continuar desde la lección ${l.number}">${back}<a href="#fig-${l.lab}" aria-label="Volver a la figura de la lección ${l.number}">Volver a la figura</a>${go}</nav>`);
 }
 if(!partial){
  const all=Object.keys(inventory);
  if(all.join('|')!==terms.map(x=>x.n).join('|'))throw Error('Falta respetar la numeración de la tesis. '+all.filter(n=>!terms.some(x=>x.n===n)));
  if(lessons.some(l=>l.number&&!ids.has('ej-'+l.id)))throw Error('Falta un ejercicio');
- for(const [,id] of html.matchAll(/href="#([^"]+)"/g))if(!ids.has(id)&&!['inicio','fuentes','motivacion','indice'].includes(id))throw Error('Falta #'+id);
+ for(const [,id] of html.matchAll(/href="#([^"]+)"/g))if(!ids.has(id)&&!['inicio','fuentes','motivacion','indice','mapa'].includes(id))throw Error('Falta #'+id);
 }
 buildScript();
 const staticModels=[plate,sphere,tree].map(fn=>`<noscript><svg class="sample" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 350 275" aria-hidden="true">${render(fn,.75)}</svg></noscript>`);
 const download='<a class="book-link" download="Cuaderno-Bestandji.pdf" href="./Cuaderno-Bestandji.pdf"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar el cuaderno en PDF</a>';
+// La marca cambia con el contenido. Evita que el navegador mezcle archivos guardados de dos versiones.
+const stamp=f=>createHash('sha256').update(read('dist/'+f)).digest('hex').slice(0,8);
+const site='https://navanibautista.github.io/Topologia-de-la-informacion/';
 const head=`<!doctype html>
 <html lang="es-MX">
 <head>
@@ -153,13 +178,22 @@ const head=`<!doctype html>
 <meta property="og:title" content="Topología de la información">
 <meta property="og:description" content="Curso visual de cohomología de la información. Cuatro capítulos con figuras interactivas, demostraciones y ejercicios resueltos.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="${site}">
+<meta property="og:image" content="${site}assets/portada.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una misma probabilidad en tres modelos. Una partición, un cúbit y un árbol de observaciones.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${site}">
 <link rel="icon" href="./assets/simbolo.svg" type="image/svg+xml">
 <link rel="preload" href="./css/fonts/lmroman12-bold.otf" as="font" type="font/otf" crossorigin>
 <link rel="stylesheet" href="./css/font.css">
 <link rel="stylesheet" href="./css/katex.min.css">
-<link rel="stylesheet" href="./css/curso.css">
-<script defer src="./js/curso.js"></script>
-<noscript><style>.proof-tools,.play-button,.topbar button,.all-results,.quiz-actions,.lab-range,.lab-top,.cover-ctrl,.model canvas,footer button{display:none!important}.model,.model>a,.model>span,.model .sample,.why[hidden]{display:block!important}.sample{width:100%;max-width:22rem;margin:auto}.topbar nav{justify-content:center}.why{font-size:1rem}.model{margin-block:1rem}</style></noscript>
+<link rel="stylesheet" href="./css/curso.css?v=${stamp('css/curso.css')}">
+<script>try{if(localStorage.getItem('curso-bestandji:tema')==='noche')document.documentElement.dataset.tema='noche'}catch{}</script>
+<script defer src="./js/curso.js?v=${stamp('js/curso.js')}"></script>
+<noscript><style>.proof-tools,.topbar button,.all-results,.quiz-actions,.lab-tools,.mando,.tramos,.pregunta,.juego,.rutas,.mapa-nota,.mandos>:not(.lab-read),.reto,.cover-ctrl,.model canvas,footer button{display:none!important}.relato ol{gap:.8rem}.relato li:not(.pregunta){grid-area:auto;visibility:visible;opacity:1}.guion{grid-template-columns:1fr}.model,.model>a,.model>span,.model .sample,.why[hidden]{display:block!important}.sample{width:100%;max-width:22rem;margin:auto}.topbar nav{justify-content:center}.why{font-size:1rem}.model{margin-block:1rem}</style></noscript>
 </head>
 <body id="inicio">
 <a class="skip" href="#motivacion">Saltar al contenido</a>
@@ -167,7 +201,7 @@ const head=`<!doctype html>
 <button type="button" id="menuBtn" aria-haspopup="dialog" aria-controls="indice">${icon('menu')} Índice</button>
 <div class="main-nav">${chapters.filter(c=>c.number).map(c=>`<a href="#${c.id}">${c.short}</a>`).join('')}</div>
 <a href="#inicio" class="mobile-name">Topología de la información</a>
-<button id="searchBtn" type="button" aria-label="Buscar en el curso" aria-haspopup="dialog" aria-controls="buscar">${icon('search')}<span>Buscar</span><kbd>/</kbd></button>
+<div class="bar-end"><button id="searchBtn" type="button" aria-label="Buscar en el curso" aria-haspopup="dialog" aria-controls="buscar">${icon('search')}<span>Buscar</span><kbd>/</kbd></button><button id="temaBtn" type="button" aria-label="Modo noche" aria-pressed="false" title="Modo noche">${icon('moon')}${icon('sun')}</button></div>
 </nav><div class="readbar"></div></header>
 <main>
 <header class="masthead">
@@ -179,23 +213,26 @@ const head=`<!doctype html>
 <div class="triptych">
 ${[['Clásico','Partición del espacio','shannon'],['Cuántico','Estado de un cúbit','densidad'],['Dinámico','Árbol de observaciones','estrategias']].map(([title,desc,id],i)=>`<div class="model" data-case="${i}"><a href="#${id}">${title}</a><span>${desc}</span><canvas aria-hidden="true" width="700" height="550"></canvas>${staticModels[i]}<div class="cover-formula">${math(['H(X)','S(\\\\rho)','H(T)'][i].replace('\\\\','\\'))} <span class="cover-number">= ${decimal(h2(.75)+(i===2?2:0))} bits</span></div></div>`).join('')}
 </div>
-<div class="cover-ctrl">${play}<label for="coverP">${math('p')} <output id="coverValue" for="coverP">0,75</output></label><input type="range" min="0" max="100" value="75" id="coverP" step="1" aria-label="Probabilidad de la primera alternativa"><button type="button" class="round restart" aria-label="Restablecer probabilidad">${icon('reset')}</button></div>
-<figcaption><strong>Una probabilidad, tres lecturas.</strong> Con ${math('p=0{,}75')} el primer resultado es tres veces más probable que el segundo. Cambia ${math('p')} para comparar una partición binaria, un cúbit con espectro ${math('(p,1-p)')} y un árbol que añade dos decisiones equiprobables después de la primera.</figcaption>
+<div class="cover-ctrl">${play}<label for="coverP">${math('p')} <output id="coverValue" for="coverP">0,75</output></label><input type="range" min="0" max="100" value="75" id="coverP" step="1" aria-label="Probabilidad de la primera alternativa" style="--filled:75%"><button type="button" class="round restart" aria-label="Restablecer la portada" title="Restablecer la portada">${icon('reset')}</button><span class="cover-count" aria-live="off"></span></div>
+<figcaption><strong>Una probabilidad, tres lecturas.</strong> Cada punto amarillo es una observación y cae a la vez en los tres dibujos. Con ${math('p=0{,}75')} tres de cada cuatro llegan a la primera mitad. Mueve ${math('p')} para comparar una partición en dos partes, un cúbit con espectro ${math('(p,1-p)')} y un árbol que añade dos decisiones equiprobables. También puedes girar la esfera.</figcaption>
 </figure>
 <article id="curso">
 <section id="motivacion" class="intro">
 <h2>¿Cuánta información aporta una pregunta?</h2>
 <p>Piensa en ocho cajas. Hay una piedra escondida en una de ellas. Preguntas si está en las cuatro de la izquierda. Si todas eran igual de probables, cada respuesta descarta la mitad de las posibilidades. Has ganado <strong>un bit</strong>. Dos preguntas más bastan para encontrar la piedra.</p>
-<aside class="sidenote"><b>Convención</b> Los logaritmos tienen base 2, salvo indicación contraria. Usamos ${math('0\\\\log 0=0'.replace('\\\\','\\'))} por continuidad.</aside>
+<figure class="escena" data-picture id="fig-piedra" aria-label="La piedra y las ocho cajas"><figcaption><strong><span>Juego</span>La piedra y las ocho cajas</strong>Una respuesta poco probable aporta más bits. Pregunta como quieras y compara lo que recibes en cada partida.</figcaption>${stonePanel({play:icon('play'),reset:icon('reset'),check:icon('check')})}</figure>
 <p>Ahora asigna probabilidad ${math('p')} a la mitad izquierda y reparte uniformemente el peso dentro de cada mitad. La primera pregunta aporta en promedio ${math('h_2(p)')} bits. Las otras dos siguen aportando uno cada una. Si ${math('X')} indica la mitad y ${math('Y')} la posición dentro de ella, la <strong>regla de la cadena</strong> da</p>
+<aside class="sidenote"><b>Convención</b> Los logaritmos tienen base 2, salvo indicación contraria. Usamos ${math('0\\\\log 0=0'.replace('\\\\','\\'))} por continuidad.</aside>
 ${eq(String.raw`H(X,Y)=H(X)+H(Y\mid X)=h_2(p)+2.`)}
 <p>La tesis de Bestandji invierte el problema. Si exigimos que medir en dos etapas dé el mismo resultado que medir de una vez, ¿qué funciones de información pueden satisfacer esa regla? La respuesta depende de las observaciones disponibles, de cómo se componen y de qué leyes admitimos.</p>
 <p>Empezaremos con los mapas que relacionan observaciones. Luego veremos que la regla de la cadena se puede escribir como ${math(String.raw`\delta H=0`)}. El significado de esa ecuación cambia al pasar de particiones a estados cuánticos y, finalmente, a árboles de preguntas.</p>
+${mapMarkup(lessons,chapters)}
 <details class="guide"><summary>Cómo estudiar este curso ${icon('down')}</summary>
 <p>Conviene conocer conjuntos, funciones, álgebra lineal, probabilidad finita y la noción de abierto. Para entrar por un cálculo concreto, empieza con <a href="#shannon">la entropía binaria</a> y vuelve al primer capítulo cuando llegues al complejo bar.</p>
 <p>Los apartados son lecciones del curso. Las definiciones, ejemplos y resultados conservan los números y las páginas impresas de la tesis. Abre los enunciados azules para consultar las hipótesis. Las notas de precisión separan las correcciones de la lectura impresa. Los bosquejos indican qué pasos se omiten.</p>
 <p>El índice recuerda en este navegador la última lección que leíste y los ejercicios que resuelves. Usa la búsqueda para ir a un concepto o a un número como 3.32.</p>
-<p>En cada figura, elige un paso o ajusta los controles. Pulsa <b>Ampliar</b> para estudiar el ejemplo y consultar el enunciado relacionado. Dentro del visor puedes usar las flechas del teclado y volver con Escape. Si un ejercicio se resiste, pide una pista antes de consultar la solución.</p>
+<p>Cada figura se estudia en tres momentos. Primero <b>mira</b> la explicación animada, que avanza sola o paso a paso. Después <b>explora</b> con los controles o arrastra los puntos marcados con un aro. Al final intenta el <b>reto</b>, que se comprueba solo. Si tu navegador tiene una voz en español, el botón de la bocina lee el relato. Pulsa <b>Ampliar</b> para ver la figura en grande y usar las flechas del teclado.</p>
+<p>Si un ejercicio se resiste, pide una pista antes de consultar la solución. La luna de la barra superior activa el modo noche.</p>
 <p>Abre una demostración y elige <b>Paso a paso</b> para detenerte en cada argumento. Para seguir la demostración central, consulta en orden <a href="#pr-3.22">la resolución bar</a>, <a href="#pr-3.29">el cociclo de Shannon</a> y <a href="#pr-3.31">la unicidad en un producto</a>. Puedes contrastar cada resultado con <a href="#lecturas">las dos ediciones de la tesis</a>.</p>
 <div class="study-actions">${download}<button type="button" class="all-results ts-button">Desplegar todos los enunciados</button></div>
 </details></section>`;
@@ -215,10 +252,10 @@ ${chapters.map(c=>`<div><a class="toc-name" href="#${c.id}">${c.number?c.number+
 <div id="nhits" role="status"></div><div id="hits"></div>
 </dialog>
 <dialog id="visor" aria-labelledby="viewer-title">
-<div class="dialog-top"><div><div class="viewer-number"></div><h2 id="viewer-title">Estudiar la figura</h2></div><button class="round restart" type="button" aria-label="Restablecer el ejemplo inicial" title="Restablecer el ejemplo inicial">${icon('reset')}</button>${close}</div>
+<div class="dialog-top"><div><div class="viewer-number"></div><h2 id="viewer-title">Estudiar la figura</h2></div>${media}<button class="round restart" type="button" aria-label="Restablecer la figura" title="Restablecer la figura">${icon('reset')}</button>${close}</div>
 <div class="viewer-slot"></div>
 </dialog>
 <noscript><p>Para manipular las figuras y comprobar tus respuestas, activa JavaScript. Los textos, las fórmulas y las demostraciones se pueden leer sin él.</p></noscript>
 </body></html>`;
 write('dist/index.html',head+html+end);
-console.log(`${lessons.filter(x=>x.number).length} lecciones, ${terms.length} enunciados, ${quizzes.length} ejercicios, ${labs.length+1} figuras. ${proofs.filter(p=>p.n).length} argumentos guiados en ${proofs.reduce((a,p)=>a+p.n,0)} pasos.`);
+console.log(`${lessons.filter(x=>x.number).length} lecciones, ${terms.length} enunciados, ${quizzes.length} ejercicios, ${labs.length+1} figuras con ${beats} pasos narrados. ${proofs.filter(p=>p.n).length} argumentos guiados en ${proofs.reduce((a,p)=>a+p.n,0)} pasos.`);

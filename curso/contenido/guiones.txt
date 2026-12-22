@@ -1,0 +1,234 @@
+// Relato de cada figura. Un guion por paso de la animación y un reto que se comprueba al mover la figura.
+// - Título del paso | Lo que se dice mientras ocurre
+// * Reto | Lo que se dice al lograrlo
+
+# kernel
+- Colorea por la suma | Cada punto $(x,y)$ recibe un color según su suma $x+y$. Los puntos del mismo color forman una recta. La morada reúne los que suman cero.
+- Aplica la transformación | La suma decide la posición horizontal de la imagen y $t$ controla la altura. Con $t=0{,}6$ cada punto llega a un lugar distinto.
+- Baja t hasta cero | La altura desaparece. Cada recta de un color cae sobre un solo punto, y la recta morada cae completa en el origen.
+- Muévete sin que se note | Con $t=0$, desliza $P$ a lo largo de su recta. A la derecha no cambia nada. Esa dirección invisible es el **núcleo**.
+- Olvida la posición dentro de cada recta | Si solo conservas el color, queda un punto por recta. Es el cociente, y coincide con la imagen. Las dimensiones cuadran porque $2-1=1$.
+- Cruza al otro lado | Con $t$ negativo la imagen recupera sus dos dimensiones, ahora reflejada. El determinante vale $t$ y cambió de signo.
+* Busca el valor de $t$ con el que puedes mover $P$ sin que se mueva $f(P)$. | Con $t=0$, los desplazamientos sobre una misma recta no se ven en la imagen.
+
+# glue
+- Llega el primer registro | La estación $U$ anota la temperatura en su intervalo. Es una función continua definida solo ahí.
+- Llega el segundo registro | La estación $V$ cubre el resto. En la franja amarilla hay **dos** registros para cada punto.
+- Compara en la franja | A la derecha se resta un registro del otro. Mientras la diferencia no sea cero, un mismo punto tendría dos temperaturas.
+- Ajusta hasta coincidir | Cuando la diferencia vale cero en toda la franja, aparece una función en $U\cup V$ que se restringe a los dos registros.
+- Un tramo pequeño también estorba | Basta que los registros difieran en unos cuantos puntos para que no exista una función que los continúe a ambos.
+- Un solo pegado | Al coincidir de nuevo, el pegado existe y es único. Cada punto está en $U$ o en $V$, y ahí su valor ya estaba decidido.
+* Logra que exista una función definida en todo $U\cup V$. | La diferencia es cero en toda la franja. Ese es el requisito de una gavilla.
+
+# cycle
+- Tres desniveles | Recorres un triángulo. Entre 1 y 2 subes dos unidades, entre 2 y 3 bajas una, y falta decidir el último tramo.
+- Sube dos | Empiezas en altura cero. Al llegar a 2, tu altura es 2.
+- Baja uno | En 3 tu altura es 1. Hasta aquí siempre puedes asignar una altura a cada vértice.
+- Regresa al inicio | Con $g_{31}=-1$ vuelves a la altura de partida. Las tres diferencias provienen de las alturas $(0,2,1)$ y son un **coborde**.
+- Una escalera imposible | Con $g_{31}=1$ llegas al mismo lugar dos unidades más arriba. Ninguna asignación de alturas puede producir esos tres desniveles.
+- Cambiar el inicio no ayuda | Sube toda la escalera y el sobrante sigue siendo 2. Ese número que no se puede corregir es la clase en $H^1$ del ciclo.
+* Elige el último desnivel para que el recorrido cierre. | La suma alrededor del triángulo es cero y las diferencias provienen de un potencial.
+
+# sieve
+- Ocho flechas | Cada subconjunto de $\{1,2,3\}$ da una flecha hacia el conjunto completo. Los segmentos del diagrama son inclusiones.
+- Elige una flecha | Si $\{1,2\}$ entra en la criba, también entran $\{1\}$, $\{2\}$ y el vacío, porque sus flechas pasan por ella. El elemento 3 queda fuera.
+- Añade otra | Con $\{2,3\}$ ya hay seis flechas y la unión es todo el conjunto. Esta criba **cubre**.
+- Cubrir no exige tenerlo todo | Faltan $\{1,3\}$ y el conjunto completo. Ninguno está contenido en los dos generadores y, aun así, los tres elementos quedan cubiertos.
+- La criba máxima | Al incluir la identidad entran las ocho flechas. En la topología trivial, esta es la única criba que cubre.
+* Encuentra la criba más pequeña que cubre $\{1,2,3\}$. | Bastan los tres subconjuntos de un elemento. La criba tiene cuatro flechas, contando la del vacío.
+
+# basis
+- Una función en todo U | Empieza con una función continua en el intervalo $(0,4)$.
+- Tres trozos | Restríngela a los intervalos $A$, $B$ y $C$. Cada uno guarda su propio trozo y olvida el resto.
+- Solo hay dos franjas que revisar | $A$ se encuentra con $B$, y $B$ con $C$. Los intervalos $A$ y $C$ no se tocan, así que entre ellos no hay nada que comparar.
+- Vuelve a armarla | Los trozos coinciden en las dos franjas. Hay una sola forma de unirlos y recuperas la función original.
+- Deja un punto sin cubrir | Acorta $B$ hasta 2,5. Como los intervalos son abiertos, el punto 2,5 ya no pertenece a ninguno.
+- El salto pasa inadvertido | Ahora $C$ puede desplazarse sin contradecir a $B$. Tienes trozos compatibles que no provienen de ninguna función continua en $U$.
+* Consigue un salto que ninguna franja detecte y que omita un solo punto. | Sin cubrir el 2,5 la familia no determina una función en $U$. Por eso se exige que la base cubra.
+
+# graph
+- Cuatro flechas | Tres vértices y cuatro flechas con dirección. ¿Cuánta información hace falta para guardar este dibujo?
+- De dónde sale cada una | La función $s$ manda cada flecha a su origen. Son cuatro respuestas, una por flecha.
+- A dónde llega cada una | La función $t$ manda cada flecha a su destino. Puede haber vértices repetidos.
+- Las dos listas bastan | Borra el dibujo y vuelve a trazarlo leyendo solo $s$ y $t$. Un grafo dirigido es una pregavilla con dos conjuntos y dos restricciones.
+- Cambia una respuesta | Si $s(d)$ y $t(d)$ coinciden, la flecha $d$ se vuelve un lazo. Cualquier par de funciones es válido.
+* Reconecta la flecha $a$ para convertirla en un lazo. | Su origen y su destino son el mismo vértice. La pregavilla lo admite sin condiciones adicionales.
+
+# heyting
+- Tres abiertos | El punto $s$ es abierto por sí solo. El punto $t$ no lo es, porque toda vecindad de $t$ contiene también a $s$.
+- El complemento no siempre sirve | Niega $a=\{s\}$. Su complemento es $\{t\}$, que no es abierto.
+- Quédate con el mayor abierto | La negación es el mayor abierto que no toca a $U$. Dentro de $\{t\}$ solo cabe el vacío, así que $\neg a=0$.
+- Niega otra vez | El mayor abierto que no toca al vacío es todo el espacio. Por eso $\neg\neg a=1$, distinto de $a$.
+- El tercero excluido falla | Reúne $a$ con su negación. Obtienes $a\vee 0=a$ y no el espacio completo.
+- El mismo efecto en la recta | Quita un punto a un intervalo. La doble negación lo devuelve, porque el único abierto que cabe en un punto es el vacío.
+* Entre los dos puntos, encuentra un abierto que cumpla $U\vee\neg U=1$. | En los extremos de la cadena la lógica se comporta como la clásica.
+
+# nerve
+- Dos flechas y su composición | De $A$ a $B$ y de $B$ a $C$. La composición $g\circ f$ cierra el triángulo.
+- Omite A | Sin el primer vértice solo queda $g$. Entra en el borde con signo más.
+- Omite B | Sin el vértice central las dos flechas se funden en $g\circ f$. Entra con signo **menos**.
+- Omite C | Sin el último vértice solo queda $f$. Entra con signo más.
+- Destino menos origen | Vuelve a tomar el borde. Cada flecha aporta su destino con signo más y su origen con signo menos.
+- Todo se cancela | Cada vértice aparece dos veces con signos contrarios. Por eso el borde de un borde es cero y la cohomología tiene sentido.
+* Encuentra la cara que entra con signo negativo. | Es la cara interior. Al omitir $B$ se compone y su signo es $(-1)^1$.
+
+# binary
+- Lo raro sorprende más | Una cara con probabilidad $1/8$ aporta 3 bits al aparecer, porque $-\log_2(1/8)=3$. La otra apenas aporta 0,19 bits.
+- Pero ocurre pocas veces | El ancho de cada columna es su probabilidad. El **área** mide cuánto aporta cada cara en promedio.
+- Nivela las columnas | Reparte el área a lo ancho, como agua entre dos recipientes. La altura que queda es la **entropía**, 0,544 bits.
+- Equilibra la moneda | Al acercarte a $p=1/2$ el nivel sube. Ambas caras sorprenden un bit y la entropía alcanza su máximo.
+- Intercambia las caras | Con $p=7/8$ el nivel es el mismo que con $1/8$. Cambiar los nombres no cambia la incertidumbre.
+- Sin sorpresa | Con $p=1$ ya sabes el resultado. La columna no tiene altura y la entropía es cero.
+* Encuentra una moneda cuya entropía sea de medio bit. | Hay dos, cerca de $p=0{,}11$ y de $p=0{,}89$. Media incertidumbre exige un sesgo muy marcado.
+
+# channel
+- Un canal perfecto | Cada bit conserva el color de su entrada. Al ver la salida conoces la entrada, así que $Y$ revela un bit completo.
+- Aparecen errores | Con $\varepsilon=0{,}18$ se cuelan intrusos en cada salida. Ver $Y$ ayuda, pero ahora solo revela 0,32 bits.
+- Ruido total | Con $\varepsilon=1/2$ las dos salidas tienen la misma mezcla de colores. Ver $Y$ no dice nada de $X$.
+- Equivocarse siempre también informa | Con $\varepsilon=1$ los colores vuelven a separarse. Basta invertir la salida para recuperar el mensaje.
+- Recorre todos los errores | La información baja de un bit a cero y vuelve a subir. Vale $1-h_2(\varepsilon)$, la curva de la moneda puesta de cabeza.
+* Ajusta el error para que la salida revele medio bit. | Un 11 % de errores ya se lleva la mitad de la información. Con 89 % ocurre lo mismo.
+
+# markov
+- Todos empiezan en 0 | Cuarenta fichas representan la ley de la cadena. En cada paso, el 16 % de las que están en 0 salta a 1 y la cuarta parte de las que están en 1 regresa.
+- Los primeros saltos | Al principio salen muchas y regresan pocas. El estado 1 se va llenando.
+- Un equilibrio con movimiento | Las fichas siguen saltando, pero entran tantas como salen. El reparto deja de cambiar cerca de $\pi_1=0{,}39$.
+- Otro comienzo | Empieza con todas en 1. La curva morada parte de arriba y llega al mismo límite. La cadena **olvida** su inicio.
+- Cuánta novedad trae cada paso | Desde 0 el siguiente paso aporta 0,634 bits y desde 1 aporta 0,811. El promedio con los pesos límite es la tasa de entropía.
+- Dos filas iguales | Con $a=0{,}75$ el siguiente estado no depende del actual. El equilibrio llega en un solo paso.
+* Encuentra el salto con el que la cadena llega al equilibrio en un paso. | Con $a=3/4$ las dos filas de la matriz son $(1/4,3/4)$. El presente ya no informa sobre el futuro.
+
+# grouping
+- Tres sucesos | La barra negra es toda la probabilidad. Se reparte entre tres resultados con masas $1/2$, $1/3$ y $1/6$.
+- Primera pregunta | Pregunta si es el 1. La mitad de las veces responderás que sí, y eso vale un bit.
+- La segunda solo a veces | Si no fue el 1, distingue el 2 del 3. Esa pregunta vale 0,918 bits, pero se hace la mitad de las veces y aporta 0,459.
+- Cambia el orden | Aísla primero el 2. La primera pregunta aporta menos y la segunda más. La suma es la misma.
+- Y también el 3 | Ahora la segunda pregunta se hace en cinco de cada seis casos. El total sigue en 1,459 bits.
+- Con cualquier reparto | Mueve las masas y las tres barras terminan juntas. Esa coincidencia es la ecuación que obliga a que aparezca el logaritmo.
+* Reparte las masas para lograr la mayor entropía posible con tres sucesos. | Con tres masas de $1/3$ se llega a $\log_2 3\approx 1{,}585$ bits.
+
+# qubit
+- Pregunta alineada | El estado $r$ llega hasta la superficie, así que es puro. Al medir en su propia dirección siempre sale $+$. No hay incertidumbre.
+- Gira la pregunta | El estado no cambió, cambió el eje $n$. La sombra de $r$ sobre $n$ se acorta y con ella baja la probabilidad de $+$.
+- Eje perpendicular | La sombra desaparece y la medición es una moneda justa. Un estado puro puede dar un bit completo de incertidumbre.
+- Mide cuarenta veces | Cada punto es una medición en una copia nueva del estado. La mitad cae de cada lado.
+- Mezcla el estado | Regresa el eje y acorta $r$. Ahora hasta la mejor pregunta tiene dudas. El estado tiene entropía propia, 0,811 bits.
+- Busca una pregunta mejor | Gira el eje por completo. El punto morado sube y baja, pero nunca queda por debajo de la entropía del estado.
+- En el centro | Con $r=0$ no hay dirección preferida. Toda medición es una moneda justa y el estado tiene un bit de entropía.
+* Consigue una medición de un bit a partir de un estado puro. | Vector de longitud 1 y eje a 90°. El azar está en la medición y no en el estado.
+
+# bell
+- Un estado sin sorpresas | Con $p=1$ la pareja está en $|00\rangle$. La matriz tiene una sola casilla ocupada.
+- Superpón dos posibilidades | Al bajar $p$ aparecen cuatro esquinas. Dos son pesos y las otras dos, en morado, son **coherencias** que ligan $00$ con $11$.
+- La pareja sigue siendo pura | A pesar de las cuatro casillas, el estado completo está perfectamente definido. Su entropía es cero.
+- Olvida la parte B | La traza parcial suma la diagonal de cada bloque dorado. Las coherencias no están en ninguna de esas diagonales y se pierden.
+- La parte sí tiene dudas | Queda una moneda justa. Por separado, $A$ y $B$ tienen un bit de entropía cada una.
+- El todo se conoce mejor que sus partes | La entropía de $A$ dado $B$ es $-1$. En probabilidad clásica no puede ser negativa.
+* Encuentra un estado con un bit de información mutua. | Con $p$ cerca de 0,11 o de 0,89 cada parte tiene medio bit. La información mutua es la suma.
+
+# variables
+- Cuatro cartas | Una de cada palo. Puedes preguntar por el palo, por el color o por el valor. Cada pregunta agrupa las cartas a su manera.
+- Pregunta palo y color | Cada carta cae en la casilla que forman sus dos respuestas. Solo se ocupan cuatro de las ocho.
+- El palo ya decía el color | Las casillas vacías son imposibles. Escribimos una flecha de Palo a Color porque la primera respuesta determina la segunda.
+- Pregunta color y valor | Ahora se ocupan todas las casillas. Ninguna de las dos respuestas determina a la otra.
+- Dos preguntas juntas forman otra | El color y el valor, unidos, distinguen las cuatro cartas. Su **producto** es la pregunta por el palo.
+- Depende de la baraja | Con estas cuatro cartas el palo también fija el valor. Con la baraja completa eso no ocurriría.
+* Encuentra dos preguntas en las que ninguna determine a la otra. | Color y valor. No hay flecha entre ellas y por eso su producto es más fino que ambas.
+
+# diamond
+- Cinco maneras de agrupar | Tres puntos admiten cinco particiones. Arriba están todos juntos y abajo cada uno por separado.
+- El encuentro separa más | $A$ une 1 con 2 y $B$ une 1 con 3. No tienen parejas en común, así que $A\wedge B$ deja todo separado.
+- La reunión une más | $B$ une 1 con 3 y $C$ une 2 con 3. Entonces 1 y 2 también deben quedar juntos. La **transitividad** añade la pareja que faltaba.
+- Calcula un lado | Como $B\vee C=1$, intersectar con $A$ no quita nada. El lado izquierdo vale $A$.
+- Calcula el otro | $A\wedge B$ y $A\wedge C$ valen 0. Reunir dos veces la separación total no une nada.
+- No coinciden | Un orden conserva la pareja 1 y 2, y el otro la pierde. Las particiones no cumplen la ley distributiva.
+* Encuentra dos particiones distintas de 1 cuya reunión sea 1. | Bastan dos parejas que compartan un punto. La transitividad hace el resto.
+
+# bar
+- Actúa | El par $[X,Y]$ son dos preguntas seguidas. La primera cara responde $X$ y deja pendiente $Y$.
+- Combina | La segunda cara las junta en una sola pregunta $XY$. Lleva signo **menos**.
+- Borra | La tercera cara olvida la última pregunta y conserva $X$. Vuelve el signo más.
+- Aplica otra vez el borde | De cada cara salen dos términos. Son seis y se acomodan en tres columnas.
+- Se anulan por parejas | En cada columna hay un término con su opuesto. El borde de un borde siempre es cero.
+- Pon la entropía en las tres caras | Obtienes $H(Y\mid X)-H(X,Y)+H(X)$, que vale cero por la regla de la cadena. Por eso Shannon es un **cociclo**.
+* Señala la cara que lleva signo negativo. | Combinar las dos preguntas entra con signo menos. En la entropía corresponde a $H(X,Y)$.
+
+# conditional
+- Una ley es un punto | Cada punto del triángulo reparte la probabilidad entre tres resultados. Cerca de un vértice, casi toda la masa está en ese resultado.
+- Agrupa 1 y 2 | Pregunta solo si el resultado está en el grupo. Lo que importa es el peso $p$, que mide qué tan lejos está $P$ del vértice 3.
+- Condiciona | La respuesta manda $P$ a uno de los extremos de la línea. Con peso $p$ llega a la base y con peso $1-p$ al vértice. Cada grupo se vuelve a escalar para sumar 1.
+- Promedia y suma | Elegir el grupo aporta $h_2(p)$. Distinguir dentro de él aporta $p\,h_2(t)$, porque solo a veces hace falta. La suma es la entropía de $P$.
+- Mueve solo el interior | La barra negra no cambia. El reparto entre 1 y 2 afecta nada más a la parte morada.
+- Un grupo sin masa | Con $p=0$ el punto llega al vértice. El reparto de la base se vuelve hipotético y su aporte desaparece.
+* Lleva $P$ a la ley con la mayor entropía. | Es el centro del triángulo, con un tercio de la masa en cada resultado.
+
+# windows
+- Tres casillas en L | Una ventana compara dos columnas y dos filas. Sus tres casillas en L obligan a que ambos pares usen la misma constante $\lambda$.
+- Un paso al este | La ventana nueva conserva el par de filas. Así la constante pasa al siguiente par de columnas.
+- Un paso al norte | Ahora se conserva el par de columnas y la constante alcanza las filas de arriba.
+- La última ventana | Al llegar a $(3,2)$ quedan enlazados los cinco pares. Hay **una sola** constante para toda la tabla.
+- Hasta la esquina | El resto del camino corre por el borde. Ya no hace falta abrir más ventanas.
+- Un atajo peligroso | Si subes demasiado pronto, solo se abren dos ventanas. Quedan pares sin comparar y caben funciones distintas de la entropía.
+* Traza un camino que deje exactamente un par sin comparar. | Llega a la esquina final sin pasar por $(3,2)$. Por eso la hipótesis pide visitar esa casilla.
+
+# supports
+- Dos bloques que no se mezclan | Solo se admiten leyes que viven en un bloque o en el otro. Ninguna toca a los dos.
+- Cabe una L en cada uno | Con tres casillas se obtiene la ecuación fundamental. En cada bloque la función debe ser un múltiplo de $h_2$.
+- La forma está fijada | Las dos curvas son la entropía binaria a distinta escala. Lo único libre es la constante de cada bloque.
+- Las escalas no se conocen entre sí | Mueve $\lambda_1$ y $\lambda_2$ por separado. Ninguna ley las compara y el espacio de soluciones es $\mathbb R^2$.
+- Quita dos casillas | En la diagonal ya no cabe una L. Desaparece la condición que obligaba a la forma de la entropía.
+- Cualquier forma sirve | Basta que la función se anule en los extremos. Hay infinitas maneras independientes de lograrlo.
+* Con dos cuadrados, haz que ambas curvas coincidan. | Es una elección tuya. Las leyes admitidas no obligan a que $\lambda_1=\lambda_2$.
+
+# blocktrace
+- Un estado en dos bloques | El bloque $A$ pesa 0,60 y el $B$ pesa 0,40. En cada uno hay un solo estado ocupado.
+- Suma cada bloque | La traza local conserva solo esos dos totales. Es la ley de probabilidad de la medición.
+- Mira otras magnitudes | La entropía y la pureza dependen de todos los valores de la diagonal, no solo de los totales.
+- Reparte dentro de A | Divide 0,60 en dos partes iguales. Las trazas no se mueven, pero la entropía sube 0,6 bits y la pureza baja.
+- Muchos estados, una sola ley | Todos estos estados dan la misma ley clásica. Una función que los distinga no puede provenir de ella.
+* Logra que el reparto interno aumente la entropía en medio bit. | El aumento vale $p\,h_2(t)$. Ninguna de las dos trazas lo registra.
+
+# primitive
+- Dos bloques puros | Cada bloque tiene un solo estado ocupado. La única duda es en qué bloque estás.
+- Mezcla el bloque A | Aparece incertidumbre dentro de $A$. Cuenta solo la fracción de las veces que llegas a ese bloque.
+- Mezcla el bloque B | La entropía total es la suma de tres partes. Una viene de los pesos y dos del interior.
+- Descuenta lo que hay dentro | Resta a $S(\rho)$ el promedio de las entropías internas. Queda la parte negra, la entropía de la pregunta «¿qué bloque es?».
+- Cambia los interiores | Los espectros internos se mueven y la parte negra sigue igual.
+- Por eso es un coborde | La parte negra es $\delta^0(-S)$ y solo responde a los pesos. En el caso clásico no existe una función así, y Shannon no se puede cancelar.
+* Consigue que toda la entropía esté dentro de un bloque. | Si ya sabes en qué bloque estás, la pregunta no aporta nada y su coborde vale cero.
+
+# graft
+- Una pregunta con tres salidas | El árbol $p$ tiene tres posiciones numeradas de izquierda a derecha.
+- Otra con dos | El árbol $q$ es una pregunta más. Por ahora vive por separado y tiene su propia numeración.
+- Injértala | Coloca $q$ en la segunda salida de $p$. Esa hoja desaparece y en su lugar crecen las de $q$.
+- Vuelve a numerar | La primera hoja conserva su número. Las de $q$ ocupan los lugares 2 y 3, y la que era 3 pasa a ser 4.
+- Cambia el lugar | Si injertas en la primera salida, todas las hojas que quedan a la derecha se recorren.
+- Una pregunta más larga | Con tres salidas en $q$ hay cinco hojas. Siempre son $r+s-1$, porque la hoja que recibe el injerto se pierde.
+* Haz que la antigua tercera posición pase a ser la sexta. | Injertar cuatro salidas añade tres lugares. Vale igual en la primera que en la segunda posición.
+
+# split
+- Seis números | Todos tienen la misma probabilidad. Van a bajar por un árbol de preguntas.
+- ¿Es par? | La primera respuesta los separa en dos grupos de tres. Eso aporta un bit.
+- Cada rama decide | Aquí está lo nuevo. La segunda pregunta puede ser distinta según lo que respondiste antes.
+- Cuatro resultados | Los pares se separan por tamaño y los impares por ser primos. Las hojas pesan $2/6$, $1/6$, $2/6$ y $1/6$.
+- Otra pregunta, misma entropía | Cambian los números de cada hoja, pero la lista de pesos es la misma. La entropía final no cambia.
+- Preguntar lo mismo no aporta | Si repites la paridad, dos hojas quedan vacías. La entropía se queda en un bit.
+* Elige preguntas que dejen exactamente tres resultados. | Repetir la paridad en una sola rama deja ese grupo entero y divide el otro.
+
+# pruning
+- Pregunta X | Dieciséis casos llegan al árbol. La mitad responde que sí y la otra mitad que no.
+- Vuelve a preguntar X | Nadie cambia de respuesta. Los que dijeron sí vuelven a decir sí.
+- Historias imposibles | Responder sí y después no a la misma pregunta es contradictorio. Esas ramas tienen **fibra vacía** con cualquier ley.
+- Poda | Borra las ramas imposibles. Quedan dos hojas de peso $1/2$ y la entropía sigue siendo de un bit.
+- Pesar cero no es ser imposible | Ahora la segunda pregunta es $Y$. Una hoja quedó sin casos, pero solo porque esta ley no le da peso.
+- Cambia la ley | La hoja vacía recibe casos. Por eso la poda no podía borrarla.
+* Deja una hoja con peso cero que la poda no pueda borrar. | Pesa cero con esta ley y sigue siendo posible. La poda solo borra lo que ninguna ley alcanza.
+
+# strategy
+- Un árbol parejo | Cuarenta búsquedas bajan por el árbol. Todas cuestan dos preguntas, sin importar qué se busque.
+- Una salida temprana | Pregunta primero por $A$. Si aciertas, terminas con una sola pregunta. Si no, quizá necesites tres.
+- Busca otra vez | La mitad de las búsquedas termina en el primer paso. El promedio baja a unas 1,75 preguntas.
+- Cuando A es rara | Con peso 0,10 casi nunca aciertas a la primera. Ahora ese árbol cuesta más que el parejo.
+- El empate | Con peso $1/3$ los dos árboles cuestan dos preguntas en promedio.
+- El piso | La entropía queda siempre por debajo del costo. Con $p=1/2$ el segundo árbol la alcanza, porque cada pregunta divide la probabilidad a la mitad.
+* Con la salida temprana, encuentra el peso de $A$ que iguala el costo y la entropía. | Con $p=1/2$ cada pregunta vale un bit completo. No existe un árbol mejor para esa ley.

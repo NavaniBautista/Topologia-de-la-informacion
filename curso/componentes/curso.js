@@ -1,6 +1,9 @@
-import {cover} from './portada.js';
+import {pintar} from './dibujo.js';
+import {cover,pintarPortada} from './portada.js';
 import {mount} from './figuras.js';
 import {catalogue} from './catalogo.js';
+import {mountStone} from './piedra.js';
+import {mountMap} from './mapa.js';
 
 const id=x=>document.getElementById(x);
 const all=(q,at=document)=>[...at.querySelectorAll(q)];
@@ -8,11 +11,13 @@ const index=id('indice'),search=id('buscar'),query=id('q'),hits=id('hits');
 const chapterLinks=all('.main-nav a'),toc=all('.toc a'),targets=toc.map(a=>id(a.hash.slice(1)));
 const blocks=all('details.result'),exercises=all('form.exercise'),lines=all('.math-line');
 const storageKey='curso-bestandji:v1';
-const solved=new Set();
+const solved=new Set(),challenges=new Set();
+const remember=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
+const recall=key=>{try{return localStorage.getItem(key)}catch{return null}};
+const recallList=key=>{try{const saved=JSON.parse(recall(key));return Array.isArray(saved)?saved:[]}catch{return []}};
 const bookmarkKey=storageKey+':leccion';
-let bookmark='';
-try{bookmark=localStorage.getItem(bookmarkKey)||''}catch{}
-let last='',scheduled=0,printClosed=[],filter='all',catalog=[];
+let bookmark=recall(bookmarkKey)||'';
+let updateMap=null,last='',scheduled=0,printClosed=[],filter='all',catalog=[];
 
 function setupReferences(){
  // En el archivo autónomo hay una sola copia de cada PDF para todos los enlaces.
@@ -31,19 +36,19 @@ function setupReferences(){
  }
 }
 function progress(){
- const total=exercises.length,n=solved.size;
- id('count').textContent=`${n} de ${total} ejercicios resueltos`;
+ id('count').textContent=`${solved.size} de ${exercises.length} ejercicios y ${challenges.size} de ${all('.reto').length} retos`;
+ updateMap?.();
 }
+const store={challenges,challenge(name){challenges.add(name);remember(storageKey+':retos',JSON.stringify([...challenges]));progress()}};
 function record(form,save){
  solved.add(form.id);
  form.classList.add('solved');
  index.querySelector(`[data-lesson="${form.closest('.lesson').id}"]`)?.classList.add('solved');
- if(save)try{localStorage.setItem(storageKey,JSON.stringify([...solved]))}catch{}
+ if(save)remember(storageKey,JSON.stringify([...solved]));
  progress();
 }
 function setupExercises(){
- let history=[];
- try{const saved=JSON.parse(localStorage.getItem(storageKey));if(Array.isArray(saved))history=saved}catch{}
+ const history=recallList(storageKey);
  for(const form of exercises){
   const state=form.querySelector('small'),btn=form.querySelector('.solution-button'),why=form.querySelector('.why');
   const tip=form.querySelector('.hint-button'),hint=form.querySelector('.hint');
@@ -112,8 +117,7 @@ function locationBar(){
  if(last===at.id)return;
  last=at.id;
  if(at.matches('.lesson')&&bookmark!==last){
-  bookmark=last;
-  try{localStorage.setItem(bookmarkKey,bookmark)}catch{}
+  bookmark=last;remember(bookmarkKey,bookmark);
  }
  const chapter=at.closest('.chapter')?.id;
  for(const link of toc.concat(chapterLinks)){
@@ -152,7 +156,8 @@ function openIndex(){
  if(saved){resume.href='#'+saved.id;resume.textContent='Retomar la lección '+plain(saved.querySelector('h3'))}
  index.showModal();
  const current=index.querySelector('[aria-current]');
- current?.scrollIntoView({block:'center',behavior:'instant'});
+ // Se mueve solo la lista, nunca la página que está detrás.
+ if(current){const list=index.querySelector('.toc'),a=current.getBoundingClientRect(),b=list.getBoundingClientRect();list.scrollTop+=a.top-b.top-(b.height-a.height)/2}
 }
 function plain(node){
  const clone=node.cloneNode(true);
@@ -170,7 +175,7 @@ function readCatalogue(){
    const title=figure?target.getAttribute('aria-label'):term?plain(term.querySelector('summary')):plain(target.querySelector('summary'));
    const name=figure?'Figura '+target.getAttribute('data-number')+' · '+title:title;
    const desc=figure?section:all('.proof-step',target).length+' pasos · '+plain(target.querySelector('summary'));
-   const body=figure?[plain(target.querySelector('figcaption')),plain(target.querySelector('.lab-note'))].join(' '):plain(target.querySelector('.proof-body'));
+   const body=figure?['figcaption','.lab-note','.relato ol'].map(q=>plain(target.querySelector(q))).join(' '):plain(target.querySelector('.proof-body'));
    results.push({target:target.id,name,title:normal(name),haystack:normal([section,name,body,desc].join(' ')),desc,n:'',type:figure?'figures':'proofs'});
    continue;
   }
@@ -265,7 +270,32 @@ function setupNavigation(){
  window.addEventListener('afterprint',()=>{printClosed.forEach(d=>d.open=false);printClosed=[];measure()});
  if('ResizeObserver' in window)new ResizeObserver(schedule).observe(document.body);
 }
-const pauseMedia=mount(catalogue,cover());
+// El modo noche cambia las variables de estilo y vuelve a dibujar las láminas con la otra paleta.
+function setupTheme(){
+ const button=id('temaBtn'),root=document.documentElement;
+ const apply=first=>{
+  const night=root.getAttribute('data-tema')==='noche';
+  pintar(night);pintarPortada(night);button.setAttribute('aria-pressed',String(night));button.title=night?'Modo claro':'Modo noche';
+  document.querySelector('meta[name=theme-color]').content=night?'#14142b':'#ffffff';
+  for(const word of all('[data-noche]')){word.dataset.dia??=word.textContent;word.textContent=night?word.dataset.noche:word.dataset.dia}
+  if(!first||night){figures.repaint();front.repaint();stone.repaint()}
+  root.classList.add('listo');
+ };
+ button.addEventListener('click',()=>{
+  const night=root.getAttribute('data-tema')!=='noche';
+  if(night)root.setAttribute('data-tema','noche');else root.removeAttribute('data-tema');
+  remember('curso-bestandji:tema',night?'noche':'claro');apply();
+ });
+ apply(true);
+ // En papel siempre se usa el tema claro.
+ let paper=false;
+ window.addEventListener('beforeprint',()=>{if(root.getAttribute('data-tema')==='noche'){paper=true;root.removeAttribute('data-tema');apply()}});
+ window.addEventListener('afterprint',()=>{if(paper){paper=false;root.setAttribute('data-tema','noche');apply()}});
+}
+recallList(storageKey+':retos').filter(name=>name in catalogue||name==='piedra').forEach(name=>challenges.add(name));
+const front=cover(),stone=mountStone(store),figures=mount(catalogue,()=>stone.stop(),store),pauseMedia=figures.pauseAll;
+updateMap=mountMap(solved,challenges);
+setupTheme();
 setupReferences();
 setupNavigation();
 setupExercises();

@@ -3,7 +3,7 @@
 
 ## operadas | Insertar una pregunta en otra
 Imagina una pregunta con tres salidas ordenadas. En la segunda decides preguntar algo con dos salidas. El resultado conjunto tiene cuatro posibilidades ordenadas. La sustitución conserva tanto el orden de las ramas como el lugar donde se introduce la nueva pregunta.
-% graft | Composición parcial de árboles | Inserta un árbol de aridad 2 en una de las 3 posiciones de la primera operación. Las otras ramas se conservan. La aridad final es $3+2-1=4$.
+% graft | Composición parcial de árboles | Inserta un árbol en una de las 3 posiciones de la primera operación. Las otras ramas se conservan. Si el árbol tiene 2 salidas, la aridad final es $3+2-1=4$.
 : Convención de lectura | La raíz se dibuja arriba. Las posiciones libres de una operación se leen como posibles respuestas al recorrer el árbol hacia las hojas.
 @+ 4.1 | Operada mediante sustitución simultánea
 En una categoría monoidal simétrica $(\cC,\otimes,\mathbf 1)$, una sucesión simétrica $P$ consta de objetos $P(r)$ con acciones de los grupos $\mathfrak S_r$. Una operada añade una unidad $\eta:\mathbf 1\to P(1)$ y aplicaciones, para $n=\sum_i n_i$,
