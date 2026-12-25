@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La información es plata</title>
+<meta name="claude:search" content="Explicación visual en español de cuánto vale saber algo que el precio no sabe. Volados, la loma de Kelly, un mapa de quién gana, dinero gratis como clase de cohomología y una tarifa que se vuelve la entropía de Shannon. Incluye un juego de preguntas, ligas a la tesis en español, código en Python y demostraciones. Parecida a los ensayos interactivos sobre el criterio de Kelly.">
+<meta name="description" content="Cada bit que tú sabes y el precio no, duplica tu dinero una vez. Cuánto apostar, por qué casi todos pierden y qué tiene que ver la cohomología.">
+<meta name="theme-color" content="#20103a">
+<meta property="og:title" content="La información es plata">
+<meta property="og:description" content="Cuánto vale saber, cuánto apostar y por qué casi todos pierden. Con la cohomología de la información.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_MX"><meta property="og:url" content="https://navanibautista.github.io/Topologia-de-la-informacion/plata/">
+<meta property="og:image" content="https://navanibautista.github.io/Topologia-de-la-informacion/plata/imagenes/tarjeta.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Cien tiras de papel de colores forman una loma con la cima en veinte por ciento, junto a una moneda de plata."><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://navanibautista.github.io/Topologia-de-la-informacion/plata/">
+<link rel="icon" href="./imagenes/simbolo.svg" type="image/svg+xml">
+<link rel="preload" href="./css/fonts/saira-stencil.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./css/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/katex.min.css">
+<link rel="stylesheet" href="./css/pagina.css">
+</head>
+<body>
+<header class="barra"><a href="#inicio">La información es plata</a><nav aria-label="Secciones"><a href="#volado" style="--c:var(--rosa)">Volado</a><a href="#cuanto" style="--c:var(--oro)">Cuánto</a><a href="#precio" style="--c:var(--azul)">Precio</a><a href="#vuelta" style="--c:var(--rojo)">Vuelta</a><a href="#cadena" style="--c:var(--jaca)">Cadena</a><a href="#unica" style="--c:var(--turq)">Tarifa</a><a href="#turno" style="--c:var(--tinta)">Tu turno</a><a href="#calle" style="--c:var(--verde)">Calle</a><a href="#tesis" style="--c:var(--oro)">Tesis</a><a href="#rigor" style="--c:var(--tinta)">Rigor</a></nav><button type="button" class="oir" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Escuchar</span></button></header>
+<main>
+<section class="portada" id="inicio" data-figura="portada" data-voz="La información es plata. Cada bit que tú sabes, y el precio no, duplica tu dinero una vez. Vamos a ver por qué, cuánto conviene apostar, y por qué casi todos pierden.">
+<div class="cielo"><canvas role="img" aria-label="Cien tiras de papel de colores de pie. Con cada volado crecen o se encogen según lo que apuesta cada una, hasta formar una loma con la cima en veinte por ciento."></canvas></div>
+<div class="ficha">
+<div class="cabeza"><h1>La información es plata</h1>
+<p>Cada bit que tú sabes y el precio no, duplica tu dinero una vez. Aquí está por qué, cuánto apostar y por qué casi todos pierden.</p>
+<p class="origen">Sale de una tesis de topología que ya puedes <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf">leer en español</a>.</p></div>
+<div class="apuesta">
+<p>Esta moneda cae águila 6 de cada 10 veces y paga al parejo. Cada tira de papel es una persona. Todas ven los mismos volados y solo cambia cuánto apuestan.</p>
+<label class="cuanto">Tú apuestas <input type="range" id="apuesta" name="apuesta" min="0" max="100" step="1" value="20"><output for="apuesta">20 %</output></label>
+<p class="traes" aria-live="polite"><b>\$1,000</b> <span>antes de empezar</span></p>
+<div class="botones"><button type="button" data-echa="1">Echar un volado</button><button type="button" data-echa="100">Echar 100</button></div>
+</div></div></section>
+
+<section class="escena" id="volado" data-figura="volado" style="--muro:var(--rosa)">
+<div class="muro"><canvas role="img" aria-label="Mil puntos, uno por persona, ordenados por cuánto dinero tienen. Con cada volado el montón se va hacia la izquierda, donde están los que pierden, mientras la bandera del promedio se aleja hacia la derecha."></canvas>
+<p class="cuenta"><b>1,000</b> <span>personas</span></p>
+<div class="mando" hidden><label class="tira">Arriesgan <input type="range" id="arriesgan" name="arriesgan" min="0" max="100" step="1" value="25"><output for="arriesgan">25 %</output></label></div></div>
+<div class="pasos">
+<div class="paso" data-voz="Te ofrecen un volado. Si cae águila, tu dinero sube cincuenta por ciento. Si cae sol, baja cuarenta. En promedio ganas cinco por ciento cada vez. ¿Le entras?"><h2>¿Le entras?</h2>
+<p>Te ofrecen un volado. Si cae águila, tu dinero <b>sube 50 %</b>. Si cae sol, <b>baja 40 %</b>. La moneda es pareja y puedes jugar las veces que quieras.</p>
+<p>En promedio ganas 5 % cada vez. Suena a negocio, y ya hay mil personas formadas con \$1,000 cada una.</p></div>
+<div class="paso" data-voz="Cada punto es una persona. A la derecha de la raya van los que tienen más que al principio. A la izquierda, los que tienen menos. Cien volados después, ochenta y seis de cada cien perdieron."><h2>Cien volados después</h2>
+<p>Cada punto es una persona. A la derecha de la raya quedan los que tienen más que al principio. A la izquierda, los que tienen menos.</p>
+<p>El montón se va a la izquierda. Al final <b>86 de cada 100 perdieron</b>.</p></div>
+<div class="paso" data-voz="El promedio sí creció, va en más de ciento treinta mil pesos. Pero ahí casi no hay nadie. La persona de en medio se quedó con cinco pesos."><h2>El promedio va solo</h2>
+<p>El promedio sí creció, y mucho. Va en \$131,501. Pero casi nadie está ahí. Solo 10 de los mil tienen más que eso.</p>
+<p>La persona de en medio se quedó con <b>\$5.15</b>. El promedio lo cargan unos cuantos con una suerte enorme.</p></div>
+<div class="paso" data-voz="Un águila y un sol no se compensan. Uno punto cinco por cero punto seis es cero punto nueve, y ya perdiste el diez por ciento. Lo que se multiplica se cuenta con logaritmos. El logaritmo base dos dice cuántas veces se duplicó tu dinero."><h2>El dinero se multiplica</h2>
+<p>Un águila y un sol no se compensan. Primero multiplicas por 1.5 y luego por 0.6, y te queda 0.9 de lo que tenías.</p>
+<p>Lo que se multiplica se cuenta con logaritmos. $\log_2$ dice cuántas veces se duplicó tu dinero.</p>
+$$\tfrac12\log_2 1.5+\tfrac12\log_2 0.6=-0.076$$
+<p>Cada volado <a href="#crecer">te quita 0.076 duplicaciones</a>. En cien, tu dinero se parte a la mitad más de siete veces.</p></div>
+<div class="paso" data-voz="Ahora cada quien arriesga solo la cuarta parte de lo que trae. Las monedas caen exactamente igual, pero el montón se va a la derecha. Cuánto arriesgas decide quién gana. Muévelo tú." data-juega><h2>Mismos volados, otro final</h2>
+<p>Ahora cada quien arriesga solo <b>la cuarta parte</b> de lo que trae y guarda el resto. Las monedas caen exactamente igual que antes.</p>
+<p>El montón se va a la derecha, y casi 7 de cada 10 acaban ganando. Lo único que cambió fue cuánto arriesgan. Muévelo tú.</p>
+<p class="regla">Cuenta duplicaciones, no promedios.</p></div>
+</div></section>
+
+<section class="escena" id="cuanto" data-figura="loma" style="--muro:var(--oro);--sobre:#20103a">
+<div class="muro"><canvas role="img" aria-label="Una loma de papel blanco que sale de un mar rosa. Su altura es la rapidez con la que se duplica el dinero según cuánto se apuesta. La cima está en veinte por ciento y a la derecha hay un barranco."></canvas>
+<p class="cuenta"><b>0.029</b> <span>duplicaciones por volado</span></p>
+<div class="mando" hidden><label class="tira">Cae águila <input type="range" id="cargada" name="cargada" min="50" max="100" step="1" value="60"><output for="cargada">60 %</output></label></div></div>
+<div class="pasos">
+<div class="paso" data-voz="Volvamos a la moneda de la portada. Cae águila seis de cada diez veces y paga al parejo. ¿Qué parte de tu dinero le pones cada vez? La altura de la loma dice qué tan rápido se duplica. Busca la cima." data-juega><h2>Una moneda a tu favor</h2>
+<p>La moneda de la portada cae águila 6 de cada 10 veces y paga al parejo. ¿Qué parte de tu dinero le pones cada vez?</p>
+<p>La altura de la loma dice qué tan rápido se duplica tu dinero. Arrastra la moneda y busca la cima.</p>
+<p class="aparte">En 2016 le dieron esta moneda y 25 dólares a 61 jóvenes con formación en finanzas. <a href="https://arxiv.org/abs/1701.01427">El 28 % lo perdió todo</a>.</p></div>
+<div class="paso" data-voz="La cima está en veinte por ciento. De un lado la bajada es suave. Del otro hay un barranco. Si apuestas el doble de lo debido ya no ganas nada, y si le pones más, te arruinas, aunque la moneda esté a tu favor."><h2>Pasarse es peor que quedarse corto</h2>
+<p>La cima está en 20 %. Del lado izquierdo la bajada es suave. Del derecho hay un barranco.</p>
+<p>Si apuestas 39 % ya no ganas nada. De ahí en adelante te hundes, <b>aunque la moneda esté a tu favor</b>.</p>
+$$g(f)=\X{p}\log_2(1+\Y{f})+(1-\X{p})\log_2(1-\Y{f})$$</div>
+<div class="paso" data-voz="¿De qué tamaño es la cima? Una moneda pareja guarda un bit de incertidumbre. A esta le faltan veintinueve milésimas para llegar al bit. Eso que falta es exactamente la altura de la loma. Tu dinero crece tan rápido como sabes, y ni tantito más."><h2>La cima es información</h2>
+<p>Una moneda pareja guarda 1 bit de incertidumbre. A esta le quedan 0.971, porque algo sabes de ella.</p>
+<p>Lo que falta para el bit, <b>0.029</b>, es exactamente la altura de la cima. Lo <a href="#cima">demostró John Kelly</a> en 1956.</p>
+$$\max_f\,g(f)=1-H(\X{p})$$
+<p>Tu dinero crece, a lo mucho, tan rápido como sabes.</p></div>
+<div class="paso" data-voz="Cada moneda tiene su loma, y juntas hacen una sierra. El filo sube con lo que sabes. Si la moneda siempre cae águila, duplicas cada vez. Ese es el bit completo." data-juega><h2>Mientras más sabes, más alto</h2>
+<p>Cada moneda tiene su loma, y juntas hacen una sierra. El filo sube con lo que sabes. Si la moneda siempre cae águila, lo pones todo y duplicas cada vez. Ese es el bit completo.</p>
+<p>Lo que está bajo el agua te arruina. Fíjate cuánta agua hay. Arrastra la moneda, o gira la sierra.</p></div>
+<div class="paso" data-voz="Casi nunca sabes tu probabilidad exacta, y si la inflas caes del lado del barranco. Con la mitad de la apuesta conservas tres cuartas partes del crecimiento, y es mucho menos probable que un día veas tu dinero partido a la mitad."><h2>Apuesta la mitad</h2>
+<p>Casi nunca sabes tu $p$ exacta, y si la inflas caes del lado del barranco. Conviene quedarse corto.</p>
+<p>Con la mitad de la apuesta conservas <b>tres cuartas partes</b> del crecimiento. Y la probabilidad de ver algún día tu dinero partido a la mitad baja <a href="#susto">de 1 en 2 a 1 en 8</a>, cuando mucho.</p>
+<p class="regla">Apuesta la mitad de lo que diga la fórmula.</p></div>
+</div></section>
+
+<section class="escena" id="precio" data-figura="mapa" style="--muro:var(--azul)">
+<div class="muro clara"><canvas role="img" aria-label="Un triángulo de papel. Cada punto es una opinión sobre un partido. Están el precio, la verdad y lo que crees tú. La zona dorada son las opiniones que ganan dinero contra ese precio."></canvas>
+<p class="cuenta"><b>50 ¢</b> <span>cuesta el boleto del local</span></p>
+<div class="mando" hidden><label class="tira">Comisión <input type="range" id="comision" name="comision" min="0" max="20" step="0.5" value="5"><output for="comision">5 %</output></label></div></div>
+<div class="pasos">
+<div class="paso" data-voz="Hay partido. Se venden tres boletos, uno por resultado, y cada uno paga un peso si le atinas. El que cuesta cincuenta centavos dice que eso pasa la mitad de las veces. Un precio es una opinión, y cabe en un punto de este triángulo."><h2>Un precio es una opinión</h2>
+<p>Hay partido. Se venden tres boletos, uno por resultado, y cada uno paga \$1 si le atinas. El que cuesta 50 centavos dice que eso pasa la mitad de las veces.</p>
+<p>Los tres precios suman \$1 y caben en un punto de este triángulo. Mientras más cerca de una esquina, más seguro ese resultado.</p></div>
+<div class="paso" data-voz="Tú crees otra cosa: sesenta, veinte y veinte. Reparte tu dinero justo así. Cuando se sabe el resultado, tu dinero se multiplica por lo que tú creías entre lo que costaba."><h2>Reparte como crees</h2>
+<p>Tú crees 60, 20 y 20. Pon 60 % de tu dinero en el local, 20 % en el empate y 20 % en la visita.</p>
+<p>Al final tu dinero se multiplica por <b>lo que creías entre lo que costaba</b>. Si gana el local, por $0.60/0.50=1.2$. Si no, por $0.20/0.25=0.8$.</p>
+<p class="aparte">Con lo que tú crees, <a href="#opinion">ningún otro reparto</a> crece más rápido.</p></div>
+<div class="paso" data-voz="Lo dorado son todas las opiniones que le ganan a este precio. No hace falta atinarle a la verdad. Basta con estar menos equivocado que el precio. Arrastra tu opinión y pruébalo." data-juega><h2>Gana el menos equivocado</h2>
+<p>Lo dorado son todas las opiniones que le ganan a este precio. No hace falta atinarle a la verdad. Basta con <b>estar menos equivocado que el precio</b>.</p>
+$$\text{crecimiento}=D(\X{p}\,\Vert\,\P{r})-D(\X{p}\,\Vert\,\Y{q})$$
+<p>$D$ mide en bits qué tan lejos queda una opinión de la verdad. Primero la del precio, luego la tuya. Arrastra tu opinión.</p></div>
+<div class="paso" data-voz="Pon tu opinión encima del precio. Tu ganancia es cero. El precio ya trae lo que todo mundo sabe, y eso ya no paga. Y si te equivocas más que él, pierdes, aunque estés segurísimo."><h2>Si piensas como el precio, no ganas</h2>
+<p>Pon tu opinión encima del precio. El crecimiento es <b>cero</b>. El precio ya trae lo que todo mundo sabe, y eso ya no paga.</p>
+<p>Y si te equivocas más que él, pierdes, aunque estés segurísimo.</p></div>
+<div class="paso" data-voz="Ahora réstale una comisión a cada premio. Alrededor del precio aparece una zona blanca. Si tu opinión cae ahí, lo mejor es no jugar. Con cinco por ciento se va casi la mitad de tu ganancia. Con diecisiete, toda, aunque tengas la razón." data-juega><h2>La casa cobra</h2>
+<p>Ahora réstale una comisión a cada premio. Alrededor del precio aparece una zona blanca. Si tu opinión cae ahí, lo mejor es <a href="#casa">no jugar</a>.</p>
+<p>Con 5 % de comisión se va casi la mitad de tu ganancia. Con 17 % se va toda, aunque sepas la verdad exacta.</p>
+<p class="regla">Juega solo donde sabes algo que el precio no, y réstale la comisión.</p></div>
+</div></section>
+
+<section class="escena" id="vuelta" data-figura="vuelta" style="--muro:var(--rojo)">
+<div class="muro"><canvas role="img" aria-label="Tres torres de monedas, una de pesos, una de dólares y una de euros, unidas por rampas de papel. Al dar la vuelta, la última rampa llega más alto que la torre de la que salió."></canvas>
+<p class="cuenta"><b>\$1,000</b> <span>al salir</span></p>
+<div class="mando" hidden><label class="tira">Comisión por cambio <input type="range" id="cambio" name="cambio" min="0" max="0.6" step="0.01" value="0"><output for="cambio">0 %</output></label></div></div>
+<div class="pasos">
+<div class="paso" data-voz="¿Y ganar sin saber nada? Cambia pesos por dólares, dólares por euros, y euros por pesos. Si regresas con más de lo que salió, ganaste sin arriesgar un centavo."><h2>Dinero gratis</h2>
+<p>¿Y ganar sin saber nada? Cambia pesos por dólares, dólares por euros y euros por pesos. Si regresas con más de lo que salió, ganaste sin arriesgar un centavo.</p>
+<p>Con estos tipos de cambio, \$1,000 regresan como <b>\$1,014.49</b>.</p>
+<p class="aparte">Un dólar a 18 pesos, un euro a 1.15 dólares y un euro a 21 pesos. Son números de ejemplo.</p></div>
+<div class="paso" data-voz="Cada torre es una moneda, y la puedes poner a la altura que quieras. Cada rampa es un tipo de cambio, y esas no se tocan. Donde la rampa no llega justo, queda un escalón. Sube y baja las torres para quitarlos. Quitas uno, y sale en otro lado." data-juega><h2>Quita los escalones</h2>
+<p>Cada torre es una moneda y la pones a la altura que quieras. Cada rampa es un tipo de cambio y no se puede tocar. Donde la rampa no llega justo queda un escalón.</p>
+<p>Sube y baja las torres para quitarlos. Quitas uno y sale en otro lado. <b>La suma no se mueve.</b></p></div>
+<div class="paso" data-voz="Cada tramo cuadra por su cuenta, y la vuelta completa no. Eso que sobra, y que ningún acomodo puede quitar, se llama una clase de cohomología. El dinero gratis es eso."><h2>Eso es una clase de cohomología</h2>
+<p>Cada tramo cuadra por su cuenta y la vuelta completa no. Eso que sobra, y que ningún acomodo de valores puede quitar, es una <a href="#arbitraje">clase de cohomología</a>.</p>
+$$\omega_{ab}+\omega_{bc}+\omega_{ca}\neq0$$
+<p>$\omega_{ab}$ es el logaritmo del tipo de cambio de $a$ a $b$. El dinero gratis es una clase distinta de cero.</p>
+<p class="aparte">En la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=5">tesis de Bestandji</a>, la cohomología capta «los desfases, faltantes o incompatibilidades entre las observaciones locales».</p></div>
+<div class="paso" data-voz="Si el euro cuesta veinte pesos con setenta, todo embona. Cada moneda tiene su altura, y cada tipo de cambio es una simple resta. Un mercado sin dinero gratis es uno donde las cosas tienen un valor."><h2>Cuando cierra, hay un valor</h2>
+<p>Si el euro cuesta 20.70 pesos, todo embona. Cada moneda tiene su altura y cada tipo de cambio es una simple resta.</p>
+$$\omega_{ab}=v_b-v_a$$
+<p>Un mercado sin dinero gratis es uno donde <b>las cosas tienen un valor</b>.</p></div>
+<div class="paso" data-voz="El hueco se cierra solo. Quien lo ve se pone a dar vueltas. Compra lo barato, vende lo caro, y con eso mueve los precios hasta que la vuelta cierra. En el mercado de divisas, la mayoría de estos huecos duraba un segundo o menos." data-juega><h2>El hueco se cierra solo</h2>
+<p>Quien lo ve se pone a dar vueltas. Compra lo barato, vende lo caro, y con eso mueve los precios hasta que la vuelta cierra.</p>
+<p>En el mercado de divisas de 2005, <a href="https://arxiv.org/abs/0812.0913">60 % de estos huecos duraba un segundo o menos</a>, y 94 % dejaba menos de un centavo por cada \$100. Súbele a la comisión y mira cuándo deja de convenir.</p>
+<p class="regla">El dinero gratis dura un segundo. No lo persigas.</p></div>
+</div></section>
+
+<section class="escena" id="cadena" data-figura="cadena" style="--muro:var(--jaca)">
+<div class="muro"><canvas role="img" aria-label="Un móvil de papel del que cuelgan cuatro caballos. Cada barra es una pregunta. Al cambiar el orden de las preguntas el móvil se acomoda distinto y la suma de lo que vale cada respuesta sigue siendo 1.75."></canvas>
+<p class="cuenta"><b>1.75</b> <span>duplicaciones vale saber quién ganó</span></p>
+<div class="mando" hidden><button type="button" class="tira" data-orden>Preguntar en otro orden</button></div></div>
+<div class="pasos">
+<div class="paso" data-voz="Corren cuatro caballos, y los precios ya saben qué tan bueno es cada uno. Pero alguien te sopla al oído quién ganó, y pones todo ahí. En promedio tu dinero se duplica uno punto setenta y cinco veces. Eso vale saberlo, y esa cuenta es la entropía de Shannon."><h2>Lo que vale un pitazo</h2>
+<p>Corren cuatro caballos. A gana la mitad de las veces, B la cuarta parte, C y D un octavo cada uno. Los precios ya lo saben.</p>
+<p>Pero alguien te sopla quién ganó y pones todo ahí. Si fue A, duplicas. Si fue B, multiplicas por 4. Si fue C o D, por 8. En promedio, <b>1.75 duplicaciones</b>.</p>
+$$H=\tfrac12\cdot1+\tfrac14\cdot2+\tfrac18\cdot3+\tfrac18\cdot3$$
+<p>Eso vale saberlo. Es la entropía de Shannon.</p></div>
+<div class="paso" data-voz="Ahora te lo dicen por partes. Primero, si ganó A. Si no, si fue B. Y si tampoco, cuál de los otros dos. Uno, más un medio, más un cuarto. Vale lo mismo."><h2>El mismo pitazo, por partes</h2>
+<p>Ahora te lo dicen por partes. Primero, si ganó A. Si no, si fue B. Y si tampoco, cuál de los otros dos.</p>
+<p>Cada respuesta vale 1 bit, pero la segunda solo hace falta la mitad de las veces, y la tercera, la cuarta parte.</p>
+$$1+\tfrac12+\tfrac14=1.75$$</div>
+<div class="paso" data-voz="Cambia el orden de las preguntas. Cambian los pedazos, y la suma no. Saber las dos cosas vale lo que vale la primera, más lo que vale la segunda cuando ya sabes la primera. En la tesis, esa igualdad se llama ecuación de cociclo." data-juega><h2>En el orden que quieras</h2>
+<p>Cambia el orden de las preguntas. Cambian los pedazos y <b>la suma no</b>.</p>
+$$F[XY]=F[X]+X\cdot F[Y]$$
+<p>Saber las dos cosas vale lo que vale la primera, más lo que vale la segunda cuando ya sabes la primera.</p>
+<p class="aparte">Es la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r3.29">ecuación de 1-cociclo</a>, la (141) de la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=49">página 48</a>. Dice lo mismo que las torres. Por cualquier ruta se llega a la misma altura.</p></div>
+<div class="paso" data-voz="Sin pitazo funciona igual. Si los cuatro boletos cuestan veinticinco centavos, tú sabes algo que el precio no. Puedes apostarle a los cuatro de un jalón, o ir por partes y reinvertir lo que queda. Acabas con el mismo dinero, caballo por caballo."><h2>Reinvertir es sumar</h2>
+<p>Sin pitazo funciona igual. Si los cuatro boletos cuestan 25 centavos, tú sabes 0.25 bits que el precio no.</p>
+<p>Apuéstale a los cuatro de un jalón, o primero a A contra los demás, y con lo que quede a B contra los otros. Caballo por caballo, <b>acabas con el mismo dinero</b>.</p>
+<p class="regla">Reinvierte. Las duplicaciones se suman.</p></div>
+</div></section>
+
+<section class="escena" id="unica" data-figura="unica" style="--muro:var(--turq)">
+<div class="muro"><canvas role="img" aria-label="Una hoja triangular de papel arrugada junto a una lista de precios dibujada como curva. La curva se mueve poco a poco y la hoja se aplana. Cuando queda plana, la curva es la entropía."></canvas>
+<p class="cuenta"><b>0</b> <span>se separan las dos rutas</span></p>
+<div class="mando" hidden><button type="button" class="tira" data-en="1" data-tarifa="parabola">Parábola</button><button type="button" class="tira" data-en="1" data-tarifa="tienda">Triángulo</button><button type="button" class="tira" data-en="1" data-tarifa="pareja">Todo al mismo precio</button><label class="tira" data-en="3">A cómo el bit <input type="range" id="bit" name="bit" min="0.2" max="1.6" step="0.01" value="1"><output for="bit">\$1</output></label></div></div>
+<div class="pasos">
+<div class="paso" data-voz="Alguien vende respuestas y pone su tarifa. Por decirte cómo cayó una moneda, cobra según qué tan cargada está. Una carrera de tres caballos se puede preguntar por dos rutas, y al final sabes lo mismo. ¿Cuesta lo mismo?"><h2>El vendedor de pitazos</h2>
+<p>Alguien vende respuestas y pone su tarifa. Por decirte cómo cayó una moneda cobra según qué tan cargada está. La curva es su lista de precios.</p>
+<p>Una carrera de tres caballos se puede preguntar por dos rutas. Primero si ganó el 1 y luego lo que falte, o primero si ganó el 2. Al final sabes lo mismo. ¿Cuesta lo mismo?</p></div>
+<div class="paso" data-voz="Cada punto de la hoja es una carrera, y su altura es la diferencia entre las dos rutas. Donde no es cero, compras por la ruta barata, vendes por la cara, y en promedio ganas, sin saber nada. Intenta dejar la hoja plana." data-juega><h2>Cada bulto es dinero gratis</h2>
+<p>Cada punto de la hoja es una carrera y su altura es la diferencia entre las dos rutas. Donde no es cero, compras la respuesta por la ruta barata, la vendes por la cara y ganas en promedio, sin saber nada.</p>
+<p>Mueve los puntos de la tarifa y trata de dejar la hoja plana.</p></div>
+<div class="paso" data-voz="Que se aplane sola. En cada paso, la tarifa se mueve tantito hacia donde la hoja queda más plana, igual que aprende una red neuronal. Sale una curva. Nadie le dio la fórmula, y es la entropía."><h2>Que se aplane sola</h2>
+<p>Ahora la tarifa baja por la pendiente, como aprende una red neuronal. En cada paso se mueve tantito hacia donde la hoja queda más plana.</p>
+<p>Sale una curva. <b>Nadie le dio la fórmula</b>, y es la entropía.</p>
+$$u(t)=-t\log_2t-(1-t)\log_2(1-t)$$</div>
+<div class="paso" data-voz="Y no hay otra. Es el teorema de Baudot y Bennequin, y la tesis lo demuestra. La única tarifa que no regala dinero es un múltiplo de la entropía. Lo único que queda por negociar es a cómo el bit." data-juega><h2>No hay otra</h2>
+<p>Es el <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r3.32">teorema de Baudot y Bennequin</a>, el 3.32 de <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=53">la tesis</a>. La única tarifa que no regala dinero es <a href="#tarifa">un múltiplo de la entropía</a>.</p>
+$$H^1(\bS,\cF)\cong\R$$
+<p>Esa $\R$ es un solo número. Lo único que queda por negociar es <b>a cómo el bit</b>. Muévelo y la hoja sigue plana.</p></div>
+<div class="paso" data-voz="Kelly llegó a esta curva preguntando qué tan rápido puede crecer el dinero. La topología llegó preguntando qué no se contradice al dar la vuelta. Voltea una y embona en la otra. Lo que puedes ganar, más lo que no sabes, siempre es un bit."><h2>Dos caminos, la misma curva</h2>
+<p>Kelly llegó a esta curva preguntando qué tan rápido puede crecer el dinero. La topología llegó preguntando qué no se contradice al dar la vuelta.</p>
+<p>Voltea el filo de la sierra y embona en la tarifa. <b>Lo que puedes ganar más lo que no sabes siempre es un bit.</b></p>
+<p class="regla">Un pitazo vale sus bits. No pagues más.</p></div>
+</div></section>
+
+<section class="escena" id="turno" data-figura="turno" style="--muro:var(--noche)">
+<div class="muro"><canvas role="img" aria-label="Tiras de papel que muestran cuánto dinero llevas después de cada pregunta."></canvas>
+<p class="cuenta"><b>\$1,000</b> <span>para empezar</span></p></div>
+<div class="pasos">
+<div class="paso" data-voz="Tu turno. Tienes mil pesos y ocho preguntas de cierto o falso. El precio es parejo, porque no sabe nada. Tú di qué tan seguro estás, y contesta." data-juega><h2>Tu turno</h2>
+<p>Tienes \$1,000 y ocho preguntas. El precio es parejo porque no sabe nada. Mueve la barra a qué tan seguro estás y contesta.</p>
+<div class="tablero">
+<p class="pregunta" aria-live="polite"></p>
+<label class="seguro">Qué tan seguro <input type="range" id="seguro" name="seguro" min="50" max="99" step="1" value="70"><output for="seguro">70 %</output></label>
+<div class="opciones" role="group" aria-label="Tu respuesta"><button type="button" data-dice="1">Cierto</button><button type="button" data-dice="0">Falso</button><button type="button" data-sigue hidden>Siguiente</button></div>
+<p class="dicho" aria-live="polite"></p>
+</div></div>
+<div class="paso" data-voz="Ahora mira qué tan bien te conoces. Tu dinero dice cuántos bits sabías de más, ya descontado lo que te costó pasarte de confiado. Un noventa y nueve por ciento equivocado te deja con dos centavos de cada peso."><h2>Qué tan bien te conoces</h2>
+<p class="balance">Contesta las ocho y aquí sale tu cuenta.</p>
+<p>Tu dinero final es $2$ elevado a los bits que sabías de más, ya descontado lo que cuesta pasarse de confiado. Un 99 % equivocado te deja con 2 centavos de cada peso.</p></div>
+<div class="paso" data-voz="¿Fue ventaja, o fue suerte? Con la moneda del sesenta por ciento hacen falta casi cuatrocientas apuestas para notar la diferencia. Averígualo gratis. En una libreta anota el precio, tu probabilidad, y qué pasó. Si después de unos cientos de renglones la suma no sube, no tienes ventaja."><h2>¿Ventaja o suerte?</h2>
+<p>Lo blanco juega con la moneda de 60 %. Lo rosa cree que la tiene y juega con una pareja. Al principio no se distinguen. Hacen falta <a href="#suerte">unas 390 apuestas</a> para que la ventaja se note sobre la suerte.</p>
+<p>Averígualo gratis. En una libreta anota el precio, tu probabilidad y qué pasó, y ve sumando $\log_2(\Y{q}/\P{r})$ de lo que sí ocurrió. Son las duplicaciones que habrías ganado.</p>
+<p class="regla" style="--fondo:var(--rosa)">Primero en una libreta, luego con dinero.</p></div>
+</div></section>
+
+<section class="escena" id="calle" data-figura="calle" style="--muro:var(--verde)">
+<div class="muro"><canvas role="img" aria-label="Cien monedas en diez filas. Se voltean las que perdieron, desaparecen las que se llevó la comisión y se multiplican las de una deuda. Al final se desdobla un acordeón de papel con ocho reglas."></canvas>
+<p class="cuenta"><b>76</b> <span>de cada 100 fondos perdieron contra el índice</span></p></div>
+<div class="pasos">
+<div class="paso" data-voz="Ahora en la calle. Del otro lado de tu compra hay alguien que estudia ese precio todo el día, y ni así es fácil. En diez años, setenta y seis de cada cien fondos de acciones mexicanas perdieron contra el índice. Y de los que se dedicaron a comprar y vender el mismo día en Brasil, noventa y siete de cada cien perdieron dinero."><h2>Los que más saben ya están ahí</h2>
+<p>Del otro lado de tu compra hay alguien que estudia ese precio todo el día. Y ni así es fácil. En diez años, <a href="https://www.spglobal.com/spdji/es/documents/spiva/spiva-latin-america-mid-year-2026-es.pdf">76 de cada 100 fondos de acciones mexicanas</a> perdieron contra el índice.</p>
+<p>Y de los brasileños que hicieron <i>day trading</i> más de 300 días, <a href="https://ssrn.com/abstract=3423101">97 de cada 100 perdieron dinero</a>.</p>
+<p>Si no puedes decir qué sabes tú que el precio no, tu ventaja es cero.</p></div>
+<div class="paso" data-voz="¿Se puede ganar sin adivinar? Shannon lo contaba en sus clases. Un precio que cada día se duplica o se parte a la mitad no va a ningún lado, y el dinero guardado tampoco. Pero ten mitad y mitad, y empareja cada día. Crece seis por ciento diario, porque vendes cuando subió y compras cuando bajó."><h2>Ganar sin adivinar</h2>
+<p>Shannon lo contaba en sus clases. Un precio que cada día se duplica o se parte a la mitad no va a ningún lado. El dinero guardado tampoco.</p>
+<p>Ten mitad y mitad, y <b>empareja cada día</b>. <a href="#empareja">Crece 6 % diario</a> sin adivinar nada, porque vendes cuando subió y compras cuando bajó.</p>
+<p class="aparte">Es un ejemplo exagerado. Con una acción que se mueve 20 % al año el empujón es de medio punto anual, antes de comisiones.</p></div>
+<div class="paso" data-voz="Lo que pagas también crece. Una comisión de dos por ciento al año no suena a mucho. En treinta años se lleva cuarenta y cinco de cada cien pesos que ibas a tener."><h2>Lo que pagas también crece</h2>
+<p>Una comisión de 2 % al año no suena a mucho. En 30 años se lleva <b>45 de cada \$100</b> que ibas a tener.</p>
+<p>No importa cuánto suba el mercado. La comisión resta duplicaciones igual que una mala apuesta, y esa sí es segura.</p></div>
+<div class="paso" data-voz="La jugada más segura. En México, quien no paga completa su tarjeta debe, en promedio, a treinta y siete por ciento al año. Si nadie la paga, esa deuda se duplica en unos dos años. Pagarla es ganar ese treinta y siete por ciento, sin riesgo."><h2>La jugada más segura</h2>
+<p>En México, quien no paga completa su tarjeta debe en promedio a <a href="https://gaceta.diputados.gob.mx/PDF/66/2026/sep/Banxico-20260914.pdf">36.9 % anual</a>, y a 51.5 % si no cuentas las promociones. Si nadie la paga, esa deuda se duplica en unos dos años.</p>
+<p>Pagarla es ganar 36.9 %, <b>sin riesgo y sin saber nada</b>. Es muy difícil encontrar una apuesta mejor.</p>
+<p class="aparte">¿Y el Melate? Aunque el premio mayor llegara a \$600 millones, sin repartirlo y sin impuestos, un boleto de \$15 <a href="#numeros">solo le conviene</a> a quien ya tiene más de \$1,200 millones.</p></div>
+<div class="paso" data-voz="Y aquí está el acordeón, con todo lo que hay que llevarse. Dóblalo, y guárdalo en la cartera."><h2>El acordeón</h2>
+<ol class="acordeon"><li>Antes que nada, paga la tarjeta.</li><li>¿Qué sabes tú que el precio no? Si no puedes decirlo, no juegues.</li><li>A lo que sabes, réstale la comisión.</li><li>Ponlo a prueba en una libreta, sin dinero.</li><li>Apuesta la mitad de lo que diga la fórmula.</li><li>Cuenta duplicaciones, no promedios.</li><li>Reinvierte, reparte y empareja.</li><li>Un pitazo vale sus bits. No pagues más.</li></ol>
+<p class="aparte">Esto es matemática, no asesoría financiera. Con tu dinero decides tú.</p></div>
+</div></section>
+<section class="tesis" id="tesis" data-figura="hojas" data-voz="Todo empezó con una tesis. Son ochenta y tres hojas, y ya están en español. Cada tira es una de ellas, tan alta como lo que trae escrito. Las numeradas son las que usaste aquí. Escoge una, y empieza por ahí.">
+<div class="lado"><h2>Todo empezó con una tesis</h2>
+<p>Es «Topología de la Información mediante la cohomología de los Topos», de Alexandre Bestandji. Cada tira es una de sus 83 hojas, tan alta como lo que trae escrito. Las doradas son las que usaste aquí.</p>
+<p class="puertas"><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf">Leer la tesis en español</a><a href="https://navanibautista.github.io/Topologia-de-la-informacion/">Tomar el curso</a></p></div>
+<div class="hojas" aria-hidden="true"></div>
+<p class="cual" aria-hidden="true">Toca una hoja y se abre en esa página.</p>
+<ol class="rutas">
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=5"><b>Dinero gratis</b> <span>Qué mide la cohomología, contado casi sin fórmulas.</span> <em>Página 4</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=25"><b>Lo que vale un pitazo</b> <span>Alice esconde un escarabajo, Bob pregunta y nace el bit.</span> <em>Página 24</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=27"><b>Gana el menos equivocado</b> <span>La divergencia, que dice qué tan lejos queda una opinión.</span> <em>Página 26</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=31"><b>La hoja que se aplana</b> <span>La ecuación fundamental de la información y sus soluciones.</span> <em>Página 30</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=49"><b>En el orden que quieras</b> <span>La ecuación de 1-cociclo, la (141).</span> <em>Página 48</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=53"><b>No hay otra tarifa</b> <span>El teorema 3.32, con su demostración.</span> <em>Página 52</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=62"><b>El mercado que cierra</b> <span>La entropía cuántica como coborde.</span> <em>Página 61</em></a></li>
+<li><a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=78"><b>El móvil de papel</b> <span>Preguntas que dependen de la respuesta anterior.</span> <em>Página 77</em></a></li>
+</ol>
+</section>
+<section class="codigo" id="codigo">
+<div><h2>Todo cabe en 38 renglones</h2>
+<p>Cuánto apostar con comisión y sin ella, qué tan rápido crece el dinero y la tarifa que no regala nada, en Python.</p>
+<p>La simulación da 0.0291 duplicaciones por jugada y la fórmula, 0.0290. La tarifa queda a menos de 0.003 de la entropía, y en su cuenta no hay ningún logaritmo. Está en <a href="https://github.com/NavaniBautista/Topologia-de-la-informacion/blob/main/docs/plata/python/plata.py">python/plata.py</a>.</p></div>
+<pre tabindex="0" aria-label="Código en Python"><code><codigo python/plata.py></codigo></code></pre>
+</section>
+
+<section class="rigor" id="rigor">
+<h2>Con todo rigor</h2>
+<p class="entrada">Aquí está cada afirmación, con sus hipótesis y su demostración. Lo que viene de la tesis lleva su número, su página en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf">edición en español</a> y una liga al <a href="https://navanibautista.github.io/Topologia-de-la-informacion/">curso de Topología de la Información</a>.</p>
+<p class="entrada">Hay una cantidad finita de resultados. $\X{p_i}$ es la probabilidad verdadera del resultado $i$, $\P{r_i}$ es lo que cuesta el boleto que paga \$1 si sale $i$, y $\Y{q_i}$ es lo que tú crees. Sin comisión, los precios son positivos y suman 1. Los logaritmos son base 2.</p>
+<div class="dos">
+
+<div id="crecer"><h3>Lo que crece tu dinero</h3>
+<p>En cada jugada pones la fracción $f_i$ en el resultado $i$, que paga $o_i$ por peso, y guardas $f_0$. Si las jugadas son independientes, con probabilidad 1</p>
+$$\frac1n\log_2\frac{W_n}{W_0}\longrightarrow G(f)=\sum_i\X{p_i}\log_2(f_0+f_io_i).$$
+<p>Si $G$ es negativo, tu dinero se va a cero aunque el promedio $\mathbb E[W_n]$ crezca.</p>
+<details><summary>Demostración</summary>
+<p>El dinero después de $n$ jugadas es $W_0$ por un producto de factores $f_0+f_io_i$. El logaritmo lo vuelve una suma de variables independientes, con la misma ley y con media $G(f)$. Es la ley fuerte de los grandes números. Si uno de los factores posibles es 0, tarde o temprano sale, y $G=-\infty$.</p>
+<p class="fin">El promedio también se multiplica, $\mathbb E[W_n]=W_0\big(\sum_i\X{p_i}(f_0+f_io_i)\big)^n$. En el volado de la página el promedio crece $1.05^{100}=131.5$ veces y $G=\tfrac12\log_2 0.9=-0.076$.</p></details></div>
+
+<div id="opinion"><h3>Gana el menos equivocado</h3>
+<p>Con precios sin comisión, quien reparte todo como cree crece a razón de</p>
+$$D(\X p\,\Vert\,\P r)-D(\X p\,\Vert\,\Y q),$$
+<p>donde</p>
+$$D(a\,\Vert\,b)=\sum_i a_i\log_2\frac{a_i}{b_i}.$$
+<p>El máximo entre todas las estrategias está en $\Y q=\X p$. Guardar una parte no ayuda. $D$ es la divergencia de Kullback y Leibler, en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=27">página 26</a> de la tesis.</p>
+<details><summary>Demostración</summary>
+<p>Quien pone $\Y{q_i}$ en un boleto de precio $\P{r_i}$ multiplica su dinero por $\Y{q_i}/\P{r_i}$. Su crecimiento es $\sum_i\X{p_i}\log_2(\Y{q_i}/\P{r_i})$, y al sumar y restar $\sum_i\X{p_i}\log_2\X{p_i}$ sale la fórmula.</p>
+<p>Como $\ln x\le x-1$, con igualdad solo en $x=1$,</p>
+$$\begin{aligned}-D(\X p\,\Vert\,\Y q)\,\ln2&=\sum_{\X{p_i}>0}\X{p_i}\ln\frac{\Y{q_i}}{\X{p_i}}\\&\le\sum_{\X{p_i}>0}\Y{q_i}-1\ \le\ 0.\end{aligned}$$
+<p>Hay igualdad solo si $\Y q=\X p$.</p>
+<p>Guardar $f_0$ equivale a repartirlo según el precio, porque $f_0+f_i/\P{r_i}=(f_i+f_0\P{r_i})/\P{r_i}$. Toda estrategia es entonces alguna opinión $\Y q$.</p>
+<p class="fin">En las ocho preguntas cada boleto cuesta 50 centavos. Por eso lo que más te conviene es decir qué tan seguro estás de veras.</p></details></div>
+
+<div id="cima"><h3>La cima de la loma</h3>
+<p>Una moneda que cae águila con probabilidad $\X p\ge\tfrac12$ y paga al parejo se apuesta mejor con $f^*=2\X p-1$, y ahí $g(f^*)=1-H(\X p)$. Por eso lo que ganas más lo que no sabes suma un bit.</p>
+<p>Con media apuesta y poca ventaja se conservan tres cuartas partes del crecimiento.</p>
+<details><summary>Demostración</summary>
+<p>$g$ es cóncava y $g'(f)\ln2=\frac{\X p}{1+f}-\frac{1-\X p}{1-f}$ se anula en $2\X p-1$. Ahí $1+f=2\X p$ y $1-f=2(1-\X p)$, así que $g=1+\X p\log_2\X p+(1-\X p)\log_2(1-\X p)$.</p>
+<p>Escribe $\varepsilon=2\X p-1$. Al desarrollar los logaritmos,</p>
+$$g(c\,\varepsilon)=\frac{\varepsilon^2}{2\ln2}\,(2c-c^2)+O(\varepsilon^4).$$
+<p class="fin">Con $c=\tfrac12$ quedan $\tfrac34$ del máximo, y con $c=2$ no queda nada. En la moneda de 60 % los valores exactos son 74.7 % y $f=0.389$.</p></details></div>
+
+<div id="susto"><h3>Qué tan hondo te puedes hundir</h3>
+<p>Si sabes la verdad y la apuestas, la probabilidad de que tu dinero caiga alguna vez a la fracción $x$ de lo que tenías es a lo mucho $x$. Con la moneda de 60 % y media apuesta es a lo mucho $x^{3.03}$.</p>
+<details><summary>Demostración</summary>
+<p>Con $\Y q=\X p$, el cociente $W_0/W_n$ se multiplica en cada jugada por $\P{r_i}/\X{p_i}$, que en promedio vale $\sum_{\X{p_i}>0}\P{r_i}\le1$. Es una supermartingala positiva que empieza en 1. La desigualdad de Ville dice que llega alguna vez a $1/x$ con probabilidad a lo mucho $x$.</p>
+<p class="fin">Si $B_i$ es el factor de cada resultado y $\theta\gt0$ cumple $\sum_i\X{p_i}B_i^{-\theta}=1$, el mismo argumento con $(W_0/W_n)^\theta$ da $x^\theta$. Con $f=0.1$ sale $\theta=3.03$, y $2^{-3.03}$ es menos de un octavo.</p></details></div>
+
+<div id="nadie"><h3>A la larga nadie le gana</h3>
+<p>Sea $W_n^*$ el dinero de quien apuesta la verdad. Cualquier otra estrategia que empiece con lo mismo, aunque cambie según lo que va pasando, cumple $\mathbb E[W_n/W_n^*]\le1$. La probabilidad de que le lleve $c$ veces de ventaja es a lo mucho $1/c$.</p>
+<details><summary>Demostración</summary>
+<p>Dado lo que ya pasó, el cociente se multiplica en promedio por</p>
+$$\sum_{\X{p_i}>0}\X{p_i}\,\frac{f_0+f_i/\P{r_i}}{\X{p_i}/\P{r_i}}=\sum_{\X{p_i}>0}\big(f_0\,\P{r_i}+f_i\big)\le1.$$
+<p class="fin">Lo segundo es la desigualdad de Markov. Con $c=n^2$ y el lema de Borel y Cantelli, la ventaja en duplicaciones por jugada se va a cero con probabilidad 1.</p></details></div>
+
+<div id="casa"><h3>Cuándo no jugar</h3>
+<p>Con una comisión $c$ cada boleto paga $o_i=(1-c)/\P{r_i}$. Lo mejor es no jugar exactamente cuando $\X{p_i}\,o_i\le1$ para todo $i$. Esa es la zona blanca del triángulo.</p>
+<p>Si sí conviene, ordena los boletos de mayor a menor $\X{p_i}\,o_i$ y mételos mientras ese número pase de lo que guardas. Con los que entraron, que forman $S$,</p>
+$$f_0=\frac{1-\sum_S\X{p_i}}{1-\sum_S1/o_i},\qquad f_i=\X{p_i}-\frac{f_0}{o_i}\quad(i\in S).$$
+<details><summary>Demostración</summary>
+<p>Si $\X{p_i}\,o_i\gt f_0$, meter ese boleto baja $f_0$, así que los que ya estaban se quedan. Todas las fracciones salen positivas y suman 1.</p>
+<p class="fin">$G$ es cóncava, y entonces bastan las condiciones de Karush, Kuhn y Tucker. Piden $\X{p_i}\,o_i/(f_0+f_io_i)\le1$, con igualdad donde se apuesta, y $\sum_j\X{p_j}/(f_0+f_jo_j)\le1$, con igualdad si $f_0\gt0$. En $S$ se cumple $f_0+f_io_i=\X{p_i}\,o_i$. Fuera de $S$, $\X{p_i}\,o_i\le f_0$, que es donde se detuvo la cuenta. Con $f_0\gt0$ la suma vale $\sum_S1/o_i+(1-\sum_S\X{p_i})/f_0=1$ por la definición de $f_0$, y con $f_0=0$ vale $\sum_S1/o_i\le1$.</p></details></div>
+
+<div id="arbitraje"><h3>El dinero gratis es una clase</h3>
+<p>Las monedas son los vértices de una gráfica conexa y los cambios, sus aristas. $\omega_{ab}$ es el logaritmo de cuántas unidades de $b$ te dan por una de $a$, con $\omega_{ba}=-\omega_{ab}$. Existe una vuelta que gana si y solo si la clase de $\omega$ no es cero en</p>
+$$H^1=C^1/dC^0,\qquad(dv)_{ab}=v_b-v_a.$$
+<p>Con $V$ monedas y $E$ cambios, $\dim H^1=E-V+1$. En el triángulo es 1, y la clase es un solo número, $\log_2(21/20.70)$. En el curso está <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#fig-cycle">la misma figura</a>, con ángulos en lugar de monedas.</p>
+<details><summary>Demostración, también con comisión</summary>
+<p>Alrededor de una vuelta la suma de $dv$ es 0. Al revés, si todas las vueltas suman 0, fija una moneda, define $v_b$ como la suma de $\omega$ por cualquier camino hasta $b$, y $\omega=dv$. Si alguna vuelta suma distinto de 0, esa vuelta o su reversa gana. El núcleo de $d$ son las constantes, así que $dC^0$ tiene dimensión $V-1$.</p>
+<p>Con comisión $c$ por cambio, pon $\kappa=-\log_2(1-c)$. Ninguna vuelta gana si y solo si hay alturas $v$ con $|\omega_{ab}-(v_b-v_a)|\le\kappa$ en todos los cambios. Una dirección es sumar. Para la otra, dale a cada cambio el costo $\kappa-\omega_{ab}$. No hay vueltas de costo negativo, así que existe un costo mínimo $m_b$ desde una moneda fija, y $v=-m$ sirve.</p>
+<p class="fin">En la figura cada torre mide sus monedas en unidades escogidas para que quepa. Cambiar de unidad le suma una constante a esa torre, y eso es justo un coborde.</p></details></div>
+
+<div id="pitazo"><h3>Lo que vale un pitazo</h3>
+<p>Ves una señal $Y$ antes de apostar sobre $X$, con precios sin comisión. Tu crecimiento sube exactamente</p>
+$$I(X;Y)=H(X)-H(X\mid Y),$$
+<p>sin importar cuáles sean los precios. Si la señal te dice el resultado, son los $H(X)$ bits completos. $I$ es la información mutua, en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=28">página 27</a>.</p>
+<details><summary>Demostración</summary>
+<p>Con la señal $y$ lo mejor es repartir según $\X p(\cdot\mid y)$ y creces $D(\X p(\cdot\mid y)\Vert\P r)$. En promedio,</p>
+$$\begin{aligned}&\sum_{x,y}\X p(x,y)\log_2\frac{\X p(x\mid y)}{\P r(x)}-\sum_x\X p(x)\log_2\frac{\X p(x)}{\P r(x)}\\&\quad=\sum_{x,y}\X p(x,y)\log_2\frac{\X p(x\mid y)}{\X p(x)}.\end{aligned}$$
+<p class="fin">Los precios se cancelan y queda la información mutua. Es el resultado de <a href="https://homepage.sns.it/marmi/esameIUE/kelly.pdf">Kelly, 1956</a>.</p></details></div>
+
+<div id="cociclo"><h3>Reinvertir es la ecuación de cociclo</h3>
+<p>Escribe $X\cdot F[Y]$ para el promedio de $F[Y]$ cuando ya se sabe $X$. La entropía cumple la ecuación (141) de la tesis, en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=49">página 48</a>,</p>
+$$F[XY]=F[X]+X\cdot F[Y],$$
+<p>y lo que creces contra un precio, $D(\X p\Vert\P r)$, también. Es la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r3.29">proposición 3.29</a>. Con preguntas que dependen de la respuesta anterior es la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r4.17">aditividad fuerte</a> (276), en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=78">página 77</a>, que es el móvil de papel.</p>
+<details><summary>Demostración</summary>
+<p>Si primero apuestas a $X$ y con lo que quede a $Y$, tu dinero se multiplica por</p>
+$$\frac{\Y q(x)}{\P r(x)}\cdot\frac{\Y q(y\mid x)}{\P r(y\mid x)}=\frac{\Y q(x,y)}{\P r(x,y)}.$$
+<p class="fin">Es lo mismo que apostarle al par de un jalón, resultado por resultado. Toma logaritmos y promedia con $\X p$. Con $\Y q=\X p$ sale la igualdad para $D$, y con $\P r=1$ en todo sale, cambiada de signo, la de $H$.</p></details></div>
+
+<div id="tarifa"><h3>La tarifa que no regala dinero</h3>
+<p>Una tarifa le pone precio $F[X]$ a la respuesta de cada pregunta $X$, y ese precio depende solo de las probabilidades de sus respuestas. No regala dinero en promedio si preguntar en un orden cuesta lo mismo que en el otro,</p>
+$$\begin{aligned}F[X]+X\cdot F[Y]&=F[XY]\\&=F[Y]+Y\cdot F[X].\end{aligned}$$
+<p>Eso es un 1-cociclo de la estructura de información. El <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r3.32">teorema 3.32</a>, de Baudot y Bennequin, en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=53">página 52</a>, dice que si la tarifa es medible y toda pregunta no trivial sale de un producto no degenerado, entonces $F=\lambda H$ en cada componente conexa. $\lambda$ es a cómo el bit. Leerlo como una tarifa sin arbitraje es de esta página.</p>
+<details><summary>Por qué un hueco es dinero gratis</summary>
+<p class="fin">Si para alguna ley una ruta cuesta $\Delta$ menos que la otra, compras $n$ respuestas independientes por la barata y las vendes por la cara. Ganas $\Delta$ por respuesta en promedio, y por la ley de los grandes números tu ganancia entre $n$ se acerca a $\Delta$ con probabilidad 1.</p></details>
+<details><summary>Demostración completa para tres caballos y tarifa continua</summary>
+<p>Sea $u(t)$ lo que cuesta saber cómo cayó una moneda cargada en $t$. Supón que $u$ es continua, que $u(0)=u(1)=0$, porque lo que ya sabes no se paga, y que las dos rutas cuestan lo mismo,</p>
+$$\begin{aligned}u(x)&+(1-x)\,u\Big(\frac{y}{1-x}\Big)\\&=u(y)+(1-y)\,u\Big(\frac{x}{1-y}\Big).\quad(*)\end{aligned}$$
+<p>Entonces $u=\lambda H$, con $\lambda=u(\tfrac12)$.</p>
+<p><b>El orden no importa.</b> Con $y=1-x$ sale $u(x)=u(1-x)$. Sea $F(p_1,\dots,p_n)$ lo que cuesta preguntar uno por uno, es decir $F(1)=0$ y</p>
+$$\begin{aligned}F(p_1,&\dots,p_n)=u(p_1)\\&+(1-p_1)\,F\Big(\frac{p_2}{1-p_1},\dots,\frac{p_n}{1-p_1}\Big).\end{aligned}$$
+<p>La igualdad $(*)$ deja intercambiar dos vecinos, así que $F$ no depende del orden.</p>
+<p><b>Se puede agrupar.</b> Si $s=p_1+\dots+p_a$, entonces</p>
+$$\begin{aligned}F(p)=u(s)&+s\,F\Big(\frac{p_1}s,\dots,\frac{p_a}s\Big)\\&+(1-s)\,F\Big(\frac{p_{a+1}}{1-s},\dots,\frac{p_n}{1-s}\Big).\end{aligned}$$
+<p>Sale por inducción en $a$. El paso es $(*)$ con $x=p_1$, $y=1-s$ y la simetría, que da</p>
+$$u(p_1)+(1-p_1)\,u\Big(\frac{s-p_1}{1-p_1}\Big)=u(s)+s\,u\Big(\frac{p_1}s\Big).$$
+<p><b>Caballos parejos.</b> Sea $A(n)=F(\tfrac1n,\dots,\tfrac1n)$. Agrupar da $A(mn)=A(m)+A(n)$. Separar a uno da $n\,A(n)=n\,u(\tfrac1n)+(n-1)\,A(n-1)$, y al sumar, $A(n)/n=\frac1{n^2}\sum_{k=2}^n k\,u(\tfrac1k)$. Como $u(\tfrac1k)\to0$, también $A(n)/n\to0$, y de ahí $A(n+1)-A(n)\to0$.</p>
+<p><b>Solo queda el logaritmo.</b> Fija $N\ge2$ y resta el múltiplo de $\log_2n$ que iguala a $A$ en $N$. La diferencia $\ell$ cumple $\ell(mn)=\ell(m)+\ell(n)$, $\ell(n+1)-\ell(n)\to0$ y $\ell(N)=0$. Divide $n$ entre $N$, con cociente $n_1$. Entonces $\ell(n)-\ell(n_1)=\ell(n)-\ell(Nn_1)\to0$, y repetirlo unas $\log_Nn$ veces da $\ell(n)/\log_2n\to0$. Pero $\ell(n)=\ell(n^k)/k$ para todo $k$, así que $\ell(n)=0$. Luego $A(n)=\lambda\log_2n$ con $\lambda=A(2)=u(\tfrac12)$.</p>
+<p><b>Todas las monedas.</b> Agrupa $N$ caballos parejos en $a$ y $N-a$. Queda</p>
+$$\begin{aligned}u(\tfrac aN)&=\lambda\big(\log_2N-\tfrac aN\log_2a\\&\qquad-\tfrac{N-a}N\log_2(N-a)\big)=\lambda H(\tfrac aN),\end{aligned}$$
+<p>y la continuidad llena los irracionales.</p>
+<p class="fin">Si $u$ solo es medible el resultado sigue siendo cierto. Es la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r2.18">ecuación fundamental de la información</a>, en la <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=31">página 30</a>, y de ahí se pasa al teorema 3.32.</p></details></div>
+
+<div id="primos"><h3>Sin regularidad hay una tarifa por cada primo</h3>
+<p>Eso de medible no es un adorno. Con probabilidades racionales, sea $v_2(t)$ el exponente del 2 en $t$, como en $v_2(\tfrac34)=-2$. La tarifa</p>
+$$u(t)=-t\,v_2(t)-(1-t)\,v_2(1-t)$$
+<p>tampoco regala dinero. Cobra \$1 por una moneda pareja y <b>te paga 67 centavos</b> por escuchar cómo cayó una cargada en $\tfrac13$.</p>
+<details><summary>Demostración</summary>
+<p>La regla de la cadena solo usa que $\log_2(ab)=\log_2a+\log_2b$, y $v_2$ también lo cumple. Además $u(\tfrac12)=1$ y $u(\tfrac13)=-\tfrac23v_2(\tfrac23)=-\tfrac23$, así que no es múltiplo de $H$. Con otro primo sale otra.</p>
+<p class="fin">Con el axioma de elección se extiende a todas las probabilidades. La extensión no es medible, porque si lo fuera sería $\lambda H$.</p></details></div>
+
+<div id="cuantico"><h3>El caso cuántico da la vuelta</h3>
+<p>En la tesis, cuando los estados son cuánticos, la entropía de los pesos sí es un coborde, $\widetilde H=\partial(-S)$, donde $S$ es la entropía de von Neumann (<a href="https://navanibautista.github.io/Topologia-de-la-informacion/#r3.50">3.50 en el curso</a>, <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf#page=62">página 61</a> de la tesis).</p>
+<p>Es como un mercado que cierra. Cada estado tiene su altura, y toda la información es una resta de alturas.</p></div>
+
+<div id="empareja"><h3>Emparejar</h3>
+<p>Repartir en proporciones fijas $w_j$ y emparejar crece por lo menos lo que el promedio de los crecimientos,</p>
+$$\mathbb E\log_2\sum_jw_jR_j\ \ge\ \sum_jw_j\,\mathbb E\log_2R_j.$$
+<p>En el juego de Shannon la derecha es 0 y la izquierda, $\tfrac12\log_2\tfrac98=0.085$, o sea 6.07 % diario. Con una acción de volatilidad anual $\sigma$, a mitad y mitad con dinero, el empujón es $\sigma^2/8$. Con 20 % da 0.5 % al año.</p>
+<details><summary>Demostración</summary>
+<p class="fin">Es la desigualdad de Jensen, porque el logaritmo es cóncavo. Hay igualdad solo si todos los que tienen peso rinden igual entre sí en cada jugada. En el juego, $R$ vale 2 o $\tfrac12$, y mitad y mitad da $\tfrac32$ o $\tfrac34$. Para la acción se usa el modelo log-normal con emparejamiento continuo, donde el término es $\tfrac12w(1-w)\sigma^2$.</p></details></div>
+
+<div id="suerte"><h3>Por qué 390 apuestas</h3>
+<p>Con la moneda de 60 % cada apuesta de 20 % suma en promedio 0.02905 duplicaciones, con desviación estándar 0.2866. Lo acumulado pasa de dos desviaciones cuando $n\ge4\cdot0.2866^2/0.02905^2=389.3$.</p>
+<p>Con poca ventaja hacen falta alrededor de $16/f^{*2}$ apuestas. Con la mitad de la ventaja, cuatro veces más.</p></div>
+
+<div id="numeros"><h3>Las cuentas de la calle</h3>
+<p>La comisión deja $0.98^{30}=0.545$. La deuda se duplica en $\ln2/\ln1.369=2.2$ años si los intereses se suman cada año, y en 1.9 si se suman cada mes.</p>
+<p>Un boleto de \$15, con un solo premio $J$ y probabilidad $\pi=1/32{,}468{,}436$, le conviene a quien tiene $W$ si $\pi\ln\big(1+\tfrac{J-15}W\big)+(1-\pi)\ln\big(1-\tfrac{15}W\big)\gt0$. Con $J$ de 600 millones, eso pide $W$ de más de 1,206 millones.</p></div>
+
+<div id="limites"><h3>Lo que aquí está simplificado</h3>
+<p>Las jugadas son independientes, conoces $\X p$, tu apuesta no mueve el precio y puedes apostar cualquier fracción. En la calle nada de eso se cumple del todo, y por eso la regla es apostar la mitad.</p>
+<p>Crecer lo más rápido posible tampoco es la única meta razonable. A quien le pesen más los sustos le conviene apostar menos.</p></div>
+
+</div></section>
+</main>
+<footer><p><b>NeoCats</b></p>
+<p>La base es la tesis de maestría de Alexandre Bestandji, <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf">«Topología de la Información mediante la cohomología de los Topos»</a>, dirigida por Daniel Bennequin en Sorbonne Université, curso 2024–2025, y traducida por NeoCats. El curso completo está en <a href="https://navanibautista.github.io/Topologia-de-la-informacion/">Topología de la Información</a>, y las figuras son de la misma familia que las de <a href="https://navanibautista.github.io/Red-neuronal/">la red neuronal</a>.</p>
+<p>La voz la genera una máquina, con Supertonic 3. Esto es matemática, no asesoría financiera.</p></footer>
+<script defer src="./js/papel.js"></script>
+<script defer src="./js/portada.js"></script>
+<script defer src="./js/volado.js"></script>
+<script defer src="./js/loma.js"></script>
+<script defer src="./js/mapa.js"></script>
+<script defer src="./js/vuelta.js"></script>
+<script defer src="./js/cadena.js"></script>
+<script defer src="./js/unica.js"></script>
+<script defer src="./js/turno.js"></script>
+<script defer src="./js/calle.js"></script>
+<script defer src="./js/hojas.js"></script>
+<script defer src="./js/pagina.js"></script>
+<script defer src="./js/voz.js"></script>
+</body>
+</html>

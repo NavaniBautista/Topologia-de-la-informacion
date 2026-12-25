@@ -1,0 +1,189 @@
+/* Papel de china y monedas de plata. Muros de un solo color, hojas blancas con sombra dura y letras recortadas.
+   Cada escena tiene su muro. El texto va siempre sobre papel. Es la misma familia de la página Red-neuronal. */
+@font-face{font-family:Corte;src:url(fonts/saira-stencil.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ color-scheme:light;
+ --rosa:#e4007c;--azul:#1a56d6;--oro:#ffb000;--jaca:#7a4fc9;--turq:#00a3a1;--rojo:#e5322d;--verde:#157f3b;--noche:#20103a;
+ --papel:#fff;--tinta:#20103a;--suave:#5d5076;--raya:#ddd3ea;--tenue:#f5f0fb;
+ --x:#1448b8;--p:#8a5a00;--y:#c2006a;--z:#00706f;
+ --titulo:Corte,"Arial Black",sans-serif;--texto:Archivo,"Helvetica Neue",Arial,sans-serif
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--papel:#170b2b;--tinta:#f6f0ff;--suave:#bdaed6;--raya:#3b2a59;--tenue:#24143f;--x:#8fb2ff;--p:#ffc64d;--y:#ff7dbd;--z:#5fdcd8}}
+:root[data-theme=dark]{color-scheme:dark;--papel:#170b2b;--tinta:#f6f0ff;--suave:#bdaed6;--raya:#3b2a59;--tenue:#24143f;--x:#8fb2ff;--p:#ffc64d;--y:#ff7dbd;--z:#5fdcd8}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:4.5rem}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 1.1875rem/1.56 var(--texto);overflow-x:clip}
+h1,h2,h3,h4,p,figure,ol,ul{margin:0;padding:0}
+h1,h2,h3{font-family:var(--titulo);font-weight:400;line-height:1.02;text-wrap:balance}
+p{text-wrap:pretty}
+a{color:var(--x);text-underline-offset:3px;text-decoration-thickness:1px}
+b,strong{font-weight:680}
+button,input,select{font:inherit;color:inherit}
+canvas{display:block;width:100%;height:100%;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.tX{color:var(--x)}.tP{color:var(--p)}.tY{color:var(--y)}.tZ{color:var(--z)}
+.junto{white-space:nowrap}
+.formula{margin:.5rem 0;overflow-x:auto;overflow-y:hidden;font-size:1.06em;text-align:left;padding:.1rem 0}
+.katex-display{margin:0;text-align:left}.katex-display>.katex{text-align:left}
+
+/* La barra de arriba */
+.barra{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:1.4rem;height:3.5rem;padding:0 max(1.25rem,env(safe-area-inset-right,0px)) 0 max(1.25rem,env(safe-area-inset-left,0px));background:var(--papel);border-bottom:1px solid var(--raya);font-size:1rem}
+.barra>a:first-child{flex:none;font-family:var(--titulo);font-size:1.12rem;color:var(--tinta);text-decoration:none;white-space:nowrap}
+.barra nav{display:flex;gap:.1rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.barra nav a{flex:none;display:flex;align-items:center;height:3.5rem;padding:0 .62rem;color:var(--suave);text-decoration:none;border-bottom:4px solid transparent}
+.barra nav a:hover{color:var(--tinta)}
+.barra nav a[aria-current]{color:var(--tinta);border-color:var(--c)}
+.oir{flex:none;display:flex;align-items:center;gap:.55rem;min-height:2.5rem;padding:0 1rem;border:0;background:var(--tinta);color:var(--papel);font-size:1rem;font-weight:560;cursor:pointer}
+.oir:hover{background:var(--rosa);color:#fff}
+.oir i{width:.85rem;height:.95rem;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+.oir[aria-pressed=true] i{clip-path:polygon(0 0,36% 0,36% 100%,64% 100%,64% 0,100% 0,100% 100%,0 100%)}
+
+/* La portada: cien tiras de papel que crecen o se hunden con cada volado. La hoja del título queda donde se arruinan. */
+.portada{position:relative;min-height:calc(100vh - 3.5rem);min-height:calc(100svh - 3.5rem);display:flex;align-items:center;justify-content:flex-end;padding:clamp(1.2rem,3.4vw,3rem);padding-bottom:4.4rem;color:var(--tinta)}
+.portada .cielo{position:absolute;inset:0;background:var(--noche)}
+.ficha{position:relative;width:min(34rem,44vw);padding:clamp(1.3rem,2.2vw,2.1rem);background:var(--papel);box-shadow:12px 14px 0 rgba(0,0,0,.42)}
+h1{font-size:clamp(2.3rem,4vw,3.6rem);line-height:.98;margin-bottom:.9rem}
+.cabeza p{font-size:1.1875rem}
+.apuesta{display:grid;gap:.75rem;margin-top:1.15rem;padding-top:1.1rem;border-top:3px solid var(--tinta)}
+.apuesta p{font-size:1rem;line-height:1.45;color:var(--suave)}
+.cuanto{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2rem;align-items:center;gap:.8rem;font-size:1rem;font-weight:560}
+.cuanto input[type=range]{width:100%}.cuanto output{text-align:right;font-variant-numeric:tabular-nums}
+.traes{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;font-size:1rem;color:var(--suave)}
+.traes b{font:400 clamp(1.9rem,3vw,2.6rem)/1 var(--titulo);color:var(--tinta);font-variant-numeric:tabular-nums;white-space:nowrap}
+.botones{display:flex;flex-wrap:wrap;gap:.6rem}
+.botones button{min-height:2.75rem;padding:0 1rem;background:var(--tinta);color:var(--papel);border:2px solid var(--tinta);font-size:1rem;font-weight:560;cursor:pointer}
+.botones button+button{background:none;color:var(--tinta)}
+.botones button:hover,.botones button+button:hover{background:var(--rosa);border-color:var(--rosa);color:#fff}
+
+/* Una escena: el muro se queda quieto y los pasos van pasando */
+.escena{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--papel)}
+.muro{grid-area:1/2;position:sticky;top:3.5rem;height:calc(100vh - 3.5rem);height:calc(100svh - 3.5rem);background:var(--muro);color:var(--sobre,#fff);overflow:hidden}
+.pasos{grid-area:1/1;padding:0 clamp(1.25rem,4vw,4.5rem)}
+.paso{min-height:92vh;min-height:92svh;display:flex;flex-direction:column;justify-content:center;gap:1.05rem;padding:3rem 0;max-width:33rem;margin-left:auto}
+.paso h2{font-size:clamp(2rem,3.4vw,3.05rem);margin-bottom:.35rem}
+.paso .aparte{color:var(--suave);font-size:1.0625rem}
+.regla{position:relative;margin-top:.5rem;padding:.7rem 1rem .75rem;background:var(--fondo,var(--muro));color:var(--sobre,#fff);font-weight:620;line-height:1.35}
+
+/* Lo que va encima del muro */
+.cuenta{position:absolute;left:1.6rem;top:1.3rem;max-width:calc(100% - 3.2rem);pointer-events:none;font-size:1.0625rem;font-weight:560;line-height:1.2;display:flex;align-items:baseline;gap:.55rem}
+.cuenta b{font:400 clamp(2.6rem,5vw,4.4rem)/1 var(--titulo);font-variant-numeric:tabular-nums;white-space:nowrap;flex:none}
+.mando{position:absolute;left:0;right:0;bottom:1.4rem;display:flex;flex-wrap:wrap;justify-content:center;gap:.7rem;padding:0 1.2rem;pointer-events:none}
+.mando>*{pointer-events:auto}
+.tira{display:flex;align-items:center;gap:.8rem;min-height:3rem;padding:.35rem 1.1rem;background:var(--papel);color:var(--tinta);font-size:1rem;font-weight:540}
+.tira output{min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+button.tira{border:0;cursor:pointer}
+button.tira:hover,button.tira[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(7rem,17vw,13rem);height:2.6rem;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor}
+input[type=range]::-moz-range-track{height:4px;background:currentColor}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--muro,var(--oro));border:3px solid var(--tinta)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:22px;height:22px;border-radius:50%;background:var(--muro,var(--oro));border:3px solid var(--tinta)}
+
+/* Donde la figura llena el muro, la cuenta va en su papelito. */
+.clara .cuenta{left:0;top:1.2rem;max-width:min(31rem,calc(100% - 1.4rem));padding:.55rem 1.1rem .5rem 1.6rem;background:#fff;color:#20103a;box-shadow:6px 7px 0 rgba(32,16,58,.3)}
+.clara .cuenta b{font-size:clamp(2.1rem,3.6vw,3.1rem)}
+
+/* El juego de las preguntas */
+.tablero{display:grid;gap:.9rem;margin-top:.2rem;font-size:1.0625rem}
+.pregunta{min-height:4.1em;font-size:1.3rem;line-height:1.32;font-weight:620;text-wrap:balance}
+.seguro{display:grid;grid-template-columns:auto minmax(0,1fr) 3.2rem;align-items:center;gap:.8rem;font-size:1rem;font-weight:540}
+.seguro input[type=range]{width:100%}.seguro output{text-align:right;font-variant-numeric:tabular-nums}
+.opciones{display:flex;flex-wrap:wrap;gap:.6rem}
+.opciones button{min-height:2.9rem;padding:0 1.25rem;border:2px solid var(--tinta);background:none;font-weight:600;cursor:pointer}
+.opciones button:hover:not(:disabled),.opciones button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+.opciones button:disabled{opacity:.38;cursor:default}
+.dicho{min-height:4.6em;font-size:1rem;line-height:1.45;color:var(--suave)}
+.dicho b{color:var(--tinta)}
+
+/* La tesis: una tira por hoja. Las doradas son las que usa la página. */
+.origen{margin-top:.55rem;color:var(--suave)}.cabeza .origen{font-size:1rem;line-height:1.45}
+.tesis{background:var(--noche);color:#fff;padding:clamp(3.2rem,7vw,6rem) 0 clamp(3rem,6vw,5rem)}
+.tesis .lado{display:grid;gap:1rem;justify-items:start;padding:0 clamp(1.25rem,5vw,4.25rem)}
+.tesis h2{font-size:clamp(2rem,3.4vw,3.05rem)}.tesis .lado>p{max-width:43rem}
+.puertas{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.3rem}
+.puertas a{display:flex;align-items:center;min-height:3.1rem;padding:0 1.35rem;border:2px solid var(--oro);background:var(--oro);color:#20103a;font-weight:640;text-decoration:none}
+.puertas a+a{background:none;border-color:#fff;color:#fff}.puertas a:hover{background:#fff;border-color:#fff;color:#20103a}
+.hojas{display:flex;align-items:flex-end;gap:max(1px,.16vw);height:clamp(11rem,27vw,21rem);margin-top:clamp(2rem,4vw,3.4rem);padding-top:3.4rem;border-bottom:3px solid #fff}
+.hojas a{position:relative;flex:1;height:var(--h);background:linear-gradient(90deg,var(--c) 70%,rgba(32,16,58,.42) 70%),var(--c);transform:scaleY(.004);transform-origin:bottom;transition:transform .75s cubic-bezier(.2,.9,.25,1.12) calc(var(--i)*10ms)}
+.hojas.ya a{transform:none}.hojas.lista a{transition:transform .22s cubic-bezier(.2,.9,.3,1.5)}
+.hojas a.usada{z-index:1}.hojas.lista a.ve{transform:scale(1.5,1.06);z-index:2}
+.hojas i{position:absolute;left:50%;bottom:calc(100% + .35rem);width:2rem;height:2rem;margin-left:-1rem;border-radius:50%;background:var(--oro);border:2px solid #20103a;box-shadow:0 0 0 2px var(--oro);color:#20103a;font:400 1.05rem/1.72rem var(--titulo);text-align:center;opacity:0;transition:opacity .3s .9s}
+.hojas.ya i{opacity:1}.hojas.lista a.ve i{transform:scale(.667,.943)}
+.cual{min-height:1.6em;margin-top:.9rem!important;padding:0 clamp(1.25rem,5vw,4.25rem)!important;font-size:1.0625rem;font-weight:560}
+.rutas{list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15.5rem),1fr));gap:1.6rem 2rem;margin-top:clamp(1.6rem,3vw,2.6rem)!important;padding:0 clamp(1.25rem,5vw,4.25rem)!important}
+.rutas li{counter-increment:n}
+.rutas a{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:.1rem .8rem;color:#fff;font-size:1.0625rem;line-height:1.38;text-decoration:none}
+.rutas a::before{content:counter(n);grid-row:1/4;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--oro);color:#20103a;font:400 1.1rem/2.1rem var(--titulo);text-align:center}
+.rutas b{font-size:1.125rem}.rutas span{color:#cfc6e2}.rutas em{font-style:normal;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.rutas a:hover b,.rutas a:hover em{color:var(--oro)}
+@media (pointer:coarse){.hojas{pointer-events:none}.cual{display:none}}
+
+/* El acordeón: la hoja de reglas */
+.acordeon{list-style:none;display:grid;counter-reset:r;margin:.2rem 0 .3rem}
+.acordeon li{counter-increment:r;display:grid;grid-template-columns:2rem minmax(0,1fr);gap:.4rem;padding:.5rem 0;border-top:1px solid var(--raya);font-size:1.0625rem;line-height:1.38}
+.acordeon li:last-child{border-bottom:1px solid var(--raya)}
+.acordeon li::before{content:counter(r);font:400 1.35rem/1 var(--titulo);padding-top:.1rem;color:var(--y)}
+
+/* El código, sobre un muro jacaranda */
+.codigo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(1.5rem,4vw,4rem);align-items:center;padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem);background:var(--noche);color:#fff}
+.codigo h2{font-size:clamp(2rem,3.4vw,3.05rem);margin-bottom:1.2rem}.codigo p+p{margin-top:.9rem}.codigo a{color:#fff}
+pre{margin:0;overflow-x:auto;padding:1.5rem 1.7rem;background:#fff;color:#20103a;box-shadow:12px 14px 0 rgba(0,0,0,.4);font:400 .9rem/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;tab-size:4}
+code{font:inherit}.com{color:#b4005f}
+
+/* Con todo rigor */
+.rigor{padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem);font-size:1.0625rem}
+.rigor h2{font-size:clamp(2rem,3.4vw,3.05rem);margin-bottom:.8rem}
+.entrada{max-width:42rem;font-size:1.1875rem}.entrada+.entrada{margin-top:.8rem}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,29rem),1fr));gap:2.8rem clamp(2rem,5vw,5rem);margin-top:2.8rem;align-items:start}
+.dos h3{margin-bottom:.6rem;font-size:1.35rem;line-height:1.1}.dos p{max-width:40rem}.dos p+p,.dos .formula+p,.dos p+.formula{margin-top:.7rem}
+.dos .formula{margin-bottom:.7rem;font-size:1em}
+details{margin-top:.8rem;border-top:1px solid var(--raya)}
+summary{display:flex;align-items:center;gap:.6rem;min-height:2.75rem;cursor:pointer;font-weight:620;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";flex:none;width:.62rem;height:.72rem;background:var(--y);clip-path:polygon(0 0,100% 50%,0 100%);transition:rotate .15s}
+details[open] summary::before{rotate:90deg}
+details>*:not(summary){margin-top:.6rem}details>*:last-child{margin-bottom:.8rem}
+.fin::after{content:"";display:inline-block;width:.62em;height:.62em;margin-left:.45em;background:currentColor}
+.katex{font-size:1.08em}
+.falta{padding:3rem clamp(1.25rem,5vw,5rem);background:var(--noche);color:#fff;font:400 1.6rem/1.2 var(--titulo)}
+footer{display:grid;gap:.7rem;padding:2.2rem clamp(1.25rem,5vw,5rem) 3rem;border-top:1px solid var(--raya);color:var(--suave);font-size:1rem}
+footer p{max-width:62rem}footer b{color:var(--tinta);font:400 1.2rem var(--titulo)}
+
+@media (max-width:1180px) and (min-aspect-ratio:1/1){.barra>a:first-child{display:none}.barra nav{margin-left:-.6rem;margin-right:auto}}
+@media (max-width:899px) and (max-aspect-ratio:1/1){
+ body{font-size:1.0625rem}
+ .barra{gap:.8rem;padding-inline:1rem}.oir{padding:0 .85rem}.oir span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .barra>a:first-child{display:none}.barra nav{margin-left:-.5rem;margin-right:auto}
+ .portada{display:grid;padding:0;min-height:0}
+ .portada .cielo{position:relative;inset:auto;grid-row:2;height:min(82vw,27rem)}
+ .ficha{display:contents}
+ .cabeza,.apuesta{justify-self:center;width:100%;max-width:38.5rem}
+ .cabeza{grid-row:1;padding:1.3rem 1.25rem 1.1rem}
+ h1{margin-bottom:.6rem;font-size:clamp(2rem,9vw,3rem)}.cabeza p{font-size:1.0625rem}
+ .apuesta{grid-row:3;padding:1.1rem 1.25rem 1.8rem;margin:0;border:0}
+ .escena{grid-template-columns:minmax(0,1fr)}
+ .muro{grid-area:1/1;height:47vh;height:47svh;z-index:2}
+ .pasos{grid-area:2/1;padding:0 max(1.25rem,env(safe-area-inset-right,0px)) 0 max(1.25rem,env(safe-area-inset-left,0px))}
+ .paso{min-height:56vh;min-height:56svh;max-width:36rem;margin:0 auto;padding:1.4rem 0;gap:.8rem}.paso h2{margin-bottom:.15rem}.formula{margin:.1rem 0}
+ .cuenta{left:1rem;top:.7rem;font-size:.9375rem;max-width:calc(100% - 2rem);align-items:center;gap:.75rem}
+ .cuenta b{font-size:2.3rem}.clara .cuenta{top:.6rem;padding:.35rem .8rem .3rem 1rem}.clara .cuenta b{font-size:1.75rem}
+ .codigo{grid-template-columns:minmax(0,1fr)}pre{padding:1.1rem;font-size:.78rem;box-shadow:7px 8px 0 rgba(0,0,0,.4)}
+ .mando{bottom:.7rem;gap:.45rem;padding:0 .6rem}
+ .tira{min-height:2.75rem;padding:.2rem .8rem;font-size:.9375rem;gap:.6rem}
+ .pregunta{font-size:1.18rem;min-height:0}.dicho{min-height:0}
+ .dos .formula{font-size:.93em}
+ .hojas{height:12rem;padding-top:2.8rem}.hojas i{width:1.35rem;height:1.35rem;margin-left:-.675rem;border-width:1px;box-shadow:none;font-size:.82rem;line-height:1.22rem}.rutas{gap:1.15rem}
+ .paso[data-juega]{justify-content:flex-start}.jugando .paso[data-juega]>h2,.jugando .paso[data-juega]>p{display:none}
+}
+/* Dos columnas en poco espacio: un teléfono acostado o una ventana chica. */
+@media (min-aspect-ratio:1/1) and (max-width:1100px),(min-aspect-ratio:1/1) and (max-height:600px){
+ body{font-size:1.0625rem}
+ .ficha{width:min(33rem,47vw)}.cabeza p{font-size:1.0625rem}
+ .paso{gap:.8rem;padding:1.6rem 0}.formula{margin:.2rem 0;font-size:.96em}
+ .cuenta{left:1rem;top:.7rem;font-size:.9375rem;align-items:center;gap:.75rem}.cuenta b{font-size:2.3rem}.clara .cuenta{top:.6rem;padding:.35rem .8rem .3rem 1rem}.clara .cuenta b{font-size:1.75rem}
+ .mando{bottom:.7rem;gap:.45rem;padding:0 .6rem}
+ .tira{min-height:2.75rem;padding:.2rem .8rem;font-size:.9375rem;gap:.6rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,18 @@
+{
+  "name": "la-informacion-es-plata",
+  "version": "1.0.0",
+  "private": true,
+  "description": "La información es plata. Cuánto vale saber, cuánto apostar y por qué la entropía es el único precio posible, con la cohomología de la información",
+  "author": "NeoCats",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "ver": "node fuente/servir.mjs",
+    "construir": "node fuente/construir.mjs",
+    "entregar": "node fuente/construir.mjs --entregar",
+    "comprobar": "node fuente/construir.mjs --comprobar",
+    "test": "node pruebas/correr.mjs"
+  }
+}
