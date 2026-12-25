@@ -71,6 +71,9 @@ h1{font-size:clamp(2.65rem,5.38vw,5.05rem);line-height:1.12;letter-spacing:-.035
 .subtitle{font:400 clamp(1.55rem,2.86vw,2.57rem)/1.24 LMTitle,var(--rm);margin-top:.28rem;letter-spacing:-.015em;color:var(--title)}
 .byline{font-size:1.08rem;margin-top:1.1rem;color:var(--muted)}
 .byline a{color:var(--violet);text-decoration-color:var(--lilac-line);font-weight:550}
+.byline+.byline{margin-top:.3rem}
+.coin{flex:none}
+.byline .coin{margin-right:.36em;vertical-align:-.24em}
 .cover{max-width:var(--wide);margin:clamp(1.8rem,2.8vw,2.8rem) auto 0;width:calc(100% - 3.5rem)}
 .triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.3rem,1.8vw,2rem)}
 .model{text-align:center;min-width:0}
@@ -248,6 +251,15 @@ h2 .permalink,h3 .permalink{opacity:0;position:absolute;left:-2.7rem;top:calc(.5
 .ruta-lista a{display:flex;gap:.6rem;padding:.45rem 0;text-decoration:none;color:var(--ink)}
 .ruta-lista span{color:var(--violet);font-weight:650;font-variant-numeric:tabular-nums}
 
+/* Ligas a «La información es plata» */
+.puerta{display:block;color:var(--muted);font-size:1.055rem;line-height:1.55;text-decoration:none}
+.puerta img{display:block;width:100%;height:auto;margin-bottom:.95rem;border-radius:12px}
+.puerta b{color:var(--ink);font-weight:650}
+.puerta u{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+.puerta:focus-visible{border-radius:12px}
+.con-dinero{margin:-1.95rem 0 2.1rem}
+.con-dinero a{display:inline-flex;align-items:center;gap:.55rem;min-height:2.75rem;font-size:1.02rem;font-weight:550}
+
 /* Enunciados, demostraciones y ejercicios */
 details{margin:1rem 0}
 summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:1rem;justify-content:space-between}
@@ -260,7 +272,6 @@ details[open]>summary>.down{transform:rotate(180deg)}
 .guide summary{font-weight:620;color:var(--blue);min-height:2.35rem;font-size:1.13rem}
 .guide[open]{padding-bottom:1.45rem}
 .study-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.7rem;margin-top:1rem}
-.book-link{display:inline-flex;align-items:center;gap:.48rem;min-height:2.7rem;font-size:1rem;font-weight:550}
 .result{margin:0;background:var(--paper);border-top:1px solid var(--border);font:1.26rem/1.61 var(--rm);overflow-wrap:anywhere}
 .result:not(:has(+ .result)){border-bottom:1px solid var(--border);margin-bottom:1.5rem}
 .result summary{padding:.82rem 0;line-height:1.4}
@@ -335,7 +346,7 @@ legend{max-width:100%;font-weight:540}
 .lesson-nav a:nth-child(2){font-weight:460;color:var(--muted)}
 .lesson-nav .icon{height:1rem;width:1rem}
 .lesson-nav a span{font-variant-numeric:tabular-nums}
-footer{display:flex;align-items:center;max-width:var(--measure);justify-content:space-between;color:var(--blue);font-weight:550;border-top:1px solid var(--border);padding:1.6rem 0 4rem;margin:0 auto;gap:.5rem}
+footer{display:flex;align-items:center;max-width:var(--measure);justify-content:space-between;color:var(--blue);font-weight:550;border-top:1px solid var(--border);padding:1.6rem 0 4rem;margin:0 auto;gap:.5rem 1rem;flex-wrap:wrap}
 
 /* Ventanas */
 dialog{padding:0;border:1px solid var(--border);color:var(--ink);background:var(--paper);border-radius:15px;width:min(42rem,calc(100vw - 2rem));box-shadow:var(--shadow);max-height:calc(100dvh - 3rem);overscroll-behavior:contain}
@@ -506,7 +517,6 @@ dialog::backdrop{background:var(--veil)}
  .search-field,.filters,#nhits{margin-inline:1rem}
  .toc,#hits{padding-inline:.4rem}
  .resume{padding:.7rem 1rem}
- .book-link{font-size:.97rem}
  .index-tools{font-size:.95rem;padding-inline:1rem;gap:.5rem}
  .lesson-nav{margin-bottom:-.45rem}
  .lesson-nav a:nth-child(2){display:none}
@@ -540,7 +550,7 @@ dialog::backdrop{background:var(--veil)}
 /* Impresión */
 @media print{
  @page{margin:15mm 14mm}
- .skip,.topbar,.quiz-actions,.round,.guide,dialog,dialog::backdrop,.lab-tools,.guion,.explora,.reto,.asa,.zona,.permalink,footer,.cover-ctrl,.mobile-cases,.proof-tools,.lesson-nav,.hint,.lab-note,.juego,.mapa,.resume,.book-link,.model>.sample{display:none!important}
+ .skip,.topbar,.quiz-actions,.round,.guide,dialog,dialog::backdrop,.lab-tools,.guion,.explora,.reto,.asa,.zona,.permalink,footer,.cover-ctrl,.mobile-cases,.proof-tools,.lesson-nav,.hint,.lab-note,.juego,.mapa,.resume,.puerta,.con-dinero,.model>.sample{display:none!important}
  body{font-size:11pt}
  body:has(dialog[open]){overflow:visible}
  article,footer{width:100%;max-width:none;font-size:11pt}
