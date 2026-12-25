@@ -17,7 +17,7 @@ function documentChecks(file,single){
  const many={'h1':1,'.lesson':26,'.lesson-nav a':78,'.chapter':6,'.exercise':26,'figure[data-picture]':28,'figure.escena':27,'figure[data-lab]':26,
   '.lab-main':27,'.lab-art .tinta>svg':54,'.lab-read':27,'.lab-note a':26,'.zoom':26,'.reto':27,'.reto .logro[hidden]':27,'.tramo':steps,'.relato li':steps+26,'.relato li.activo':26,
   '.hint-button':26,'.hint[hidden]':26,'.source':159,'details.proof':46,'.proof-toggle':46,'.proof-step':146,'.source a[data-doc]':318,'details.result':159,'.katex-error':0,
-  '.mapa .parada':26,'.ruta-lista':4,'.rutas button':4,'dialog':3,'script':2};
+  '.con-dinero a':4,'.puerta':1,'.mapa .parada':26,'.ruta-lista':4,'.rutas button':4,'dialog':3,'script':2};
  for(const [sel,n] of Object.entries(many))assert.equal(q(sel).length,n,sel);
  assert.equal(q('.katex').length,q('math').length);
  assert.equal(q('math').length,q('annotation[encoding="application/x-tex"]').length);
@@ -54,7 +54,7 @@ function documentChecks(file,single){
   assert.equal(q('input[type=radio]',quiz).length,3);
   assert(text(one('.why',quiz)).length>25);
  }
- const outside=['pub.sakana.ai','memento.epfl.ch','drive.google.com','www.mdpi.com'];
+ const outside=['pub.sakana.ai','memento.epfl.ch','drive.google.com','www.mdpi.com','navanibautista.github.io'];
  for(const el of q('a[href],link[href],script[src],img[src]')){
   const u=el.attribs.href||el.attribs.src;
   if(u.startsWith('#'))assert(idset.has(u.slice(1)),'Enlace ausente '+u);
@@ -74,8 +74,6 @@ function documentChecks(file,single){
  const [early,main]=q('script');
  assert(utils.textContent(early).length<200&&utils.textContent(early).includes('curso-bestandji:tema'));
  if(single){
-  const pdf=one('.book-link').attribs.href.split(',')[1];
-  assert(Buffer.from(pdf,'base64').equals(fs.readFileSync('dist/Cuaderno-Bestandji.pdf')));
   for(const [lang,name] of [['es','tesis-es-MX'],['fr','tesis-fr']]){
    const encoded=one('#pdf-'+lang).attribs.href.split(',')[1];
    assert(Buffer.from(encoded,'base64').equals(fs.readFileSync('dist/lecturas/'+name+'.pdf')));

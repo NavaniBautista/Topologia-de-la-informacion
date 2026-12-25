@@ -12,7 +12,6 @@
 <p align="center">
   <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-es-MX.pdf"><strong>Leer la tesis en español</strong></a> &nbsp;·&nbsp;
   <a href="https://navanibautista.github.io/Topologia-de-la-informacion/plata/"><strong>La información es plata</strong></a> &nbsp;·&nbsp;
-  <a href="https://navanibautista.github.io/Topologia-de-la-informacion/Cuaderno-Bestandji.pdf">Cuaderno en PDF</a> &nbsp;·&nbsp;
   <a href="https://navanibautista.github.io/Topologia-de-la-informacion/lecturas/tesis-fr.pdf">Original en francés</a>
 </p>
 
@@ -136,7 +135,6 @@ El curso es público y se puede leer sin cuenta. El navegador guarda en el dispo
 | --- | --- | --- |
 | [Topologie de l’Information par la cohomologie des Topos](tesis/tesis-fr.pdf) | Alexandre Bestandji · Francés | PDF · 83 páginas |
 | [Topología de la información mediante la cohomología de los topos](traduccion/tesis-es-MX.pdf) | Traducción de Neocats · Español de México | PDF · 83 páginas |
-| [Cuaderno del curso](docs/Cuaderno-Bestandji.pdf) | Lecciones, láminas con su relato, retos y solucionario | PDF · 76 páginas |
 | [Fuentes de la traducción](traduccion/fuentes-latex.zip) | LaTeX, figuras y fuentes matemáticas | ZIP |
 
 La traducción independiente conserva la numeración, la paginación y las erratas de contenido del original. El autor de la tesis no la ha revisado. La portada cuenta como primera hoja del PDF, de modo que la página impresa 5 corresponde a la hoja 6 del visor.
@@ -150,17 +148,17 @@ Para editar solo necesitas Node.js 22.15 o posterior. No hay que instalar paquet
 
 ```sh
 node construir.mjs               # genera docs/ y una copia autónoma en un solo archivo
-node construir.mjs --comprobar   # confirma que docs/ corresponde al contenido
+node construir.mjs --comprobar   # confirma que docs/ corresponde al contenido y que no hay ligas rotas entre las dos páginas
 node desplegar.mjs               # sube main y publica docs/ en gh-pages
 ```
 
-La copia autónoma incluye el cuaderno y los dos PDF de la tesis. Se guarda en `curso/.vistas/entrega/Curso-Bestandji.html`.
+La copia autónoma incluye los dos PDF de la tesis. Se guarda en `curso/.vistas/entrega/Curso-Bestandji.html`.
 
 | Carpeta o archivo | Contenido |
 | --- | --- |
 | [`curso/contenido`](curso/contenido) | Lecciones, ejercicios y [relato de las figuras](curso/contenido/guiones.txt), en texto sencillo |
 | [`curso/componentes`](curso/componentes) | Escenas de las figuras, reproductor, portada, juego y mapa |
-| [`curso/pruebas`](curso/pruebas) | Comprobaciones y cuaderno en PDF |
+| [`curso/pruebas`](curso/pruebas) | Comprobaciones del curso |
 | [`docs`](docs) | Sitio publicado, estilos y tipografías |
 | [`docs/plata`](docs/plata) | «La información es plata», con su texto, su código, su voz y sus pruebas |
 | [`imagenes`](imagenes) | Animaciones de esta página |
@@ -170,7 +168,7 @@ La [guía de edición](curso/LEEME.md) explica el formato del contenido y cómo 
 - `cd curso && npm test` revisa 7960 cuadros de animación, los modelos matemáticos, el contraste y que todos los retos tengan solución.
 - `cd docs/plata && npm test` vuelve a hacer las cuentas de las que sale cada cifra de «La información es plata».
 - `python3 curso/pruebas/navegador.py` usa el sitio en un navegador real, en claro y de noche, en cinco anchos de pantalla.
-- `python3 curso/pruebas/imprimir.py` genera el cuaderno y `python3 ilustrar.py` filma las animaciones de esta página.
+- `python3 ilustrar.py` filma las animaciones de esta página.
 - `python3 verificar.py` coteja las dos ediciones con el [inventario de los 159 enunciados](curso/contenido/numeracion.json).
 - Para compilar la traducción, descomprime `traduccion/fuentes-latex.zip` y ejecuta `bash build.sh` con pdfLaTeX instalado.
 

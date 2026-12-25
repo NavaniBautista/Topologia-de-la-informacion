@@ -21,7 +21,7 @@ def archive(filename,files,base):
    assert not i.startswith(('.','/')) and '..' not in i and 'node_modules' not in i and 'git/' not in i,i
    assert z.read(i)==(base/i).read_bytes()
   if base.name=='dist':
-   assert {'index.html','js/curso.js','css/curso.css','Cuaderno-Bestandji.pdf'}<=set(z.namelist())
+   assert {'index.html','js/curso.js','css/curso.css'}<=set(z.namelist())
   print(filename,len(z.namelist()),'entradas verificadas')
  temp.replace(dest)
 static=list(inventory(['dist']))
@@ -29,9 +29,9 @@ archive('Curso-web.zip',static,Path('dist'))
 editable=[Path(p) for p in ['LEEME.md','package.json','editar.mjs','publicar.mjs','soporte.mjs']]
 editable+=list(inventory(['contenido','componentes','pruebas','herramientas','dist']))
 archive('Curso-editable.zip',editable,Path('.'))
-for p in [root/'.vistas/entrega/Curso-Bestandji.html',root/'dist/Cuaderno-Bestandji.pdf']:
- if p.resolve()!=(out/p.name).resolve():shutil.copyfile(p,out/p.name)
-names=['Curso-Bestandji.html','Cuaderno-Bestandji.pdf','Curso-web.zip','Curso-editable.zip']
+page=root/'.vistas/entrega/Curso-Bestandji.html'
+if page.resolve()!=(out/page.name).resolve():shutil.copyfile(page,out/page.name)
+names=['Curso-Bestandji.html','Curso-web.zip','Curso-editable.zip']
 with (out/'SHA256SUMS.txt').open('w') as f:
  for name in names:
   digest=hashlib.sha256((out/name).read_bytes()).hexdigest()

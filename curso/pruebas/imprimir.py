@@ -1,4 +1,4 @@
-"""Genera la edición de lectura y coteja sus referencias con el contenido de la web.
+"""Genera la edición de lectura y coteja sus referencias con el contenido de la web. El PDF queda en .vistas/ y no se publica.
 
 Requiere Node, pdfLaTeX con soporte de español, Playwright con Chrome o Chromium y PyMuPDF (pip install pymupdf playwright)."""
 from pathlib import Path
@@ -15,7 +15,7 @@ run(['node','editar.mjs'],check=True)
 for filename in ('lamina','galeria'):
  run(['node',f'pruebas/{filename}.mjs'],check=True)
 run([sys.executable,'pruebas/cuaderno.py'],check=True)
-pdf=root/'dist/Cuaderno-Bestandji.pdf'
+pdf=root/'.vistas/Cuaderno-Bestandji.pdf'
 with TemporaryDirectory(prefix='cuaderno-') as folder:
  book=Path(folder)
  shutil.copyfile('.vistas/cuaderno/curso.tex',book/'curso.tex')
@@ -47,7 +47,4 @@ assert numbers==[v[1] for v in db.values()],('Referencias',len(numbers))
 assert figures==lessons,figures
 assert questions==lessons,questions
 assert goals==52,goals
-site=root.parent/'docs'
-if site.is_dir():shutil.copyfile(pdf,site/pdf.name)
 print(f'Cuaderno verificado · {len(doc)} páginas · {len(numbers)} referencias · {len(figures)} figuras con su relato · {len(questions)} ejercicios · 35 marcadores')
-run(['node','publicar.mjs'],check=True)

@@ -10,7 +10,7 @@ El [curso publicado](https://navanibautista.github.io/Topologia-de-la-informacio
 - Pulsa ▶ para ver la explicación de una figura. Las flechas avanzan un paso y la barra permite saltar a cualquiera. Después usa los controles o arrastra los puntos con un aro. El reto se comprueba solo.
 - **Ampliar** muestra la figura en grande. Allí las flechas del teclado recorren la explicación. En una demostración, **Paso a paso** permite avanzar con las flechas, ir al primer paso con Inicio y al último con Fin.
 - El botón de la bocina aparece si el navegador tiene una voz en español. `1×` cambia la velocidad. Quien pide menos movimiento en su sistema ve cada paso como un cuadro fijo.
-- El PDF `docs/Cuaderno-Bestandji.pdf` contiene las láminas con su relato, los retos y el solucionario.
+- Las ligas con una moneda de plata llevan a la misma idea en [La información es plata](https://navanibautista.github.io/Topologia-de-la-informacion/plata/).
 - Cada enunciado enlaza la misma página de las ediciones en español y francés. El visor cuenta la portada como la primera hoja.
 - El avance, la última lección y el tema se guardan en el navegador. No se utilizan cuentas, analítica, cookies de seguimiento ni bases de datos. Los enlaces bibliográficos sí llevan a otros sitios.
 
@@ -20,18 +20,19 @@ Solo hace falta Node.js 22.15 o posterior. KaTeX 0.16.28 se incluye en `herramie
 
 ```sh
 node construir.mjs               # escribe docs/index.html y docs/js/curso.js
-node construir.mjs --comprobar   # no escribe, solo confirma que docs/ está al día
+node construir.mjs --comprobar   # no escribe, solo confirma que docs/ está al día y que no hay ligas rotas entre las dos páginas
 node desplegar.mjs --simular     # muestra qué se subiría a GitHub
 node desplegar.mjs               # sube main y publica docs/ en gh-pages
 ```
 
-`construir.mjs` también deja en `curso/.vistas/entrega/Curso-Bestandji.html` un archivo autónomo con el cuaderno y ambas ediciones de la tesis.
+`construir.mjs` también deja en `curso/.vistas/entrega/Curso-Bestandji.html` un archivo autónomo con ambas ediciones de la tesis.
 
 | Archivo | Qué contiene |
 | --- | --- |
 | `contenido/*.curso` | Lecciones, enunciados, demostraciones y ejercicios |
 | `contenido/guiones.txt` | Relato y reto de cada figura |
 | `contenido/apoyos.txt` | Pregunta de lectura, desarrollo y pista de cada lección |
+| `contenido/plata.txt` | Figuras que también se ven con dinero y la escena a la que lleva cada una |
 | `contenido/numeracion.json` | Clase de enunciado, página impresa e indicación de demostración |
 | `componentes/` | Escenas de las figuras, reproductor, portada, juego, mapa y navegación |
 | `../docs/css/curso.css` | Estilos de los dos temas. Es la única copia |
@@ -90,8 +91,8 @@ Desde la carpeta `curso/`:
 - `npm test` recorre las escenas cuadro por cuadro en los dos temas, compara los modelos con cálculos independientes, mide el contraste y busca una solución para cada reto. No descarga paquetes.
 - `npm run test:html` revisa la estructura, los enlaces y la copia autónoma. Antes instala las dependencias de desarrollo con `npm install`.
 - `npm run test:navegador` usa el sitio en Chrome con Playwright. Recorre las explicaciones, mueve todos los controles, resuelve los retos y los ejercicios, y revisa cinco anchos de pantalla en claro y de noche.
-- `python3 pruebas/imprimir.py` genera el cuaderno y coteja referencias, ejercicios, láminas y márgenes. Requiere Python 3 con `pymupdf` y `playwright`, Chrome o Chromium y pdfLaTeX con soporte de español.
-- `python3 pruebas/entregar.py` reúne la copia autónoma, el cuaderno, dos ZIP y las sumas de comprobación en `.vistas/entrega/`.
+- `python3 pruebas/imprimir.py` arma un cuaderno para imprimir en `.vistas/Cuaderno-Bestandji.pdf` y coteja referencias, ejercicios, láminas y márgenes. No se publica en el sitio. Requiere Python 3 con `pymupdf` y `playwright`, Chrome o Chromium y pdfLaTeX con soporte de español.
+- `python3 pruebas/entregar.py` reúne la copia autónoma, dos ZIP y las sumas de comprobación en `.vistas/entrega/`.
 - `python3 ../ilustrar.py` filma las animaciones del README. Requiere además ffmpeg.
 
 ## Materiales de terceros

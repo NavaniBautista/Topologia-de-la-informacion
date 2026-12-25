@@ -1,0 +1,7 @@
+// Figuras del curso que también se ven con dinero en «La información es plata». La liga aparece debajo de cada una.
+// figura | escena de docs/plata | texto de la liga
+
+cycle | vuelta | La misma vuelta, con pesos, dólares y euros
+binary | cuanto | Cuánto dinero vale saber que la moneda está cargada
+conditional | cadena | La misma suma, en una carrera de caballos
+windows | unica | Por qué hay una sola tarifa que no regala dinero

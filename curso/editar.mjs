@@ -72,6 +72,16 @@ for(const row of readText('contenido/guiones.txt').split('\n')){
  else if(row[0]==='*')current.challenge={text:fmt(a),done:fmt(b)};
  else throw Error('Marca desconocida en '+row);
 }
+// Las dos páginas se enlazan. Estas figuras también se ven con dinero en «La información es plata».
+const site='https://navanibautista.github.io/Topologia-de-la-informacion/',plata=site+'plata/';
+const coin='<svg class="icon coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.8" fill="#e8ebf3" stroke="#8f97ad" stroke-width="1.7"/><circle cx="12" cy="12" r="3.1" fill="#20103a"/><path d="M12 5v2.3M12 16.7V19M5 12h2.3M16.7 12H19M7.1 7.1l1.5 1.5M15.4 15.4l1.5 1.5M7.1 16.9l1.5-1.5M15.4 8.6l1.5-1.5" fill="none" stroke="#20103a" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const money=new Map();
+for(const row of readText('contenido/plata.txt').split('\n')){
+ if(!row.trim()||row.startsWith('//'))continue;
+ const [id,scene,label,extra]=lineFields(row);
+ if(!catalogue[id]||money.has(id)||!label||extra!==undefined)throw Error('Revisar la liga de '+id+' en plata.txt');
+ money.set(id,`<p class="con-dinero"><a href="${plata}#${scene}">${coin}<span>${fmt(label)}</span></a></p>`);
+}
 const finishLesson=()=>{if(inTerm||inProof)throw Error('Sección no cerrada');if(lesson){html+=`<!--fin-${lesson.id}--></section>`;lesson=null;}};
 const finishChap=()=>{finishLesson();if(chapter){html+='</section>';chapter=null;}};
 const permalink=(n,title)=>`<a class="permalink" href="#${n}" aria-label="Enlace a ${esc(title)}" title="Enlace a esta sección">${icon('link')}</a>`;
@@ -135,7 +145,7 @@ for(const file of readdirSync('contenido').filter(x=>x.endsWith('.curso')).sort(
     const icons=Object.fromEntries(['play','pause','reset','left','right','check'].map(n=>[n,icon(n)]));
     const content=initialPanel(id,scene,{icons,question:fmt(question),script:script.steps,challenge:script.challenge});
     beats+=script.steps.length;
-    html+=`<figure class="escena" data-picture data-lab="${id}" data-number="${lesson.number}" id="${labId}" aria-label="${esc(name)}"><figcaption><strong><span>Figura ${lesson.number}</span>${fmt(name)}</strong>${fmt(caption)}</figcaption><div class="lab-tools">${media}${zoom}</div>${content}<div class="lab-note"><h3>${fmt(question)}</h3><p>${fmt(explanation)}</p><a href="#r${ref}">Consultar ${inventory[ref][0].toLowerCase()} ${ref}</a></div></figure>`;
+    html+=`<figure class="escena" data-picture data-lab="${id}" data-number="${lesson.number}" id="${labId}" aria-label="${esc(name)}"><figcaption><strong><span>Figura ${lesson.number}</span>${fmt(name)}</strong>${fmt(caption)}</figcaption><div class="lab-tools">${media}${zoom}</div>${content}<div class="lab-note"><h3>${fmt(question)}</h3><p>${fmt(explanation)}</p><a href="#r${ref}">Consultar ${inventory[ref][0].toLowerCase()} ${ref}</a></div></figure>${money.get(id)??''}`;
  } else if(key==='?'){
     const [question,a,b,c,answer,why]=parts;
     if(!why||!['0','1','2'].includes(answer))throw Error('Ejercicio incompleto '+row);
@@ -163,10 +173,8 @@ if(!partial){
 }
 buildScript();
 const staticModels=[plate,sphere,tree].map(fn=>`<noscript><svg class="sample" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 350 275" aria-hidden="true">${render(fn,.75)}</svg></noscript>`);
-const download='<a class="book-link" download="Cuaderno-Bestandji.pdf" href="./Cuaderno-Bestandji.pdf"><svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Descargar el cuaderno en PDF</a>';
 // La marca cambia con el contenido. Evita que el navegador mezcle archivos guardados de dos versiones.
 const stamp=f=>createHash('sha256').update(read('dist/'+f)).digest('hex').slice(0,8);
-const site='https://navanibautista.github.io/Topologia-de-la-informacion/';
 const head=`<!doctype html>
 <html lang="es-MX">
 <head>
@@ -208,6 +216,7 @@ const head=`<!doctype html>
 <h1>Topología de la información</h1>
 <div class="subtitle">mediante la cohomología de los topos</div>
 <p class="byline">Curso interactivo basado en la tesis de <a href="#fuentes">Alexandre Bestandji</a></p>
+<p class="byline">¿Cuánto dinero vale un bit? Está en <a href="${plata}">${coin}La información es plata</a></p>
 </header>
 <figure class="cover" data-picture aria-label="Una misma probabilidad en tres modelos de información">
 <div class="triptych">
@@ -227,6 +236,7 @@ ${eq(String.raw`H(X,Y)=H(X)+H(Y\mid X)=h_2(p)+2.`)}
 <p>La tesis de Bestandji invierte el problema. Si exigimos que medir en dos etapas dé el mismo resultado que medir de una vez, ¿qué funciones de información pueden satisfacer esa regla? La respuesta depende de las observaciones disponibles, de cómo se componen y de qué leyes admitimos.</p>
 <p>Empezaremos con los mapas que relacionan observaciones. Luego veremos que la regla de la cadena se puede escribir como ${math(String.raw`\delta H=0`)}. El significado de esa ecuación cambia al pasar de particiones a estados cuánticos y, finalmente, a árboles de preguntas.</p>
 ${mapMarkup(lessons,chapters)}
+<a class="puerta" href="${plata}"><img src="./assets/plata.svg" width="1200" height="400" alt="La información es plata"><span><b>La misma tesis, con dinero.</b> Volados, torres de monedas y hojas de papel, en ocho escenas que se leen, se tocan o se escuchan. Si es tu primera vez con estas ideas, <u>empieza por ahí</u>.</span></a>
 <details class="guide"><summary>Cómo estudiar este curso ${icon('down')}</summary>
 <p>Conviene conocer conjuntos, funciones, álgebra lineal, probabilidad finita y la noción de abierto. Para entrar por un cálculo concreto, empieza con <a href="#shannon">la entropía binaria</a> y vuelve al primer capítulo cuando llegues al complejo bar.</p>
 <p>Los apartados son lecciones del curso. Las definiciones, ejemplos y resultados conservan los números y las páginas impresas de la tesis. Abre los enunciados azules para consultar las hipótesis. Las notas de precisión separan las correcciones de la lectura impresa. Los bosquejos indican qué pasos se omiten.</p>
@@ -234,10 +244,10 @@ ${mapMarkup(lessons,chapters)}
 <p>Cada figura se estudia en tres momentos. Primero <b>mira</b> la explicación animada, que avanza sola o paso a paso. Después <b>explora</b> con los controles o arrastra los puntos marcados con un aro. Al final intenta el <b>reto</b>, que se comprueba solo. Si tu navegador tiene una voz en español, el botón de la bocina lee el relato. Pulsa <b>Ampliar</b> para ver la figura en grande y usar las flechas del teclado.</p>
 <p>Si un ejercicio se resiste, pide una pista antes de consultar la solución. La luna de la barra superior activa el modo noche.</p>
 <p>Abre una demostración y elige <b>Paso a paso</b> para detenerte en cada argumento. Para seguir la demostración central, consulta en orden <a href="#pr-3.22">la resolución bar</a>, <a href="#pr-3.29">el cociclo de Shannon</a> y <a href="#pr-3.31">la unicidad en un producto</a>. Puedes contrastar cada resultado con <a href="#lecturas">las dos ediciones de la tesis</a>.</p>
-<div class="study-actions">${download}<button type="button" class="all-results ts-button">Desplegar todos los enunciados</button></div>
+<div class="study-actions"><button type="button" class="all-results ts-button">Desplegar todos los enunciados</button></div>
 </details></section>`;
 const end=`</article></main>
-<footer><a href="#inicio">Volver al inicio</a><button type="button" data-menu>Índice del curso</button><a href="#fuentes">Fuentes</a></footer>
+<footer><a href="#inicio">Volver al inicio</a><button type="button" data-menu>Índice del curso</button><a href="${plata}">La información es plata</a><a href="#fuentes">Fuentes</a></footer>
 <dialog id="indice" aria-labelledby="toc-title">
 <div class="dialog-top"><h2 id="toc-title">Índice del curso</h2>${close}</div>
 <div class="index-tools"><button type="button" data-find="figures">Figuras</button><button type="button" data-find="proofs">Pruebas</button><a href="#lecturas">Tesis y traducción</a></div>

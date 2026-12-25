@@ -34,7 +34,7 @@ export function offline(dir){
  if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error('Cierre de etiqueta incrustado');
  html=html.replace(/<link rel="(?:preload|stylesheet)"[^\n]*\n/g,'')
   .replace(/<script defer src="\.\/js\/curso\.js[^"]*"><\/script>/,()=>'<style>\n'+css+'\n</style>')
-  .replace('./Cuaderno-Bestandji.pdf',uri('dist/Cuaderno-Bestandji.pdf','application/pdf'))
+  .replace('./assets/plata.svg',uri('dist/assets/plata.svg','image/svg+xml'))
   .replace(/href="\.\/lecturas\/tesis-(?:es-MX|fr)\.pdf#page=\d+"/g,'href="#lecturas"')
   .replace('./lecturas/tesis-es-MX.pdf',uri('dist/lecturas/tesis-es-MX.pdf','application/pdf'))
   .replace('./lecturas/tesis-fr.pdf',uri('dist/lecturas/tesis-fr.pdf','application/pdf'))
