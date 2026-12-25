@@ -6,9 +6,11 @@ import {execFileSync} from 'node:child_process';
 
 process.chdir(fileURLToPath(new URL('./curso/',import.meta.url)));
 const check=process.argv.includes('--comprobar'),site='../docs',work='dist';
+// La información es plata tiene su propio armado y vive completa en docs/plata.
+execFileSync(process.execPath,[join(site,'plata/fuente/construir.mjs'),...(check?['--comprobar']:[])],{stdio:'inherit'});
 // Los estilos, las tipografías y los PDF viven en docs/. La página y su código se generan.
 rmSync(work,{recursive:true,force:true});
-for(const item of ['assets','css','lecturas','Cuaderno-Bestandji.pdf'])cpSync(join(site,item),join(work,item),{recursive:true});
+for(const item of ['assets','css','lecturas','plata','Cuaderno-Bestandji.pdf'])cpSync(join(site,item),join(work,item),{recursive:true});
 for(const file of ['editar.mjs','publicar.mjs'])execFileSync(process.execPath,[file],{stdio:'inherit'});
 if(check){
  const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true})

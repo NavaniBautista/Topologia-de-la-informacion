@@ -35,6 +35,7 @@ node desplegar.mjs               # sube main y publica docs/ en gh-pages
 | `contenido/numeracion.json` | Clase de enunciado, página impresa e indicación de demostración |
 | `componentes/` | Escenas de las figuras, reproductor, portada, juego, mapa y navegación |
 | `../docs/css/curso.css` | Estilos de los dos temas. Es la única copia |
+| `../docs/plata/` | «La información es plata», con su texto, su código, su voz y sus pruebas. Tiene su propio [README](../docs/plata/README.md) |
 
 ## Cómo está escrito el contenido
 
